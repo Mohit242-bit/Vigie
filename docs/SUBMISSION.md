@@ -37,7 +37,7 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] `npm run ai:probe` shows your lanes; `npm run bake:demo` has been run (the cache in the repo is already baked from real Groq answers; re-run only after changing a prompt or the story).
 - [ ] `npm test && npm run typecheck && npm run lint` pass; `NEXT_STANDALONE=0 npm run build && npm run smoke` pass.
 - [ ] Create the **public** GitHub repo yourself (name it, choose MIT), `npm run check:secrets`, check `git status` shows no `.env*`, then push.
-- [ ] Replace `OWNER/REPO` and `<add the deployed URL here>` in `README.md`, and the user agent in `.env.example`.
+- [ ] Replace `Mohit242-bit/Vigie` and `<add the deployed URL here>` in `README.md`, and the user agent in `.env.example`.
 - [ ] Deploy; open it in a clean browser window; click *Open the demo*; follow the path on the Brief; run `npm run smoke` against the hosted URL.
 - [ ] Optional: `replay:fetch` and `replay:build` from your own connection **only if** the Internet Archive accepts it later. Never route around its block. Without it `/replay` points to the demo story.
 - [ ] Stopwatch test (10 minutes, ideally your teammate cold) and add the numbers to `docs/TIME_SAVED.md`.

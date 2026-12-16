@@ -13,7 +13,7 @@ Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open
 ## Try it (no keys, no install, no AI quota)
 
 - **Hosted:** `<add the deployed URL here before submitting>`
-- **In your browser, nothing to install:** open the repository in GitHub Codespaces (`https://codespaces.new/OWNER/REPO`, replace `OWNER/REPO`). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
+- **In your browser, nothing to install:** open the repository in GitHub Codespaces (`https://codespaces.new/Mohit242-bit/Vigie`, replace `Mohit242-bit/Vigie`). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
 - **Locally:** see *Run it* below.
 
 Click **Open the demo** on the home page. A three-minute path appears on the Brief and ticks itself off as you go. The demo plays **eight simulated weeks** of two *fictional* rivals (Brightloom Code and Quillstone Review). Their pages are generated offline, and the model answers for them were recorded once from real free-tier models (Groq: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) and ship in `data/demo/llm-cache.json`. A reviewer therefore spends **zero AI quota** and sees the same cards every time. The whole story is 12 AI calls and about 17.6K tokens, once.
