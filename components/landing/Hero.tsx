@@ -29,7 +29,8 @@ export function Arrow({ className = "" }: { className?: string }) {
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
-  const pointer = useRef({ x: 0, y: 0 });
+  const pointer = useRef<{ x: number; y: number; sx?: number; sy?: number; at?: number }>({ x: 0, y: 0 });
+  const [steered, setSteered] = useState(false);
   const [mode, setMode] = useState<"pending" | "gl" | "poster">("pending");
   const [still, setStill] = useState(false);
   const [stillT, setStillT] = useState<number | undefined>(undefined);
@@ -52,9 +53,17 @@ export function Hero() {
     const el = section.current;
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "120px" });
     if (el) io.observe(el);
+    let told = false;
     const move = (e: PointerEvent) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
+      // A mouse over the sea steers the lighthouse; touch keeps the automatic sweep.
+      const r = el?.getBoundingClientRect();
+      if (e.pointerType !== "mouse" || !r || e.clientY < r.top || e.clientY > r.bottom) return;
+      pointer.current.sx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      pointer.current.sy = ((e.clientY - r.top) / r.height) * 2 - 1;
+      pointer.current.at = performance.now();
+      if (!told) { told = true; setSteered(true); }
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => { io.disconnect(); window.removeEventListener("pointermove", move); };
@@ -164,6 +173,11 @@ export function Hero() {
             </a>
           </div>
         </div>
+        {mode === "gl" && !still && (
+          <p aria-hidden className={`pointer-events-none absolute bottom-8 right-10 hidden font-mono text-[10.5px] uppercase tracking-[0.24em] transition-opacity duration-1000 [@media(hover:hover)_and_(pointer:fine)]:lg:block ${ready ? (steered ? "text-bone-3 opacity-60" : "text-bone-2 opacity-100") : "opacity-0"}`}>
+            <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-lamp align-middle" />Move your cursor: you steer the beam
+          </p>
+        )}
         <a href="#numbers" className="hero-in group mb-7 mt-auto hidden flex-col items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.24em] text-bone-3 transition-colors hover:text-bone sm:flex" style={{ animationDelay: "900ms" }}>
           How a week is read
           <span className="relative block h-9 w-px overflow-hidden bg-white/10"><span className="absolute inset-x-0 top-0 h-3 animate-[scan_2.4s_ease-in-out_infinite] bg-bone/70" /></span>

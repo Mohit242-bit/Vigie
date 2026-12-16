@@ -4,7 +4,7 @@ import { Mark, Wordmark } from "@/components/brand/Mark";
 export const REPO = "https://github.com/Mohit242-bit/Vigie";
 export const doc = (f: string) => `${REPO}/blob/main/docs/${f}`;
 
-const NAV: [string, string][] = [["#how", "How it works"], ["#try", "Try it"], ["#evidence", "Evidence"], ["#guardrails", "Guardrails"]];
+const NAV: [string, string][] = [["#app", "The app"], ["#how", "How it works"], ["#try", "Try it"], ["#evidence", "Evidence"], ["#guardrails", "Guardrails"]];
 
 function GitHub({ className = "" }: { className?: string }) {
   return (

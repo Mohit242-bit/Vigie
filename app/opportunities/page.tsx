@@ -16,7 +16,7 @@ export default function Opportunities() {
   const [kind, setKind] = useState<OppKind | "all">("all");
   const [q, setQ] = useState("");
   const [showDecided, setShowDecided] = useState(false);
-  const [limit, setLimit] = useState(30);
+  const [limit, setLimit] = useState(12);
   const list = useMemo(() => (ranked ?? []).filter((o) => (kind === "all" || o.kind === kind) && (!q || (o.title + " " + (o.organizer ?? "")).toLowerCase().includes(q.toLowerCase())) && (showDecided || !decided.has(o.id))), [ranked, kind, q, showDecided, decided]);
   if (profile === undefined) return null;
   if (!profile) return <Empty>Set up your startup first. <Link className="underline" href="/onboarding">Open setup</Link></Empty>;
@@ -37,7 +37,7 @@ export default function Opportunities() {
       <div className="space-y-3">
         {list.slice(0, limit).map((o) => <OppCard key={o.id} o={o} goItems={goItems} budget={profile.monthlyEventHours} state={decided.get(o.id)} onDecide={(c, r) => decideOpportunity(o, c, r)} />)}
       </div>
-      {list.length > limit && <Btn className="mt-4" onClick={() => setLimit(limit + 30)}>Show more ({list.length - limit} left)</Btn>}
+      {list.length > limit && <Btn className="mt-4" onClick={() => setLimit(limit + 24)}>Show more ({list.length - limit} left)</Btn>}
       {ranked && !list.length && <Empty>Nothing matches. Clear the filters.</Empty>}
     </div>
   );

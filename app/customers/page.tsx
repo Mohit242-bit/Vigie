@@ -11,6 +11,7 @@ import { saveDecision, addRejection } from "@/lib/store";
 import { DEFAULT_RUBRIC } from "@/lib/demo";
 import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
 import type { Account, OpenerDraft, Rubric } from "@/lib/types";
+import { toast } from "@/components/ui/toast";
 
 export default function Customers() {
   const profile = useProfile();
@@ -33,6 +34,7 @@ export default function Customers() {
     await db.accounts.put({ ...a, status: "decided", opener: openers[a.id] ?? a.opener });
     await saveDecision({ lens: "customers", itemId: a.id, choice });
     if (choice === "reject") await addRejection("customers", a.id, "rule", "you rejected it");
+    toast(choice === "accept" ? `Marked ${a.company} a good fit.` : "Marked not a fit. It stays in the Decision log.");
   }
   async function opener(a: Account) { const d = await draftOpener(a, profile!.oneLiner); setOpeners((o) => ({ ...o, [a.id]: d })); }
   async function apply(i: number) { if (!rubric) return; const next = applySuggestion(rubric as Rubric, sugg[i]); await db.rubric.put({ ...next, id: "current" }); await saveDecision({ lens: "icp", itemId: sugg[i].attr, choice: "approve", reason: `${sugg[i].kind} ${sugg[i].label}` }); }

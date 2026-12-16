@@ -4,44 +4,81 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { activeWorkspace, getDB } from "@/lib/db";
 import { useProfile } from "@/lib/useProfile";
 import { useOpportunities, decideOpportunity } from "@/lib/opportunities/useOpps";
+import { decideChange } from "@/lib/rivals/decide";
 import { OppCard } from "@/components/opportunities/OppCard";
+import { ChangeCard } from "@/components/rivals/ChangeCard";
 import { FiredTripwires } from "@/components/rivals/FiredTripwires";
 import { FrugalityCard } from "@/components/ai/FrugalityCard";
 import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { JudgePath } from "@/components/brief/JudgePath";
+import { ScanPanel } from "@/components/brief/ScanPanel";
 import { TimeSavedCard } from "@/components/brief/TimeSavedCard";
-import { Btn, Card, H1 } from "@/components/ui/bits";
+import { Btn, Empty, H1 } from "@/components/ui/bits";
+import { callToast } from "@/components/ui/toast";
 import { Landing } from "@/components/landing/Landing";
 import { buildBriefMarkdown } from "@/lib/brief/markdown";
 
+/** The Brief: one button to run the week, then everything that needs a decision, decided right here. */
 export default function Home() {
   const profile = useProfile();
   const db = getDB();
   const opps = useOpportunities(profile);
   const changes = useLiveQuery(() => db.changes.where("status").anyOf("surfaced", "overturned").toArray(), [], []) ?? [];
   const rivals = useLiveQuery(() => db.rivals.toArray(), [], []) ?? [];
+  const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
   const rej = useLiveQuery(() => db.rejections.filter((r) => !r.overturned).count(), [], 0) ?? 0;
   if (profile === undefined) return null;
   if (!profile) return <Landing />;
+  const demo = activeWorkspace() === "demo";
   const goItems = (opps.ranked ?? []).filter((o) => opps.decided.get(o.id) === "go");
   const exportMd = () => {
     const md = buildBriefMarkdown({ profile, changes, rivalName: (id) => rivals.find((r) => r.id === id)?.name ?? "Rival", opps: opps.needsYou, goItems, filtered: rej });
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" })); a.download = `vigie-brief-${new Date().toISOString().slice(0, 10)}.md`; a.click();
   };
+  const nameOf = (id: string) => rivals.find((r) => r.id === id)?.name ?? "Rival";
+  const shownOpps = opps.needsYou.slice(0, 3);
+  const need = changes.length + opps.needsYou.length;
   return (
     <div>
-      <H1 sub={`${profile.startupName}. Your brief: only what needs a decision. ${rej} ${rej === 1 ? "thing was" : "things were"} filtered out (see the Decision log).`}>This week</H1>
-      {activeWorkspace() === "demo" && <JudgePath />}
+      <H1 sub={`${profile.startupName}. Only what needs a decision reaches this page: ${rej} ${rej === 1 ? "thing was" : "things were"} filtered out (see the Decision log).`}>This week</H1>
+      <ScanPanel />
+      {demo && <JudgePath />}
       <FiredTripwires limit={2} />
-      <div className="mb-3 flex items-center"><h2 className="font-medium">Rivals ({changes.length})</h2><Link href="/rivals" className="ml-auto text-sm underline">Open</Link></div>
-      {changes.slice(0, 3).map((c) => <Card key={c.id} className="mb-2 text-sm"><b>{rivals.find((r) => r.id === c.rivalId)?.name}</b>: {c.analysis?.summary ?? "changed"}</Card>)}
-      {!changes.length && <Card className="mb-2 text-sm text-stone-600">Nothing from rivals needs you. {rivals.length ? "" : <>Add one in <Link className="underline" href="/rivals">Rivals</Link>, or try the demo workspace (top right).</>}</Card>}
-      <div className="mb-3 mt-6 flex items-center"><h2 className="font-medium">Opportunities ({opps.needsYou.length})</h2><Link href="/opportunities" className="ml-auto text-sm underline">See all</Link></div>
-      {opps.loading && <p className="text-sm text-stone-500">Looking for events…</p>}
-      <div className="space-y-3">{opps.needsYou.map((o) => <OppCard key={o.id} o={o} goItems={goItems} budget={profile.monthlyEventHours} onDecide={(c, r) => decideOpportunity(o, c, r)} />)}</div>
-      <div className="mb-3 mt-6 flex items-center"><h2 className="font-medium">Customers</h2><Link href="/customers" className="ml-auto text-sm underline">Open</Link></div>
-      <Card className="text-sm text-stone-600">Companies hiring now that match your ideal customer are on the Customers page.</Card>
-      <TimeSavedCard profile={profile} demo={activeWorkspace() === "demo"} />
+
+      <div className="mb-4 mt-10 flex items-center gap-3">
+        <h2 className="font-display text-[1.75rem] leading-none text-ink">Needs you</h2>
+        <span className="rounded-full bg-ink/[0.08] px-2.5 py-0.5 font-mono text-[12px] tabular-nums text-ink" aria-label={`${need} items`}>{need}</span>
+      </div>
+      {need === 0 && !opps.loading && (
+        <Empty>Nothing needs you right now. {demo ? "Play the next week above." : rivals.length ? "Run the scan above, or open the Decision log to see what was filtered." : <>Add a rival on <Link className="underline underline-offset-4" href="/rivals">Rivals</Link>, or try the demo workspace (top right).</>}</Empty>
+      )}
+      <div className="space-y-3">
+        {changes.map((c) => (
+          <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} pastCalls={beliefs}
+            onDecide={(ch, hid, conf, custom, meta) => { void decideChange(db, c.id, ch, hid, conf, custom, meta).then(() => callToast(ch, conf)); }} />
+        ))}
+        {opps.loading && <p className="text-sm text-ink-soft">Looking for events…</p>}
+        {shownOpps.map((o) => (
+          <OppCard key={o.id} o={o} goItems={goItems} budget={profile.monthlyEventHours}
+            onDecide={(c, r) => decideOpportunity(o, c, r)} />
+        ))}
+      </div>
+      {opps.needsYou.length > shownOpps.length && (
+        <Link href="/opportunities" className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">See all {opps.needsYou.length} events <span aria-hidden>→</span></Link>
+      )}
+
+      <Link href="/customers" className="group mt-8 flex items-center gap-4 rounded-2xl border border-ink/[0.08] bg-white p-5 transition-colors hover:border-ink/20">
+        <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-harbor-soft text-harbor">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="9.5" cy="9" r="3.2" /><path d="M3.8 19.2c.7-3 2.9-4.7 5.7-4.7s5 1.7 5.7 4.7M15.8 6a3 3 0 0 1 0 5.8M17.6 14.6c1.5.6 2.5 2.1 2.8 4.3" /></svg>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-medium text-ink">Customers</span>
+          <span className="block text-[13.5px] leading-snug text-ink-soft">Companies hiring right now whose posts match your ideal customer, each with the matching sentence.</span>
+        </span>
+        <span aria-hidden className="text-ink-soft transition-transform group-hover:translate-x-0.5">→</span>
+      </Link>
+
+      <TimeSavedCard profile={profile} demo={demo} />
       <ThinkingReport compact />
       <FrugalityCard />
       <Btn className="mt-6" onClick={exportMd}>Export this brief (Markdown)</Btn>

@@ -14,6 +14,7 @@ import { FiredTripwires } from "@/components/rivals/FiredTripwires";
 import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
 import { CapacityNotice } from "@/components/ai/CapacityNotice";
+import { callToast } from "@/components/ui/toast";
 import { cleanDomain } from "@/lib/api";
 import { restartDemoStory } from "@/lib/demo";
 import { DEMO_WEEKS } from "@/lib/demoRivals";
@@ -67,7 +68,7 @@ export default function Rivals() {
     catch (e) { setMsg(e instanceof Error ? e.message : "Scan failed"); }
     setBusy("");
   }
-  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) => decideChange(db, changeId, choice, hid, conf, custom, meta);
+  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) => { void decideChange(db, changeId, choice, hid, conf, custom, meta).then(() => callToast(choice, conf)); };
   // settle calls whose competing explanation has since been backed by a fired tripwire
   async function resolveAll() { await resolveBeliefs(db); }
   const nameOf = (id: string) => rivals.find((r) => r.id === id)?.name ?? "Rival";
@@ -79,10 +80,17 @@ export default function Rivals() {
       <H1 sub="Add the products you compete with. Vigie reads their public pages once a week and tells you which changes matter, with proof.">Rivals</H1>
       <CapacityNotice cachedStory={ws === "demo"} />
       {ws === "demo" && (
-        <Card className="mb-4 border-amber-300 bg-amber-50 text-sm" data-testid="demo-story">
-          <p className="font-medium">Demo story: two fictional rivals, eight simulated weeks</p>
-          <p className="mt-1 text-stone-700">Each scan moves their pages one week forward{scansDone > 0 ? ` (you have played ${Math.min(scansDone, DEMO_WEEKS)} of ${DEMO_WEEKS})` : ""}. The pages are simulated and offline, and the AI answers for this story are cached, so it spends none of the free AI quota and behaves the same every time. Scan 3 surfaces a price rise and arms tripwires for the competing explanations; scan 5 surfaces a new plan that fires the tripwires the price rise armed. Scans 7 and 8 fire more, which settle your other calls and bring up your calibration. Decide on each card as it appears.</p>
-          <Btn className="mt-2" disabled={!!busy} onClick={async () => { await restartDemoStory(); setMsg("Story restarted at week 0."); }}>Restart the story</Btn>
+        <Card className="mb-4 border-brass-bright/25 bg-brass-soft/60 text-sm" data-testid="demo-story">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="font-medium">Demo story: two fictional rivals, eight simulated weeks</p>
+            <span className="font-mono text-[11px] text-ink-soft">{Math.min(scansDone, DEMO_WEEKS)} of {DEMO_WEEKS} played</span>
+            <Btn variant="ghost" className="ml-auto" disabled={!!busy} onClick={async () => { await restartDemoStory(); setMsg("Story restarted at week 0."); }}>Restart the story</Btn>
+          </div>
+          <div className="mt-3 flex gap-1.5" aria-hidden>{Array.from({ length: DEMO_WEEKS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < scansDone ? "bg-brass-bright" : "bg-ink/[0.1]"}`} />)}</div>
+          <details className="mt-3 text-ink-soft">
+            <summary className="cursor-pointer hover:text-ink">How the story goes</summary>
+            <p className="mt-2 leading-relaxed">Each scan moves their pages one week forward. The pages are simulated and offline, and the AI answers for this story are cached, so it spends none of the free AI quota and behaves the same every time. Scan 3 surfaces a price rise and arms tripwires for the competing explanations; scan 5 surfaces a new plan that fires the tripwires the price rise armed. Scans 7 and 8 fire more, which settle your other calls and bring up your calibration. Decide on each card as it appears.</p>
+          </details>
         </Card>
       )}
       <Card className="mb-4">

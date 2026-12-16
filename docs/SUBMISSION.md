@@ -56,9 +56,9 @@ The rules ask for a video that shows **a complete run of the agent, including th
 |---|---|---|
 | 0:00–0:20 | Film, scene 1 (*The weekly scan*): tabs pile up on the founder's desk | By our estimate, two and a half hours of tabs a week. So it gets skipped. |
 | 0:20–0:35 | Film, scene 2 (*Meet Vigie*), cut to 15 s | Every week Vigie reads your rivals, your events and your possible customers, and shows only what needs a decision. |
-| 0:35–1:05 | **Real run**: *Open the demo* → Rivals → *Run weekly scan* three times; one dropped item; the price-rise card with both quotes marked as found on the page | It drops the noise and lists what it dropped. Every quote is checked word for word against the page. |
-| 1:05–1:45 | **Real run, the human checkpoint**: explanations shuffled, none picked, buttons locked; pick one at 85%; the devil's advocate appears; *Lower to 70%* | The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
-| 1:45–2:10 | **Real run**: scans 4 and 5; the tripwire fires and settles the call; the *How you used the AI* card | Evidence settles the call, not memory. |
+| 0:35–1:05 | **Real run**: *Open the demo* → on the Brief, press *Play week* three times (the radar sweeps; each week is confirmed in a toast); one dropped item; the price-rise card with both quotes marked as found on the page | It drops the noise and lists what it dropped. Every quote is checked word for word against the page. |
+| 1:05–1:45 | **Real run, the human checkpoint**: step 1, explanations shuffled, none picked, buttons locked; pick one; step 2, set 85%; step 3, *Act on it*: the devil's advocate appears; *Lower to 70%*; the *Logged* toast | The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
+| 1:45–2:10 | **Real run**: weeks 4 and 5 (*Play week* again); the tripwire fires and settles the call; the *How you used the AI* card | Evidence settles the call, not memory. |
 | 2:10–2:40 | Film, scene 6 (*Measured, not promised*), cut to 30 s | 13 of 13 changes that matter, caught. On 4 of 16 real pricing pages one big prompt is refused outright. Free models only. |
 | 2:40–2:55 | Film, scene 7: the ship sails on, the link | Vigie does the reading. You make the calls. |
 

@@ -3,7 +3,7 @@ import clsx from "clsx";
 export const Card = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={clsx(
-      "rounded-2xl border border-ink/[0.07] bg-white p-5 shadow-[0_1px_0_rgba(18,23,28,0.03),0_12px_32px_-20px_rgba(18,23,28,0.2)]",
+      "rounded-2xl border border-ink/[0.08] bg-white p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_24px_48px_-28px_rgba(0,0,0,0.9)]",
       className,
     )}
     {...p}
@@ -15,23 +15,23 @@ export const Btn = ({ className, variant = "default", ...p }: React.ButtonHTMLAt
     className={clsx(
       "rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200 disabled:cursor-not-allowed disabled:opacity-40",
       variant === "primary"
-        ? "bg-ink text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(18,23,28,0.25)] hover:bg-[#262d34]"
+        ? "bg-lamp text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_-14px_rgba(242,165,65,0.7)] hover:bg-lamp-2"
         : variant === "ghost"
           ? "text-ink-soft hover:bg-ink/[0.05] hover:text-ink"
-          : "border border-ink/[0.12] bg-white text-ink shadow-[0_1px_1px_rgba(18,23,28,0.04)] hover:border-ink/25",
+          : "border border-ink/[0.13] bg-white text-ink hover:border-ink/30 hover:bg-paper-deep",
       className,
     )}
     {...p}
   />
 );
 
-// Text colours are a step darker than the tokens so small text keeps 5.4:1 or better on its tint.
+// On the night tokens each pair keeps at least 6:1 (kelp 7.6, brass 7.7, coral 6.1, harbor 7.1).
 const TONE = {
-  gray: "bg-ink/[0.06] text-ink-soft",
-  green: "bg-kelp-soft text-[#256544]",
-  amber: "bg-brass-soft text-[#7f520c]",
-  red: "bg-coral-soft text-[#9c3b1e]",
-  blue: "bg-harbor-soft text-[#2f5793]",
+  gray: "bg-ink/[0.07] text-ink-soft",
+  green: "bg-kelp-soft text-kelp",
+  amber: "bg-brass-soft text-brass",
+  red: "bg-coral-soft text-coral",
+  blue: "bg-harbor-soft text-harbor",
 } as const;
 
 export const Badge = ({ tone = "gray", children }: { tone?: keyof typeof TONE; children: React.ReactNode }) => (

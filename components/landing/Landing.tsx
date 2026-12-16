@@ -9,6 +9,7 @@ import { PipelineStory } from "./PipelineStory";
 import { LensCards } from "./LensCards";
 import { REPO, SiteFooter, SiteHeader, doc } from "./SiteChrome";
 import { Closing } from "./Closing";
+import { ProductStage } from "./ProductStage";
 
 const fmt = (v: number) => v.toLocaleString("en-US");
 
@@ -78,6 +79,24 @@ export function Landing() {
                 <p className="mt-1.5 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-bone-3">{s}</p>
               </div>
             ))}
+          </Wrap>
+        </section>
+
+        {/* ─────────────── the app, in 3D ─────────────── */}
+        <section id="app" aria-labelledby="app-title" className="relative overflow-x-clip pb-10 pt-28 sm:pt-36">
+          <Wrap>
+            <div className="reveal mx-auto max-w-[46rem] text-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-bone-3"><span className="text-lamp">The app</span><span className="mx-2.5">/</span>real screens from the demo</p>
+              <h2 id="app-title" className="font-display mt-6 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] tracking-[-0.02em] text-bone">One button a week. <em className="italic text-bone/80">Two taps a call.</em></h2>
+              <p className="mx-auto mt-6 max-w-[38rem] text-[1.04rem] leading-[1.72] text-bone-2">Press one button and the week is read. Only what needs you comes back, quoted word for word. Pick the explanation you believe, say how sure you are, and the call is logged, with tripwires that later show whether you were right.</p>
+            </div>
+            <div className="mt-14 sm:mt-20"><ProductStage /></div>
+            <div className="mt-10 flex flex-col items-center gap-3 sm:mt-14">
+              <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full bg-lamp pl-6 pr-5 text-[15px] font-medium text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_40px_-12px_rgba(242,165,65,0.65)] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-lamp-2">
+                Open the live demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-bone-3">No sign-up · runs in your browser · three minutes</p>
+            </div>
           </Wrap>
         </section>
 

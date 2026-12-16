@@ -21,17 +21,22 @@ export const LAMP_POS = new Vector3(Math.sin(LAMP_AZ) * LAMP_DIST, LAMP_HEIGHT, 
 export const BEAM_PERIOD = 11;
 const BEAM_START = 1.35;
 export const beamAzimuth = (t: number) => BEAM_START + (t / BEAM_PERIOD) * Math.PI * 2;
-export const beamDir = (t: number, out = new Vector3()) => { const a = beamAzimuth(t); return out.set(Math.sin(a), -0.012, -Math.cos(a)).normalize(); };
+/** The beam's direction for an azimuth: level, dipping just enough to meet the sea far out. */
+export const beamDirAt = (az: number, out = new Vector3()) => out.set(Math.sin(az), -0.012, -Math.cos(az)).normalize();
+export const beamDir = (t: number, out = new Vector3()) => beamDirAt(beamAzimuth(t), out);
+
+/** Shortest signed angle from b to a, in (-π, π]. */
+export const angleDiff = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 /** Azimuth of a point as seen from the lamp, in the beam's convention. */
 export const fromLamp = (p: Vector3) => Math.atan2(p.x - LAMP_POS.x, -(p.z - LAMP_POS.z));
 
-/** How directly the beam faces the camera: 1 when it points straight at us. */
-export function beamFacing(t: number) {
-  const toCam = Math.atan2(-LAMP_POS.x, LAMP_POS.z);
-  const d = Math.atan2(Math.sin(beamAzimuth(t) - toCam), Math.cos(beamAzimuth(t) - toCam));
+/** How directly a beam at this azimuth faces the camera: 1 when it points straight at us. */
+export function facingAt(az: number) {
+  const d = angleDiff(az, Math.atan2(-LAMP_POS.x, LAMP_POS.z));
   return Math.exp(-(d * d) / (2 * 0.045 * 0.045));
 }
+export const beamFacing = (t: number) => facingAt(beamAzimuth(t));
 
 /** Seconds since the beam last swept over each signal: drives the ping on the water and the label highlight. */
 export function sinceSwept(t: number, p: Vector3) {

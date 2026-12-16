@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { Matrix4, type Mesh, PerspectiveCamera, ShaderMaterial, Vector2, Vector3 } from "three";
 import { OCEAN_FRAG, OCEAN_VERT } from "./shader";
-import { LAMP_AZ, LAMP_POS, MOON_DIR, SIGNALS, STILL_T, beamDir, beamFacing, poseCamera, projectSignals, sinceSwept } from "./scene";
+import { BEAM_PERIOD, LAMP_AZ, LAMP_POS, MOON_DIR, SIGNALS, STILL_T, angleDiff, beamAzimuth, beamDir, beamDirAt, beamFacing, facingAt, fromLamp, poseCamera, projectSignals, sinceSwept } from "./scene";
 
 /** sRGB hex to linear light, optionally scaled. */
 const lin = (hex: string, k = 1) => {
@@ -37,7 +37,8 @@ export interface OceanProps {
   /** Render continuously only while on screen. */
   active: boolean;
   labels: React.RefObject<(HTMLDivElement | null)[]>;
-  pointer: React.RefObject<{ x: number; y: number }>;
+  /** x, y: the pointer over the window, for parallax (-1..1). sx, sy: over the scene itself, and `at`, when it last moved there. */
+  pointer: React.RefObject<{ x: number; y: number; sx?: number; sy?: number; at?: number }>;
   onReady: () => void;
   className?: string;
 }
@@ -48,6 +49,9 @@ function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, on
   const frames = useRef({ n: 0, acc: 0, count: 0, ready: false });
   const mesh = useRef<Mesh>(null);
   const buf = useMemo(() => new Vector2(), []);
+  // The live beam: it turns on its own, or follows the cursor across the sea while the cursor moves.
+  const beam = useRef({ az: NaN, cap: 1, last: SIGNALS.map(() => -Infinity), prev: SIGNALS.map(() => 0) });
+  const scratch = useRef({ v: new Vector3(), d: new Vector3(), p: new Vector3() });
   const material = useMemo(() => new ShaderMaterial({
     vertexShader: OCEAN_VERT,
     fragmentShader: OCEAN_FRAG,
@@ -95,12 +99,48 @@ function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, on
     u.uCamWorld.value.copy(cam.matrixWorld);
     u.uCamPos.value.copy(cam.position);
     u.uPixelAngle.value = (2 * Math.tan(((cam.fov / 2) * Math.PI) / 180)) / Math.max(buf.y, 1);
-    beamDir(t, u.uBeamDir.value);
-    u.uFlash.value = dawn ? 0 : beamFacing(t);
+    const b = beam.current;
+    const live = !still && !dawn;
+    if (!live) {
+      beamDir(t, u.uBeamDir.value);
+      u.uFlash.value = dawn ? 0 : beamFacing(t);
+    } else {
+      if (Number.isNaN(b.az)) {
+        // Pick up exactly where the still frame's beam is, with the same recent sweeps.
+        b.az = beamAzimuth(t);
+        SIGNALS.forEach((s, i) => { const since = sinceSwept(t, s.pos); b.last[i] = Number.isFinite(since) ? t - since : -Infinity; b.prev[i] = angleDiff(b.az, fromLamp(s.pos)); });
+      }
+      const steer = p.at !== undefined && p.sx !== undefined && p.sy !== undefined && performance.now() - p.at < 2400;
+      if (steer) {
+        // Aim at the sea under the cursor (or far out along it, above the horizon).
+        const ray = scratch.current;
+        ray.v.set(p.sx!, -p.sy!, 0.5).unproject(cam);
+        ray.d.copy(ray.v).sub(cam.position).normalize();
+        if (ray.d.y < -0.004) ray.p.copy(cam.position).addScaledVector(ray.d, Math.min(-cam.position.y / ray.d.y, 2500));
+        else { ray.d.y = 0; ray.d.normalize(); ray.p.copy(cam.position).addScaledVector(ray.d, 2500); }
+        b.az += angleDiff(fromLamp(ray.p), b.az) * Math.min(1, delta * 3.5);
+      } else {
+        b.az += (delta * Math.PI * 2) / BEAM_PERIOD;
+      }
+      b.az = angleDiff(b.az, 0);
+      beamDirAt(b.az, u.uBeamDir.value);
+      // A beam held on the viewer glares less than one sweeping past.
+      b.cap += ((steer ? 0.4 : 1) - b.cap) * Math.min(1, delta * 2);
+      u.uFlash.value = Math.min(facingAt(b.az), b.cap);
+    }
 
     const spots = projectSignals(cam, width, height);
     SIGNALS.forEach((s, i) => {
-      const since = dawn ? Infinity : sinceSwept(t, s.pos);
+      let since = Infinity;
+      if (!live) since = dawn ? Infinity : sinceSwept(t, s.pos);
+      else {
+        // A sweep is the beam crossing the signal's bearing; a beam held on it pings again every couple of seconds.
+        const d = angleDiff(b.az, fromLamp(s.pos));
+        const crossed = Math.sign(d) !== Math.sign(b.prev[i]) && Math.abs(d) < 0.6 && Math.abs(b.prev[i]) < 0.6;
+        if ((crossed && t - b.last[i] > 0.4) || (Math.abs(d) < 0.012 && t - b.last[i] > 2.4)) b.last[i] = t;
+        b.prev[i] = d;
+        since = t - b.last[i];
+      }
       u.uBuoyGlow.value[i] = dawn ? 0 : glowFor(i, t, since);
       u.uPing.value[i] = Number.isFinite(since) ? Math.min(since / 2.2, 1) : 1;
       const el = labels.current?.[i];
