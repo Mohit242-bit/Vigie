@@ -16,6 +16,8 @@ export interface FounderProfile {
   acceptOnline: boolean;
   monthlyEventHours: number;
   icpText: string;
+  /** The founder's own estimate of the weekly manual work Vigie replaces (rivals, events, leads), in minutes. */
+  manualMinutesPerWeek?: number;
 }
 export type GoalPreset = "raise_money" | "find_customers" | "learn_network" | "build_credibility";
 
@@ -70,6 +72,12 @@ export interface Belief {
   id: string; changeId: string; hypothesisId: string | "custom"; customText?: string;
   confidence: number;
   createdAt: string; outcome?: 0 | 1; resolvedAt?: string;
+  /** Where the picked explanation was in the model's own order (0 = the model's first). Undefined for the founder's own take. */
+  modelRank?: number;
+  /** Where it was on screen: explanations are shown in a shuffled order so the list order cannot steer the pick. */
+  shownRank?: number;
+  /** The confidence check at 80% and above: what the founder did when shown the case against their pick. */
+  challenge?: "kept" | "lowered";
 }
 
 // ---- opportunities ----

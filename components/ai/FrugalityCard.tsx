@@ -2,6 +2,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { getDB } from "@/lib/db";
 import { compact, computeFrugality } from "@/lib/frugality";
+import { callsFootprint, fmtWh, ledMinutes } from "@/lib/footprint";
 import { Card } from "@/components/ui/bits";
 
 /**
@@ -17,6 +18,8 @@ export function FrugalityCard() {
   const f = computeFrugality({ runs, snapshots, changes, calls });
   if (!f.scans) return null;
   const sentToModel = f.changesFound - f.droppedByRules;
+  const fp = callsFootprint(calls);
+  const g = fp.gCo2 < 1 ? fp.gCo2.toFixed(2) : fp.gCo2.toFixed(1);
   const allCached = f.aiCalls > 0 && f.fromCache === f.aiCalls;
   return (
     <Card className="mt-6 text-sm" data-testid="frugality" role="region" aria-label="What the AI cost">
@@ -35,6 +38,12 @@ export function FrugalityCard() {
           Sending every page whole to a large model would take about {compact(f.naiveTokens)} tokens.
           {f.tokens > 0 ? ` This funnel used ${f.savedPct}% fewer.` : " Nothing was sent to a model in this session."}
           <span className="text-stone-500"> An estimate: one copy of each page, a short prompt, a short answer.</span>
+        </p>
+      )}
+      {fp.estimated > 0 && (
+        <p className="mt-1 text-stone-700" data-testid="footprint">
+          {allCached ? "Recording these answers once used" : "These calls used"} about {fmtWh(fp.wh)} of electricity (≈ {g} g CO₂e, or a 10 W LED bulb for {Math.max(1, Math.round(ledMinutes(fp.wh)))} min){allCached ? "; replaying them here used practically none" : ""}.
+          <span className="text-stone-500"> An order-of-magnitude estimate with the open EcoLogits method, assuming cloud GPUs and a world-average grid.{fp.unknown ? ` ${fp.unknown} call${fp.unknown > 1 ? "s" : ""} on models whose size is not public are not counted.` : ""}</span>
         </p>
       )}
       {f.byModel.length > 0 && <p className="mt-1 text-xs text-stone-500">Models used: {f.byModel.map((m) => `${m.model} ×${m.calls}`).join(", ")}. No paid credits.</p>}

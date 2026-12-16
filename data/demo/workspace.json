@@ -21,7 +21,8 @@
     "goalPreset": "raise_money",
     "acceptOnline": true,
     "monthlyEventHours": 12,
-    "icpText": "Seed-stage software companies with 5-50 engineers that use GitHub, ship weekly, and have no dedicated QA team; fintech, devtools or SaaS; India, EU or US; remote-friendly."
+    "icpText": "Seed-stage software companies with 5-50 engineers that use GitHub, ship weekly, and have no dedicated QA team; fintech, devtools or SaaS; India, EU or US; remote-friendly.",
+    "manualMinutesPerWeek": 150
   },
   "parisHome": {
     "city": "Paris",

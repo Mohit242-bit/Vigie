@@ -68,7 +68,7 @@ export async function fetchRaw(c: Capture): Promise<{ html: string | null; fromC
   }
   const html = await r.text();
   fs.writeFileSync(f, html);
-  await sleep(2000);
+  await sleep(Math.max(2000, Number(process.env.WAYBACK_DELAY_MS ?? 2000))); // never faster than one download per 2 s
   return { html, fromCache: false };
 }
 

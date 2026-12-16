@@ -6,12 +6,12 @@ import { activeWorkspace, getDB } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { useProfile } from "@/lib/useProfile";
 import { runRivalsScan } from "@/lib/run/scan";
-import { saveDecision } from "@/lib/store";
 import { brier, calibrationBuckets } from "@/lib/rivals/calibration";
 import { resolveBeliefs } from "@/lib/rivals/resolve";
-import { decideChange } from "@/lib/rivals/decide";
+import { decideChange, type CallMeta } from "@/lib/rivals/decide";
 import { ChangeCard } from "@/components/rivals/ChangeCard";
 import { FiredTripwires } from "@/components/rivals/FiredTripwires";
+import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
 import { CapacityNotice } from "@/components/ai/CapacityNotice";
 import { cleanDomain } from "@/lib/api";
@@ -67,7 +67,7 @@ export default function Rivals() {
     catch (e) { setMsg(e instanceof Error ? e.message : "Scan failed"); }
     setBusy("");
   }
-  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string) => decideChange(db, changeId, choice, hid, conf, custom);
+  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) => decideChange(db, changeId, choice, hid, conf, custom, meta);
   // settle calls whose competing explanation has since been backed by a fired tripwire
   async function resolveAll() { await resolveBeliefs(db); }
   const nameOf = (id: string) => rivals.find((r) => r.id === id)?.name ?? "Rival";
@@ -108,8 +108,8 @@ export default function Rivals() {
       <FiredTripwires />
       <div className="mb-2 flex items-center gap-3"><h2 className="font-medium">Needs you ({open.length})</h2><Btn variant="ghost" onClick={resolveAll}>Update outcomes</Btn></div>
       <div className="space-y-3">
-        {open.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} onDecide={(ch, hid, conf, custom) => decide(c.id, ch, hid, conf, custom)} pastCalls={beliefs} />)}
-        {!open.length && <Empty>{rivals.length ? "Nothing needs you right now. Run the weekly scan, or check the Decision log for what was filtered." : "Add a rival to begin. Want to see it work first? Open Replay 2025."}</Empty>}
+        {open.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} onDecide={(ch, hid, conf, custom, meta) => decide(c.id, ch, hid, conf, custom, meta)} pastCalls={beliefs} />)}
+        {!open.length && <Empty>{rivals.length ? "Nothing needs you right now. Run the weekly scan, or check the Decision log for what was filtered." : "Add a rival to begin. Want to see it work first? Switch to the demo workspace (top right)."}</Empty>}
       </div>
       {done.length > 0 && <>
         <h2 className="mb-2 mt-6 font-medium">Decided</h2>
@@ -120,6 +120,7 @@ export default function Rivals() {
         {b ? <p className="mt-1 text-sm">Brier score {b.score} over {b.n} resolved calls (0 is perfect, 0.25 is a coin flip).</p> : <p className="mt-1 text-sm text-stone-600">Not enough settled calls yet ({(beliefs as Belief[]).filter((x) => x.outcome != null).length} of 3). A call is settled when a tripwire fires and shows which explanation was backed.</p>}
         <p className="mt-1 text-xs text-stone-500">{calibrationBuckets(beliefs as Belief[]).map((x) => `${x.label}: ${x.hitRate == null ? "–" : Math.round(x.hitRate * 100) + "%"} (n=${x.n})`).join(" · ")}</p>
       </Card>
+      <ThinkingReport />
     </div>
   );
 }

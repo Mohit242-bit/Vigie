@@ -8,7 +8,7 @@ import { newId } from "@/lib/ids";
 import { saveDecision } from "@/lib/store";
 import { weekEnd } from "@/lib/time";
 import { evaluateTripwires } from "@/lib/rivals/tripwires";
-import { ChangeCard } from "@/components/rivals/ChangeCard";
+import { ChangeCard, type CallMeta } from "@/components/rivals/ChangeCard";
 import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
 import type { ReplayFixture } from "@/lib/replay/types";
 import type { Change, Tripwire } from "@/lib/types";
@@ -66,9 +66,9 @@ export default function Replay() {
   const hidden = wChanges.filter((c) => c.status === "rule_rejected" || c.status === "ai_rejected");
   const name = (id: string) => fx.rivals.find((r) => r.id === id)?.name ?? "";
   const doneIds = new Set(decisions.map((d) => d.itemId));
-  async function decide(c: Change, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string) {
-    await saveDecision({ lens: "rivals", itemId: c.id, choice, confidence: conf, reason: custom || undefined });
-    await db.beliefs.add({ id: newId("bel"), changeId: c.id, hypothesisId: hid, customText: custom, confidence: conf, createdAt: new Date().toISOString() });
+  async function decide(c: Change, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) {
+    await saveDecision({ lens: "rivals", itemId: c.id, choice, confidence: hid ? conf : undefined, reason: custom || undefined });
+    if (hid) await db.beliefs.add({ id: newId("bel"), changeId: c.id, hypothesisId: hid, customText: custom, confidence: conf, createdAt: new Date().toISOString(), ...meta });
   }
   return (
     <div>
@@ -83,7 +83,7 @@ export default function Replay() {
         <p className="mt-2 text-xs text-stone-500">{fx.stats.valid} valid snapshots → {fx.stats.changes} changes → {fx.stats.ruleRejected} dropped by rules → {fx.stats.aiRejected} dropped by AI → {fx.stats.surfaced} shown to you. Models: {fx.models.triage} / {fx.models.analysis}.</p>
       </Card>
       <div className="space-y-3">
-        {shown.map((c) => <ChangeCard key={c.id} change={c} rivalName={name(c.rivalId)} decision={doneIds.has(c.id) ? decisions.find((d) => d.itemId === c.id)?.choice : undefined} belief={beliefs.find((b) => b.changeId === c.id)} onDecide={(ch, h, conf, cu) => decide(c, ch, h, conf, cu)} pastCalls={beliefs} hypothesisState={(h) => { const t = h.tripwires.map((x) => fired.get(x.id)).filter(Boolean); return t.some((x) => x && x !== "expired") ? "tripwire FIRED" : t.length === h.tripwires.length ? "expired" : "still open"; }} />)}
+        {shown.map((c) => <ChangeCard key={c.id} change={c} rivalName={name(c.rivalId)} decision={doneIds.has(c.id) ? decisions.find((d) => d.itemId === c.id)?.choice : undefined} belief={beliefs.find((b) => b.changeId === c.id)} onDecide={(ch, h, conf, cu, meta) => decide(c, ch, h, conf, cu, meta)} pastCalls={beliefs} hypothesisState={(h) => { const t = h.tripwires.map((x) => fired.get(x.id)).filter(Boolean); return t.some((x) => x && x !== "expired") ? "tripwire FIRED" : t.length === h.tripwires.length ? "expired" : "still open"; }} />)}
         {!shown.length && <Empty>A quiet week: nothing needed you.{hidden.length ? ` ${hidden.length} change${hidden.length > 1 ? "s were" : " was"} filtered out.` : ""}</Empty>}
       </div>
       {firedList.length > 0 && <Card className="mt-4 border-emerald-300"><p className="text-sm font-medium">Tripwires fired so far ({firedList.length})</p>{firedList.map((f) => <p key={f.id} className="mt-1 text-xs text-stone-700">“{f.desc}” fired on {f.at}: this supports <b>{f.hyp}</b> for the {name(f.rivalId)} change of {f.origin}. It does not prove it.</p>)}</Card>}

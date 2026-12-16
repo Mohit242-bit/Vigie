@@ -1,0 +1,9 @@
+# Never upload local secrets or caches to Vercel (keys go in the Vercel project settings instead)
+.env
+.env.*
+!.env.example
+.cache
+.next
+node_modules
+coverage
+*.log

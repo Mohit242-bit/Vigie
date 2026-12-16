@@ -5,12 +5,14 @@ import { useSyncExternalStore } from "react";
 import { activeWorkspace } from "@/lib/db";
 import { enterDemo, exitDemo } from "@/lib/demo";
 import { AiPill } from "@/components/ai/AiPill";
+import { useActiveTimeTracker } from "@/lib/useActiveTime";
 
-const NAV = [["/", "Brief"], ["/rivals", "Rivals"], ["/replay", "Replay 2025"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "About"]] as const;
+const NAV = [["/", "Brief"], ["/rivals", "Rivals"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "About"]] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const ws = useSyncExternalStore(() => () => {}, activeWorkspace, () => "live" as const);
+  useActiveTimeTracker();
   async function toggle() {
     if (ws === "live") await enterDemo(); else await exitDemo();
     window.location.href = "/";

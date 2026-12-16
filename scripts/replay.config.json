@@ -46,6 +46,6 @@
       ]
     }
   ],
-  "maxSnapshotsPerSource": 120,
+  "maxSnapshotsPerSource": 40,
   "onePerDay": true
 }

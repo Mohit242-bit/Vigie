@@ -8,7 +8,9 @@ import { useOpportunities, decideOpportunity } from "@/lib/opportunities/useOpps
 import { OppCard } from "@/components/opportunities/OppCard";
 import { FiredTripwires } from "@/components/rivals/FiredTripwires";
 import { FrugalityCard } from "@/components/ai/FrugalityCard";
+import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { JudgePath } from "@/components/brief/JudgePath";
+import { TimeSavedCard } from "@/components/brief/TimeSavedCard";
 import { Btn, Card, H1 } from "@/components/ui/bits";
 import { buildBriefMarkdown } from "@/lib/brief/markdown";
 
@@ -41,12 +43,14 @@ export default function Home() {
       <FiredTripwires limit={2} />
       <div className="mb-3 flex items-center"><h2 className="font-medium">Rivals ({changes.length})</h2><Link href="/rivals" className="ml-auto text-sm underline">Open</Link></div>
       {changes.slice(0, 3).map((c) => <Card key={c.id} className="mb-2 text-sm"><b>{rivals.find((r) => r.id === c.rivalId)?.name}</b>: {c.analysis?.summary ?? "changed"}</Card>)}
-      {!changes.length && <Card className="mb-2 text-sm text-stone-600">Nothing from rivals needs you. {rivals.length ? "" : <>Add one in <Link className="underline" href="/rivals">Rivals</Link>, or try <Link className="underline" href="/replay">Replay 2025</Link>.</>}</Card>}
+      {!changes.length && <Card className="mb-2 text-sm text-stone-600">Nothing from rivals needs you. {rivals.length ? "" : <>Add one in <Link className="underline" href="/rivals">Rivals</Link>, or try the demo workspace (top right).</>}</Card>}
       <div className="mb-3 mt-6 flex items-center"><h2 className="font-medium">Opportunities ({opps.needsYou.length})</h2><Link href="/opportunities" className="ml-auto text-sm underline">See all</Link></div>
       {opps.loading && <p className="text-sm text-stone-500">Looking for events…</p>}
       <div className="space-y-3">{opps.needsYou.map((o) => <OppCard key={o.id} o={o} goItems={goItems} budget={profile.monthlyEventHours} onDecide={(c, r) => decideOpportunity(o, c, r)} />)}</div>
       <div className="mb-3 mt-6 flex items-center"><h2 className="font-medium">Customers</h2><Link href="/customers" className="ml-auto text-sm underline">Open</Link></div>
       <Card className="text-sm text-stone-600">Companies hiring now that match your ideal customer are on the Customers page.</Card>
+      <TimeSavedCard profile={profile} demo={activeWorkspace() === "demo"} />
+      <ThinkingReport compact />
       <FrugalityCard />
       <Btn className="mt-6" onClick={exportMd}>Export this brief (Markdown)</Btn>
     </div>

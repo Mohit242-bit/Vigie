@@ -4,9 +4,13 @@ import { useAISettings, saveAISettings } from "@/lib/settings";
 import { clearWorkspace } from "@/lib/store";
 import { Btn, Card, H1 } from "@/components/ui/bits";
 import { CapacityPanel } from "@/components/ai/CapacityPanel";
+import { getDB } from "@/lib/db";
+import { useProfile } from "@/lib/useProfile";
+import { DEFAULT_MANUAL_MIN } from "@/components/brief/TimeSavedCard";
 
 export default function Settings() {
   const ai = useAISettings();
+  const profile = useProfile();
   const [h, setH] = useState<{ ai?: Record<string, boolean> } | null>(null);
   useEffect(() => { fetch("/api/health").then((r) => r.json()).then(setH).catch(() => setH({})); }, []);
   const field = "w-full rounded border border-stone-300 px-2 py-1.5 text-sm font-mono";
@@ -23,6 +27,16 @@ export default function Settings() {
         ))}
       </Card>
       <CapacityPanel />
+      {profile && (
+        <Card className="mt-4 space-y-2">
+          <h2 className="font-medium">Time-saved baseline</h2>
+          <label className="block text-sm"><span className="mb-1 block text-stone-600">Minutes a week you would spend by hand on rivals, events and possible customers</span>
+            <input type="number" min={0} max={2000} className="w-32 rounded border border-stone-300 px-2 py-1.5 text-sm" defaultValue={profile.manualMinutesPerWeek ?? DEFAULT_MANUAL_MIN}
+              onBlur={(e) => { const v = Math.max(0, Math.round(Number(e.target.value))); if (Number.isFinite(v)) getDB().profile.update("me", { manualMinutesPerWeek: v || undefined }); }} />
+          </label>
+          <p className="text-xs text-stone-600">Your estimate. Vigie measures its own side (active time in this browser) and the Brief compares the two each week.</p>
+        </Card>
+      )}
       <Card className="mt-4 space-y-2">
         <h2 className="font-medium">Your data</h2>
         <p className="text-xs text-stone-600">Everything is stored in this browser (IndexedDB). Clearing it cannot be undone.</p>
