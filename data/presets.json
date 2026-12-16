@@ -1,0 +1,177 @@
+{
+  "fxToUsd": {
+    "USD": 1,
+    "EUR": 1.08,
+    "GBP": 1.27,
+    "INR": 0.012
+  },
+  "weights": {
+    "default": {
+      "loc": 0.3,
+      "fit": 0.25,
+      "value": 0.15,
+      "urgency": 0.15,
+      "quality": 0.15
+    },
+    "raise_money": {
+      "loc": 0.25,
+      "fit": 0.25,
+      "value": 0.2,
+      "urgency": 0.15,
+      "quality": 0.15
+    }
+  },
+  "typeWeight": {
+    "raise_money": {
+      "pitch_competition": 1,
+      "demo_day": 1,
+      "accelerator": 0.9,
+      "grant": 0.9,
+      "conference": 0.6,
+      "competition": 0.5,
+      "meetup": 0.4,
+      "hackathon": 0.4,
+      "other": 0.3
+    },
+    "find_customers": {
+      "conference": 1,
+      "meetup": 0.8,
+      "demo_day": 0.6,
+      "pitch_competition": 0.5,
+      "accelerator": 0.5,
+      "competition": 0.3,
+      "hackathon": 0.3,
+      "grant": 0.2,
+      "other": 0.3
+    },
+    "learn_network": {
+      "meetup": 1,
+      "conference": 0.8,
+      "hackathon": 0.8,
+      "pitch_competition": 0.6,
+      "demo_day": 0.6,
+      "accelerator": 0.5,
+      "competition": 0.5,
+      "grant": 0.3,
+      "other": 0.4
+    },
+    "build_credibility": {
+      "hackathon": 1,
+      "competition": 0.9,
+      "pitch_competition": 0.9,
+      "accelerator": 0.8,
+      "grant": 0.6,
+      "demo_day": 0.6,
+      "conference": 0.5,
+      "meetup": 0.3,
+      "other": 0.3
+    }
+  },
+  "baseHours": {
+    "hackathon_online": 20,
+    "hackathon_in_person": 30,
+    "pitch_competition": 10,
+    "demo_day": 6,
+    "accelerator": 12,
+    "grant": 15,
+    "conference": 8,
+    "meetup": 3,
+    "competition": 12,
+    "other": 4
+  },
+  "expandedTags": {
+    "ai": [
+      "machine learning",
+      "ml",
+      "artificial intelligence",
+      "genai",
+      "generative ai",
+      "llm",
+      "agents"
+    ],
+    "devtools": [
+      "developer tools",
+      "dev tools",
+      "developer",
+      "open source",
+      "api"
+    ],
+    "saas": [
+      "b2b",
+      "software",
+      "cloud"
+    ],
+    "fintech": [
+      "finance",
+      "payments",
+      "banking",
+      "web3",
+      "defi"
+    ],
+    "healthtech": [
+      "health",
+      "healthcare",
+      "medtech"
+    ],
+    "edtech": [
+      "education",
+      "learning"
+    ],
+    "climate": [
+      "sustainability",
+      "cleantech",
+      "energy"
+    ]
+  },
+  "lumaCities": [
+    {
+      "slug": "bengaluru",
+      "lat": 12.9716,
+      "lon": 77.5946
+    },
+    {
+      "slug": "mumbai",
+      "lat": 19.076,
+      "lon": 72.8777
+    },
+    {
+      "slug": "new-delhi",
+      "lat": 28.6139,
+      "lon": 77.209
+    },
+    {
+      "slug": "paris",
+      "lat": 48.8566,
+      "lon": 2.3522
+    },
+    {
+      "slug": "london",
+      "lat": 51.5072,
+      "lon": -0.1276
+    },
+    {
+      "slug": "sf",
+      "lat": 37.7749,
+      "lon": -122.4194
+    },
+    {
+      "slug": "nyc",
+      "lat": 40.7128,
+      "lon": -74.006
+    },
+    {
+      "slug": "berlin",
+      "lat": 52.52,
+      "lon": 13.405
+    },
+    {
+      "slug": "singapore",
+      "lat": 1.3521,
+      "lon": 103.8198
+    }
+  ],
+  "onlineLocScore": 0.7,
+  "needsYouMinScore": 0.6,
+  "ruleThresholdDefault": 2.5,
+  "monthlyEventHoursDefault": 12
+}

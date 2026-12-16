@@ -1,0 +1,125 @@
+"use client";
+import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { useLiveQuery } from "dexie-react-hooks";
+import { activeWorkspace, getDB } from "@/lib/db";
+import { newId } from "@/lib/ids";
+import { useProfile } from "@/lib/useProfile";
+import { runRivalsScan } from "@/lib/run/scan";
+import { saveDecision } from "@/lib/store";
+import { brier, calibrationBuckets } from "@/lib/rivals/calibration";
+import { resolveBeliefs } from "@/lib/rivals/resolve";
+import { decideChange } from "@/lib/rivals/decide";
+import { ChangeCard } from "@/components/rivals/ChangeCard";
+import { FiredTripwires } from "@/components/rivals/FiredTripwires";
+import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
+import { CapacityNotice } from "@/components/ai/CapacityNotice";
+import { cleanDomain } from "@/lib/api";
+import { restartDemoStory } from "@/lib/demo";
+import { DEMO_WEEKS } from "@/lib/demoRivals";
+import type { Belief, Source } from "@/lib/types";
+
+interface Found { type: Source["type"]; url: string }
+interface Disc { domain: string; found: Found[]; ats: { kind: "greenhouse" | "lever" | "ashby"; slug: string; count: number }[]; skipped: { url: string; reason: string }[] }
+
+export default function Rivals() {
+  const profile = useProfile();
+  const db = getDB();
+  const rivals = useLiveQuery(() => db.rivals.toArray(), [], []) ?? [];
+  const sources = useLiveQuery(() => db.sources.toArray(), [], []) ?? [];
+  const changes = useLiveQuery(() => db.changes.orderBy("toAt").reverse().toArray(), [], []) ?? [];
+  const decisions = useLiveQuery(() => db.decisions.where("lens").equals("rivals").toArray(), [], []) ?? [];
+  const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
+  const tripwires = useLiveQuery(() => db.tripwires.toArray(), [], []) ?? [];
+  const ws = useSyncExternalStore(() => () => {}, activeWorkspace, () => "live" as const);
+  const scansDone = useLiveQuery(() => db.snapshots.where("sourceId").equals("src_demo_bl_pricing").count(), [], 0) ?? 0;
+  const [domain, setDomain] = useState("");
+  const [disc, setDisc] = useState<Disc | null>(null);
+  const [pick, setPick] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState("");
+  const [msg, setMsg] = useState("");
+  if (profile === undefined) return null;
+  if (!profile) return <Empty>Set up your startup first. <Link className="underline" href="/onboarding">Open setup</Link></Empty>;
+
+  async function discover() {
+    const d = cleanDomain(domain);
+    if (!d) return setMsg("That doesn't look like a domain. Try cursor.com");
+    setBusy("Looking for pricing, changelog and careers pages…"); setMsg(""); setDisc(null);
+    try {
+      const j = await (await fetch("/api/discover", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ domain: d }) })).json();
+      if (!j.ok) setMsg(`Couldn't read ${d}: ${j.error ?? "unknown error"}`);
+      else { setDisc(j); setPick(new Set([...j.found.map((f: Found) => f.url), ...j.ats.map((a: { kind: string; slug: string }) => `ats:${a.kind}:${a.slug}`)])); }
+    } catch { setMsg("Network error while looking for pages."); }
+    setBusy("");
+  }
+  async function addRival() {
+    if (!disc) return;
+    const id = newId("rv");
+    await db.rivals.add({ id, name: disc.domain.replace(/^www\./, "").split(".")[0].replace(/^./, (c) => c.toUpperCase()), domain: disc.domain });
+    for (const f of disc.found) if (pick.has(f.url)) await db.sources.add({ id: newId("src"), rivalId: id, type: f.type, url: f.url, engine: "builtin", enabled: true, status: "ok" });
+    for (const a of disc.ats) if (pick.has(`ats:${a.kind}:${a.slug}`)) await db.sources.add({ id: newId("src"), rivalId: id, type: "jobs", url: `https://${disc.domain}/careers`, engine: "builtin", ats: { kind: a.kind, slug: a.slug }, enabled: true, status: "ok" });
+    setDisc(null); setDomain("");
+    setMsg("Added. The first scan only records a baseline; changes show up from the second scan on.");
+  }
+  async function scan() {
+    setBusy("Scanning…"); setMsg("");
+    try { const r = await runRivalsScan((p) => setBusy(`${p.step}${p.detail ? " · " + p.detail : ""}`)); setMsg(`Done. Read ${r.counters.read} pages, ${r.counters.needYou} need you.`); }
+    catch (e) { setMsg(e instanceof Error ? e.message : "Scan failed"); }
+    setBusy("");
+  }
+  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string) => decideChange(db, changeId, choice, hid, conf, custom);
+  // settle calls whose competing explanation has since been backed by a fired tripwire
+  async function resolveAll() { await resolveBeliefs(db); }
+  const nameOf = (id: string) => rivals.find((r) => r.id === id)?.name ?? "Rival";
+  const open = changes.filter((c) => c.status === "surfaced" || c.status === "overturned");
+  const done = changes.filter((c) => c.status === "decided");
+  const b = brier(beliefs as Belief[]);
+  return (
+    <div>
+      <H1 sub="Add the products you compete with. Vigie reads their public pages once a week and tells you which changes matter, with proof.">Rivals</H1>
+      <CapacityNotice cachedStory={ws === "demo"} />
+      {ws === "demo" && (
+        <Card className="mb-4 border-amber-300 bg-amber-50 text-sm" data-testid="demo-story">
+          <p className="font-medium">Demo story: two fictional rivals, eight simulated weeks</p>
+          <p className="mt-1 text-stone-700">Each scan moves their pages one week forward{scansDone > 0 ? ` (you have played ${Math.min(scansDone, DEMO_WEEKS)} of ${DEMO_WEEKS})` : ""}. The pages are simulated and offline, and the AI answers for this story are cached, so it spends none of the free AI quota and behaves the same every time. Scan 3 surfaces a price rise and arms tripwires for the competing explanations; scan 5 surfaces a new plan that fires the tripwires the price rise armed. Scans 7 and 8 fire more, which settle your other calls and bring up your calibration. Decide on each card as it appears.</p>
+          <Btn className="mt-2" disabled={!!busy} onClick={async () => { await restartDemoStory(); setMsg("Story restarted at week 0."); }}>Restart the story</Btn>
+        </Card>
+      )}
+      <Card className="mb-4">
+        <div className="flex flex-wrap gap-2">
+          <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="rival domain, e.g. cursor.com" className="flex-1 rounded border border-stone-300 px-2 py-1.5 text-sm" />
+          <Btn onClick={discover} disabled={!!busy}>Find pages</Btn>
+          <Btn variant="primary" onClick={scan} disabled={!!busy || !sources.length}>{ws === "demo" && scansDone > 0 ? `Run weekly scan (week ${Math.min(scansDone + 1, DEMO_WEEKS)})` : "Run weekly scan"}</Btn>
+        </div>
+        {busy && <p className="mt-2 text-xs text-stone-600">{busy}</p>}
+        {msg && <p className="mt-2 text-xs text-stone-700">{msg}</p>}
+        {disc && (
+          <div className="mt-3 space-y-1 text-sm">
+            <p className="font-medium">Found on {disc.domain}:</p>
+            {disc.found.map((f) => <label key={f.url} className="flex gap-2"><input type="checkbox" checked={pick.has(f.url)} onChange={() => setPick((s) => { const n = new Set(s); n.has(f.url) ? n.delete(f.url) : n.add(f.url); return n; })} />{f.type}: <span className="text-stone-600">{f.url}</span></label>)}
+            {disc.ats.map((a) => { const k = `ats:${a.kind}:${a.slug}`; return <label key={k} className="flex gap-2"><input type="checkbox" checked={pick.has(k)} onChange={() => setPick((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; })} />jobs via {a.kind} ({a.count} open roles)</label>; })}
+            {!disc.found.length && !disc.ats.length && <p className="text-stone-600">No readable pages. Some sites need a real browser, which Vigie doesn't use.</p>}
+            {disc.skipped.length > 0 && <p className="text-xs text-stone-500">Skipped: {disc.skipped.map((s) => `${s.url.replace(/^https?:\/\//, "")} (${s.reason})`).join(", ")}</p>}
+            <Btn variant="primary" onClick={addRival} disabled={!pick.size}>Track these</Btn>
+          </div>
+        )}
+      </Card>
+      {rivals.length > 0 && <div className="mb-4 flex flex-wrap gap-2">{rivals.map((r) => <Badge key={r.id}>{r.name} · {sources.filter((s) => s.rivalId === r.id).length} sources{sources.some((s) => s.rivalId === r.id && s.status !== "ok") ? " ⚠" : ""}</Badge>)}</div>}
+      <FiredTripwires />
+      <div className="mb-2 flex items-center gap-3"><h2 className="font-medium">Needs you ({open.length})</h2><Btn variant="ghost" onClick={resolveAll}>Update outcomes</Btn></div>
+      <div className="space-y-3">
+        {open.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} onDecide={(ch, hid, conf, custom) => decide(c.id, ch, hid, conf, custom)} pastCalls={beliefs} />)}
+        {!open.length && <Empty>{rivals.length ? "Nothing needs you right now. Run the weekly scan, or check the Decision log for what was filtered." : "Add a rival to begin. Want to see it work first? Open Replay 2025."}</Empty>}
+      </div>
+      {done.length > 0 && <>
+        <h2 className="mb-2 mt-6 font-medium">Decided</h2>
+        <div className="space-y-3">{done.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} decision={decisions.find((d) => d.itemId === c.id)?.choice} belief={beliefs.find((x) => x.changeId === c.id)} hypothesisState={(h) => { const t = tripwires.filter((x) => x.hypothesisId === h.id); return t.some((x) => x.status === "fired") ? "tripwire fired" : t.every((x) => x.status === "expired") ? "expired" : "still open"; }} />)}</div>
+      </>}
+      <Card className="mt-6">
+        <h2 className="font-medium">Your calibration</h2>
+        {b ? <p className="mt-1 text-sm">Brier score {b.score} over {b.n} resolved calls (0 is perfect, 0.25 is a coin flip).</p> : <p className="mt-1 text-sm text-stone-600">Not enough settled calls yet ({(beliefs as Belief[]).filter((x) => x.outcome != null).length} of 3). A call is settled when a tripwire fires and shows which explanation was backed.</p>}
+        <p className="mt-1 text-xs text-stone-500">{calibrationBuckets(beliefs as Belief[]).map((x) => `${x.label}: ${x.hitRate == null ? "–" : Math.round(x.hitRate * 100) + "%"} (n=${x.n})`).join(" · ")}</p>
+      </Card>
+    </div>
+  );
+}

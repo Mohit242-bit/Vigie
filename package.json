@@ -6,21 +6,52 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "geo:build": "tsx scripts/build-geo.ts",
+    "replay:build": "tsx scripts/build-replay.ts",
+    "demo:refresh": "tsx scripts/refresh-demo-cache.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "replay:fetch": "tsx scripts/fetch-wayback.ts",
+    "bake:demo": "tsx scripts/bake-demo-cache.ts",
+    "ai:probe": "tsx scripts/ai-probe.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "story:trace": "tsx scripts/story-trace.ts"
   },
   "dependencies": {
+    "cheerio": "^1.2.0",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "diff": "^9.0.0",
+    "ics": "^3.13.2",
+    "ipaddr.js": "^2.5.0",
+    "lucide-react": "^1.92.0",
+    "minisearch": "^7.2.0",
+    "nanoid": "^5.1.16",
     "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "robots-parser": "^3.1.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/adm-zip": "^0.5.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "adm-zip": "^0.6.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
+    "fake-indexeddb": "^6.2.9",
+    "p-limit": "^7.3.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

@@ -1,0 +1,270 @@
+{
+  "pricing_up": [
+    {
+      "label": "Moving upmarket",
+      "explanation": "Raising entry prices to focus on larger customers.",
+      "tripwires": [
+        {
+          "type": "job_signal",
+          "params": {
+            "function": "enterprise",
+            "minCount": 2
+          },
+          "windowDays": 60,
+          "description": "2+ enterprise sales roles posted"
+        },
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "SSO|SOC 2|enterprise"
+          },
+          "windowDays": 60,
+          "description": "Enterprise features appear on site"
+        }
+      ]
+    },
+    {
+      "label": "Passing on rising costs",
+      "explanation": "Model or infra costs pushed prices up; usage limits likely follow.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "usage|credits|tokens|compute|rate limit"
+          },
+          "windowDays": 45,
+          "description": "Usage/credit language added"
+        },
+        {
+          "type": "price_change",
+          "params": {
+            "direction": "up"
+          },
+          "windowDays": 90,
+          "description": "Another price increase"
+        }
+      ]
+    },
+    {
+      "label": "Price test",
+      "explanation": "Testing willingness to pay; may revert.",
+      "tripwires": [
+        {
+          "type": "page_revert",
+          "params": {},
+          "windowDays": 30,
+          "description": "Price change reverted"
+        }
+      ]
+    }
+  ],
+  "pricing_down": [
+    {
+      "label": "Growth push",
+      "explanation": "Cutting price or adding free tier to grab share.",
+      "tripwires": [
+        {
+          "type": "job_signal",
+          "params": {
+            "function": "marketing",
+            "minCount": 2
+          },
+          "windowDays": 60,
+          "description": "2+ growth/marketing roles"
+        },
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "free|trial|no credit card"
+          },
+          "windowDays": 30,
+          "description": "Free/trial messaging expands"
+        }
+      ]
+    },
+    {
+      "label": "Losing deals on price",
+      "explanation": "Competitive pressure forced a cut.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "compare|vs\\.?|switch from|migrate"
+          },
+          "windowDays": 60,
+          "description": "Comparison/switching pages appear"
+        }
+      ]
+    },
+    {
+      "label": "Repackaging before a premium tier",
+      "explanation": "Cheaper entry now, new top tier soon.",
+      "tripwires": [
+        {
+          "type": "plan_change",
+          "params": {
+            "change": "added"
+          },
+          "windowDays": 45,
+          "description": "A new plan is added"
+        }
+      ]
+    }
+  ],
+  "feature": [
+    {
+      "label": "Moving into your segment",
+      "explanation": "The feature targets the same customers you do.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "{icpTerms}"
+          },
+          "windowDays": 60,
+          "description": "Your ICP terms appear in their copy"
+        }
+      ]
+    },
+    {
+      "label": "Platform expansion",
+      "explanation": "Broadening the product into a platform.",
+      "tripwires": [
+        {
+          "type": "job_signal",
+          "params": {
+            "function": "engineering",
+            "minCount": 3
+          },
+          "windowDays": 60,
+          "description": "3+ engineering roles"
+        },
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "api|integrations?|marketplace|sdk"
+          },
+          "windowDays": 60,
+          "description": "API/integration language added"
+        }
+      ]
+    },
+    {
+      "label": "Catching up to the market",
+      "explanation": "Parity feature, not a strategic shift.",
+      "tripwires": [
+        {
+          "type": "manual",
+          "params": {
+            "question": "Do 2+ other rivals already offer this?"
+          },
+          "windowDays": 14,
+          "description": "Check other rivals"
+        }
+      ]
+    }
+  ],
+  "hiring": [
+    {
+      "label": "New market entry",
+      "explanation": "Hiring in a new country or segment.",
+      "tripwires": [
+        {
+          "type": "job_signal",
+          "params": {
+            "function": "sales",
+            "minCount": 2
+          },
+          "windowDays": 45,
+          "description": "More sales roles in the new market"
+        }
+      ]
+    },
+    {
+      "label": "Fresh funding",
+      "explanation": "A raise is funding the hiring surge.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "raised|series [abc]|funding|investors?"
+          },
+          "windowDays": 60,
+          "description": "Funding announcement appears"
+        }
+      ]
+    },
+    {
+      "label": "Backfilling churn",
+      "explanation": "Replacing departures; no strategic change.",
+      "tripwires": [
+        {
+          "type": "manual",
+          "params": {
+            "question": "Were similar roles removed recently?"
+          },
+          "windowDays": 30,
+          "description": "Check removed roles"
+        }
+      ]
+    }
+  ],
+  "positioning": [
+    {
+      "label": "Repositioning to a new customer",
+      "explanation": "Homepage copy now speaks to a different buyer.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "{icpTerms}"
+          },
+          "windowDays": 60,
+          "description": "Your ICP terms appear"
+        }
+      ]
+    },
+    {
+      "label": "Copy/SEO test",
+      "explanation": "Wording experiment; may revert.",
+      "tripwires": [
+        {
+          "type": "page_revert",
+          "params": {},
+          "windowDays": 30,
+          "description": "Copy reverted"
+        }
+      ]
+    }
+  ],
+  "other": [
+    {
+      "label": "Housekeeping",
+      "explanation": "Routine update without strategic meaning.",
+      "tripwires": [
+        {
+          "type": "manual",
+          "params": {
+            "question": "Anything here you'd act on?"
+          },
+          "windowDays": 14,
+          "description": "Founder check"
+        }
+      ]
+    },
+    {
+      "label": "Early signal of a bigger move",
+      "explanation": "Small change that may precede something larger.",
+      "tripwires": [
+        {
+          "type": "keyword",
+          "params": {
+            "pattern": "coming soon|waitlist|early access|beta"
+          },
+          "windowDays": 45,
+          "description": "Launch language appears"
+        }
+      ]
+    }
+  ]
+}

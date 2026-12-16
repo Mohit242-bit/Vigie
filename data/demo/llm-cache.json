@@ -1,0 +1,708 @@
+{
+ "version": 1,
+ "bakedAt": "2026-12-16",
+ "note": "Pre-baked model outputs for the canned demo workspace. Regenerate with `npm run bake:demo` after changing prompts.",
+ "entries": {
+  "48a530fb9bf48d71128f3699269666cb233b24e87a2c5461dca1e55911f94603": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "surface",
+      "category": "feature",
+      "reason": "New PR review agent beta on paid plans",
+      "confidence": 0.95
+     },
+     {
+      "id": "C2",
+      "decision": "ignore",
+      "category": "other",
+      "reason": "Team count update only",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 530,
+    "tokensOut": 131
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "7ce8031e132a2610eeb189a056a8866e0ab49f8a526c40efefd4316f7349f875": {
+   "data": {
+    "summary": "Brightloom Code launched a beta PR review agent that reads pull requests, flags risky changes, suggests tests, and is offered on Pro and Teams plans.",
+    "evidence": [
+     {
+      "quote": "Launched the PR review agent (beta). It reads every pull request, flags risky changes and suggests tests. Available on Pro and Teams plans.",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Planned product expansion",
+      "explanation": "Brightloom is extending its platform with new functionality as part of its roadmap, adding a PR review agent to broaden the feature set for existing customers.",
+      "tripwires": [
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "feature|release"
+        },
+        "windowDays": 30,
+        "description": "Mentions of new feature or release in communications"
+       }
+      ]
+     },
+     {
+      "label": "Beta testing rollout",
+      "explanation": "The agent is introduced in beta to collect user feedback and iterate before a full production launch, typical for early-stage feature validation.",
+      "tripwires": [
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "beta|feedback"
+        },
+        "windowDays": 30,
+        "description": "References to beta feedback or surveys"
+       }
+      ]
+     },
+     {
+      "label": "Competitive counter‑move",
+      "explanation": "Brightloom may be reacting to rivals like CodePilot Labs by entering the PR review market to capture overlapping customers.",
+      "tripwires": [
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "competitor|CodePilot"
+        },
+        "windowDays": 30,
+        "description": "Talk of competitor activity or CodePilot in announcements"
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "Adds direct competition in PR review automation",
+     "May pressure pricing or feature differentiation",
+     "Signals market validation of PR‑review demand"
+    ],
+    "questionsForFounder": [
+     "Will you consider adding a similar PR review capability?",
+     "How will you differentiate if Brightloom targets the same seed‑stage engineering teams?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokensIn": 791,
+    "tokensOut": 1169
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "c1adc96c5bdec3dcdcb7c216d09470c062762ae436fe596ca2c25ac2e48c7d5b": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "surface",
+      "category": "pricing",
+      "reason": "Pro and Teams plans increased 20-25%",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 551,
+    "tokensOut": 93
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "6401f18c64b1f18b7e8fde492863cfd403325f5ea1dc79e12e7dc702ca021b2f": {
+   "data": {
+    "summary": "Brightloom Code raised Pro monthly price from $20 to $25 and Teams from $40 to $48, adding an annual billing discount note.",
+    "evidence": [
+     {
+      "quote": "$20 /month ⏎ Everything in Hobby, plus unlimited completions and the PR review agent ⏎ Teams ⏎ $40 /month per user",
+      "side": "before"
+     },
+     {
+      "quote": "$25 /month ⏎ Everything in Hobby, plus unlimited completions and the PR review agent ⏎ Teams ⏎ $48 /month per user ⏎⏎ Annual billing saves 15%",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Routine price adjustment",
+      "explanation": "Brightloom updated pricing to reflect higher operating costs or market rates, a standard quarterly or annual revision.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "up",
+         "minPct": 15
+        },
+        "windowDays": 30,
+        "description": "Pro or Teams monthly price rises further"
+       },
+       {
+        "type": "plan_change",
+        "params": {
+         "change": "added"
+        },
+        "windowDays": 30,
+        "description": "New annual billing option appears"
+       }
+      ]
+     },
+     {
+      "label": "Price test for elasticity",
+      "explanation": "The company may be experimenting with higher price points to gauge customer sensitivity before a broader rollout.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "up",
+         "minPct": 10
+        },
+        "windowDays": 60,
+        "description": "Further price adjustments observed"
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "beta|agent"
+        },
+        "windowDays": 45,
+        "description": "Mentions of beta or agent features in marketing"
+       }
+      ]
+     },
+     {
+      "label": "Moving upmarket with added value",
+      "explanation": "Brightloom may be repositioning toward larger teams, adding premium features like annual discounts to justify higher prices.",
+      "tripwires": [
+       {
+        "type": "plan_change",
+        "params": {
+         "change": "added"
+        },
+        "windowDays": 30,
+        "description": "New enterprise tier introduced"
+       },
+       {
+        "type": "job_signal",
+        "params": {
+         "function": "enterprise",
+         "minCount": 1
+        },
+        "windowDays": 60,
+        "description": "Hiring enterprise sales staff"
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "Competitor price hike may set higher market price expectations.",
+     "If price rise reflects added value, CodePilot must emphasize differentiating features.",
+     "Shift toward upmarket could affect willingness of small teams to pay."
+    ],
+    "questionsForFounder": [
+     "Do we anticipate similar pricing pressures, and how would we justify a price increase to our target segment?",
+     "Should we monitor Brightloom's feature announcements to assess if they're adding premium capabilities?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokensIn": 864,
+    "tokensOut": 1534
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "7c08feb22e86d983e7e6ef177fe48e3f178e52eaa34bfa67e866bfb55cf096ba": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "ignore",
+      "category": "other",
+      "reason": "Cosmetic UI tweak",
+      "confidence": 0.95
+     },
+     {
+      "id": "C2",
+      "decision": "surface",
+      "category": "pricing",
+      "reason": "Price cut and free trial",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 558,
+    "tokensOut": 104
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "2f97cf5ac155277e397ebb977d0f39a7ce589f24b32c32cc6f54d5dd87132661": {
+   "data": {
+    "summary": "Quillstone Review reduced its Pro plan price from $18 to $12 per user per month and added a 14-day free trial requiring no credit card.",
+    "evidence": [
+     {
+      "quote": "$18 /month per user",
+      "side": "before"
+     },
+     {
+      "quote": "$12 /month per user",
+      "side": "after"
+     },
+     {
+      "quote": "14-day free trial, no credit card required",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Aggressive growth acquisition push",
+      "explanation": "Lowering price and removing credit card friction aims to maximize trial-to-paid conversion for small teams, prioritizing market share over immediate revenue.",
+      "tripwires": [
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "free trial|no credit card"
+        },
+        "windowDays": 30,
+        "description": "Check for expanded trial messaging in marketing."
+       },
+       {
+        "type": "job_signal",
+        "params": {
+         "function": "sales",
+         "minCount": 1
+        },
+        "windowDays": 60,
+        "description": "Monitor for new sales or growth roles."
+       }
+      ]
+     },
+     {
+      "label": "Routine pricing cleanup and test",
+      "explanation": "The change may be a simple A/B test or a routine update to standardize trial mechanics without a broader strategic shift.",
+      "tripwires": [
+       {
+        "type": "page_revert",
+        "params": {},
+        "windowDays": 30,
+        "description": "Check if pricing reverts to $18 or trial is removed."
+       },
+       {
+        "type": "manual",
+        "params": {
+         "question": "Did Quillstone announce a specific pricing experiment?"
+        },
+        "windowDays": 14,
+        "description": "Verify if this was a publicized test."
+       }
+      ]
+     },
+     {
+      "label": "Response to competitive pressure",
+      "explanation": "Quillstone may be reacting to competitors like CodePilot offering lower entry prices or better trial terms to prevent churn among seed-stage teams.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "down",
+         "minPct": 10
+        },
+        "windowDays": 90,
+        "description": "Watch for further price drops or competitor matches."
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "competitor|alternative|switch"
+        },
+        "windowDays": 60,
+        "description": "Look for comparison content targeting rivals."
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "The lower price point ($12) may compress your margin if you match it, or highlight your value if you hold price.",
+     "The 'no credit card' trial lowers the barrier for your ICP, potentially increasing trial volume but requiring better activation.",
+     "This move targets the same seed-stage, 5-50 engineer segment, intensifying direct competition for early adopters."
+    ],
+    "questionsForFounder": [
+     "Is your current trial friction higher than 'no credit card', and does that impact your conversion rate?",
+     "Do you have the margin to match $12/user, or does your value proposition justify a higher price point?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "tokensIn": 794,
+    "tokensOut": 865
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "9e22d07a4f4d054e27c09912a97ae229c35cec1dc03f059ec01ee53be5697f77": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "surface",
+      "category": "pricing",
+      "reason": "New Business plan with SSO/SAML/SOC2 may shift target market",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 498,
+    "tokensOut": 85
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "7ca16aac4e7ffb72e1f965c9acfca0d113c953e86389be1104d743128740b92d": {
+   "data": {
+    "summary": "Brightloom added a Business plan at $60/mo, including SSO, SAML, SOC 2.",
+    "evidence": [
+     {
+      "quote": "Business ⏎ $60 /month per user ⏎ Everything in Teams, plus SSO, SAML and a SOC 2 report",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Upmarket expansion",
+      "explanation": "Brightloom targets larger enterprises needing SSO/SAML/SOC 2, adding a higher‑priced plan.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "up",
+         "minPct": 20
+        },
+        "windowDays": 30,
+        "description": "Future price hikes above 20%."
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "enterprise|sso|saml|soc 2"
+        },
+        "windowDays": 30,
+        "description": "New content mentioning enterprise compliance."
+       }
+      ]
+     },
+     {
+      "label": "Cost recovery",
+      "explanation": "Rising costs prompted price increases on existing plans and a new Business tier to offset expenses.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "up",
+         "minPct": 20
+        },
+        "windowDays": 30,
+        "description": "Continued price increases."
+       },
+       {
+        "type": "plan_change",
+        "params": {
+         "change": "added"
+        },
+        "windowDays": 30,
+        "description": "New plan introductions."
+       }
+      ]
+     },
+     {
+      "label": "Routine update",
+      "explanation": "Brightloom simply rolled out a new plan as part of regular feature updates.",
+      "tripwires": [
+       {
+        "type": "manual",
+        "params": {
+         "question": "Did Brightloom announce a new plan?"
+        },
+        "windowDays": 30,
+        "description": "Answer to the question."
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "business|sso|saml|soc 2"
+        },
+        "windowDays": 30,
+        "description": "Mentions of the new plan."
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "Increased competition for enterprise clients.",
+     "May pressure your pricing strategy.",
+     "Could shift focus to compliance features."
+    ],
+    "questionsForFounder": [
+     "Do you plan to target enterprises requiring SSO/SAML?",
+     "Is compliance a key selling point for your product?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 843,
+    "tokensOut": 1901
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "ac1b959bf956c00e7bdd9e9456b3583eb1c289447bb95efdd43e77e16baa48a8": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "surface",
+      "category": "feature",
+      "reason": "API and integrations now on all plans, may shift pricing/positioning",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 485,
+    "tokensOut": 135
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "d7e0a39e851e377cda8180c298fe172b9dff2ccb05ee580a4c7735a438a5a546": {
+   "data": {
+    "summary": "Brightloom added a public API, Jira/GitLab/Linear integrations, and audit‑log export to all plans, targeting enterprise teams.",
+    "evidence": [
+     {
+      "quote": "A public API and Jira, GitLab and Linear integrations are now available on every plan, with audit-log export for enterprise teams.",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Routine feature standardization",
+      "explanation": "Brightloom is aligning its product suite by making the public API and key integrations available on all plans, a typical incremental improvement.",
+      "tripwires": [
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "public API|integration"
+        },
+        "windowDays": 30,
+        "description": "Future updates mention API or integrations"
+       }
+      ]
+     },
+     {
+      "label": "Enterprise upsell push",
+      "explanation": "The addition of audit‑log export and universal API suggests Brightloom is enhancing enterprise‑grade capabilities to justify higher pricing or new enterprise plans.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "up",
+         "minPct": 10
+        },
+        "windowDays": 60,
+        "description": "Price increase on any plan"
+       },
+       {
+        "type": "plan_change",
+        "params": {
+         "change": "added"
+        },
+        "windowDays": 60,
+        "description": "New enterprise‑focused plan announced"
+       }
+      ]
+     },
+     {
+      "label": "Competitive response",
+      "explanation": "Recent competitor moves (beta agents, price hikes) may have pressured Brightloom to broaden its API and integrations to retain market share.",
+      "tripwires": [
+       {
+        "type": "job_signal",
+        "params": {
+         "function": "sales",
+         "minCount": 2
+        },
+        "windowDays": 45,
+        "description": "Hiring surge for sales roles"
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "beta|agent"
+        },
+        "windowDays": 45,
+        "description": "Mentions of beta or agent features"
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "Brightloom's broader API reduces differentiation for CodePilot Labs' API offering.",
+     "Enterprise‑grade audit‑log may raise compliance expectations for competitors.",
+     "Potential price pressure if Brightloom leverages new features to increase pricing."
+    ],
+    "questionsForFounder": [
+     "Should we accelerate our own API and integration roadmap to maintain competitiveness?",
+     "Do we need to add enterprise compliance features such as audit‑log export?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokensIn": 862,
+    "tokensOut": 2044
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "882915bef71dcf9e30a003221aa0657db14dc5339064829813bfe067a5cf333a": {
+   "data": {
+    "results": [
+     {
+      "id": "C1",
+      "decision": "surface",
+      "category": "pricing",
+      "reason": "New $45/month plan and longer trial may impact pricing strategy",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "tokensIn": 512,
+    "tokensOut": 103
+   },
+   "bakedAt": "2026-12-16"
+  },
+  "e7d0a9ca6b3120ad19d9d3b805a4a5b23b7d3949df5a5c532173c1d736424c7b": {
+   "data": {
+    "summary": "Quillstone Review added a $45/month Scale plan and extended its free trial from 14 to 30 days, keeping no credit card required.",
+    "evidence": [
+     {
+      "quote": "14-day free trial, no credit card required",
+      "side": "before"
+     },
+     {
+      "quote": "30-day free trial, no credit card required ⏎⏎ Scale ⏎ $45 /month per user",
+      "side": "after"
+     }
+    ],
+    "hypotheses": [
+     {
+      "label": "Target larger enterprise teams",
+      "explanation": "Introduced Scale to capture bigger customers needing priority support and longer audit history, moving upmarket.",
+      "tripwires": [
+       {
+        "type": "plan_change",
+        "params": {
+         "change": "added"
+        },
+        "windowDays": 30,
+        "description": "Scale plan appears in pricing page"
+       },
+       {
+        "type": "job_signal",
+        "params": {
+         "function": "sales",
+         "minCount": 2
+        },
+        "windowDays": 30,
+        "description": "Hiring increase for sales roles"
+       }
+      ]
+     },
+     {
+      "label": "Boost conversions after Pro price cut",
+      "explanation": "Extended trial length to attract more users following the Pro plan price reduction, testing conversion impact.",
+      "tripwires": [
+       {
+        "type": "price_change",
+        "params": {
+         "direction": "down",
+         "minPct": 30
+        },
+        "windowDays": 30,
+        "description": "Pro plan price drops from $18 to $12"
+       },
+       {
+        "type": "keyword",
+        "params": {
+         "pattern": "trial"
+        },
+        "windowDays": 30,
+        "description": "Marketing copy emphasizes longer trial"
+       }
+      ]
+     },
+     {
+      "label": "A/B test pricing and trial length",
+      "explanation": "Running an experiment by offering a longer trial and a higher‑priced tier to gauge user willingness to pay.",
+      "tripwires": [
+       {
+        "type": "page_revert",
+        "params": {},
+        "windowDays": 30,
+        "description": "If the new plan or trial length is removed later"
+       },
+       {
+        "type": "manual",
+        "params": {
+         "question": "Did conversion rate improve with the 30‑day trial?"
+        },
+        "windowDays": 30,
+        "description": "Manual check of conversion metrics"
+       }
+      ]
+     }
+    ],
+    "implications": [
+     "Competitor may attract larger teams, pressuring your pricing strategy.",
+     "Longer free trial could raise user expectations for feature access.",
+     "Price drop on Pro suggests market price sensitivity, prompting review of your own tiers."
+    ],
+    "questionsForFounder": [
+     "Should we consider extending our trial period to stay competitive?",
+     "Do we need an upmarket tier to address larger enterprise prospects?"
+    ],
+    "insufficientEvidence": false
+   },
+   "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokensIn": 836,
+    "tokensOut": 1294
+   },
+   "bakedAt": "2026-12-16"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ai-coding-2025",
+  "title": "Replay 2025: AI coding assistants",
+  "from": "20250101",
+  "to": "20251231",
+  "rivals": [
+    {
+      "id": "rv_cursor",
+      "name": "Cursor",
+      "domain": "cursor.com",
+      "sources": [
+        {
+          "id": "src_cursor_pricing",
+          "type": "pricing",
+          "url": "https://cursor.com/pricing"
+        }
+      ]
+    },
+    {
+      "id": "rv_windsurf",
+      "name": "Windsurf",
+      "domain": "windsurf.com",
+      "sources": [
+        {
+          "id": "src_windsurf_pricing_codeium",
+          "type": "pricing",
+          "url": "https://codeium.com/pricing"
+        },
+        {
+          "id": "src_windsurf_pricing",
+          "type": "pricing",
+          "url": "https://windsurf.com/pricing"
+        }
+      ]
+    },
+    {
+      "id": "rv_copilot",
+      "name": "GitHub Copilot",
+      "domain": "github.com",
+      "sources": [
+        {
+          "id": "src_copilot_plans",
+          "type": "pricing",
+          "url": "https://github.com/features/copilot/plans"
+        }
+      ]
+    }
+  ],
+  "maxSnapshotsPerSource": 120,
+  "onePerDay": true
+}

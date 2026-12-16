@@ -1,0 +1,34 @@
+# Time-Saved Report
+
+> **Honest status.** The numbers in the "measured" section come from running this repository. The **manual baseline is an estimate** with its assumptions written out, not a study. A stopwatch protocol is at the bottom so anyone can replace it with their own numbers.
+
+## The task, before and after
+
+A founder who tracks 3 rivals (pricing, changelog, blog and careers pages = 12 pages), looks for events worth attending, and looks for customers.
+
+| Weekly task | Before (estimate, with assumptions) | With Vigie |
+|---|---|---|
+| Re-open each rival page and compare with last week | 12 pages × 3–5 min to open, read and compare with notes = **36–60 min**, plus ~10 min to write down what changed and decide | One click. About one minute of machine time. You read only the changes that passed the filters (usually 1–3 cards, 2–3 min each including your decision) = **~5–10 min** |
+| Scan Devpost, Devfolio, Unstop and Luma for events; check dates, distance, eligibility | **~40 min** | One ranked page with distance, hours and a budget check = **~5 min** |
+| Skim the monthly Hacker News hiring thread (hundreds of posts) for companies that fit | **~60 min** | Top matches with the matching sentence quoted = **~5–10 min** |
+| **Total** | **≈ 2.5–3 h** | **≈ 15–25 min** |
+| **Estimated saving** | | **≈ 2.2–2.7 h a week, about 85–90%** |
+
+Assumptions: the founder already knows which rivals and pages matter; reading speed and note-taking are average; the manual pass is done properly rather than skimmed. A founder who skims will save less in time and miss more. The saving is only real if the filter is not hiding things you wanted, which is why the Decision log counts what you put back.
+
+## Measured in this repository (2026-12-16)
+- **The engine.** Eight simulated weeks of two rivals, 32 page reads, diffing, filtering, tripwire checks and decisions' bookkeeping run in **about 0.7 s offline**; the model answers are recorded. With live models, a tiny request took 0.2–0.6 s in the capacity probe (full analyses were not timed).
+- **Opportunities.** `/api/opportunities` merged **246 live listings** from four sources in one request and ranked them for a Bengaluru founder; 2 passed the "needs you" bar (0.6 or more) on the first load.
+- **Customers.** The Hacker News hiring thread reduced to company-level accounts; the top five were shown for review.
+- **Live rival scan.** A scan of 5 real pages finished in about 20 seconds with no AI keys (rules only) and produced one verified price-change card from a real page.
+- **Spend.** The recorded demo story cost 12 AI calls and about 17.6K tokens once, and nothing afterwards (see `docs/AI_DISCLOSURE.md`). The card "What the AI cost" on the Brief compares a workspace's usage with sending every page whole to a large model.
+
+## How to measure it yourself (10 minutes)
+1. Time yourself doing one manual weekly pass for 3 rivals with a stopwatch: open each page, find what changed, write it down.
+2. Time one Vigie pass **including your decisions** on every card.
+3. Report both, and the number of items you *disagreed with* in the Decision log.
+4. Ideally have someone who did not build it do step 2 cold, with no help, and write down where they got stuck.
+
+| | Manual | Vigie | Notes |
+|---|---|---|---|
+| Measured by: ______ on ______ | ___ min | ___ min | items put back: ___ |

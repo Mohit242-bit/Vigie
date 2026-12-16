@@ -1,0 +1,34 @@
+[
+  {
+    "function": "leadership",
+    "pattern": "\\b(head of|vp|vice president|director|chief|cxo)\\b"
+  },
+  {
+    "function": "enterprise",
+    "pattern": "\\b(enterprise|strategic accounts?|public sector|federal)\\b"
+  },
+  {
+    "function": "sales",
+    "pattern": "\\b(account executive|ae|sales|business development|bdr|sdr|partnerships?)\\b"
+  },
+  {
+    "function": "security",
+    "pattern": "\\b(security|compliance|grc|privacy|trust)\\b"
+  },
+  {
+    "function": "ai",
+    "pattern": "\\b(machine learning|ml|ai|research (scientist|engineer)|llm|applied scientist)\\b"
+  },
+  {
+    "function": "marketing",
+    "pattern": "\\b(marketing|growth|demand gen|content|brand|pr|community)\\b"
+  },
+  {
+    "function": "support",
+    "pattern": "\\b(support|customer success|solutions? engineer|implementation|onboarding)\\b"
+  },
+  {
+    "function": "engineering",
+    "pattern": "\\b(engineer|developer|sre|devops|infrastructure|platform|backend|front-?end|full[- ]?stack)\\b"
+  }
+]

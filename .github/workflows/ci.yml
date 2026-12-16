@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run check:secrets
+      # No AI keys exist in CI on purpose: this proves the app builds, boots and degrades to plain rules without any provider.
+      - run: npm run build
+        env:
+          NEXT_STANDALONE: "0"
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Boot the production build and smoke-test it
+        env:
+          NEXT_STANDALONE: "0"
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npx next start -p 3100 &
+          SERVER=$!
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3100/api/health >/dev/null 2>&1 && break; sleep 1; done
+          SMOKE_URL=http://127.0.0.1:3100 npm run smoke
+          kill $SERVER

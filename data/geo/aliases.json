@@ -1,0 +1,4 @@
+{
+  "cities": { "bangalore": "Bengaluru", "bombay": "Mumbai", "gurgaon": "Gurugram", "calcutta": "Kolkata", "madras": "Chennai", "trivandrum": "Thiruvananthapuram", "cochin": "Kochi", "poona": "Pune", "mysore": "Mysuru", "vizag": "Visakhapatnam", "new delhi": "New Delhi" },
+  "countries": { "india": "IN", "france": "FR", "united states": "US", "usa": "US", "us": "US", "u.s.": "US", "england": "GB", "deutschland": "DE", "great britain": "GB", "uk": "GB", "united kingdom": "GB", "germany": "DE", "singapore": "SG", "uae": "AE", "netherlands": "NL", "spain": "ES", "italy": "IT", "canada": "CA" }
+}

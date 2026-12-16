@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "id": "me",
+    "startupName": "CodePilot Labs (fictional demo)",
+    "oneLiner": "AI code review that catches bugs before your users do, built for small engineering teams.",
+    "productDescription": "CodePilot reviews every pull request with an AI reviewer tuned to the team's codebase, flags risky changes and suggests tests. Built for teams of 5-50 engineers without a dedicated QA team.",
+    "sectorTags": [
+      "ai",
+      "devtools",
+      "saas"
+    ],
+    "stage": "pre-seed",
+    "isStudentFounder": true,
+    "home": {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "countryCode": "IN",
+      "lat": 12.9716,
+      "lon": 77.5946
+    },
+    "goalPreset": "raise_money",
+    "acceptOnline": true,
+    "monthlyEventHours": 12,
+    "icpText": "Seed-stage software companies with 5-50 engineers that use GitHub, ship weekly, and have no dedicated QA team; fintech, devtools or SaaS; India, EU or US; remote-friendly."
+  },
+  "parisHome": {
+    "city": "Paris",
+    "state": "Île-de-France",
+    "countryCode": "FR",
+    "lat": 48.8566,
+    "lon": 2.3522
+  }
+}

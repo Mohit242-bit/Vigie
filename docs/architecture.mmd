@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph Browser["Browser (all state lives here: IndexedDB / Dexie)"]
+    UI[Pages: Brief, Rivals, Replay, Opportunities, Customers, Log, Settings]
+    ORCH[Scan orchestrator: rules filter, triage, analysis, tripwires]
+    DB[(Dexie: profile, snapshots, changes, decisions, beliefs, tripwires, llmCalls)]
+    HUMAN{{Human checkpoint: pick an explanation, set confidence, devil's advocate above 80%}}
+    UI --> ORCH --> DB
+    ORCH --> HUMAN --> DB
+    UI --> DB
+  end
+  subgraph Server["Next.js routes (stateless)"]
+    FETCH[/api/fetch: SSRF guard, robots.txt, rate limits/]
+    JOBS[/api/jobs/]
+    OPP[/api/opportunities/]
+    HN[/api/customers/hn/]
+    subgraph GW["/api/llm gateway (validates input per task)"]
+      CACHE[(1. recorded demo answers 2. LRU cache 3. shared KV cache)]
+      BUDGET[per-IP and global daily budgets]
+      POOL[lane pool: one lane per provider and model, own rpm / rpd / tpm, 429 learning, cooldowns, single-flight]
+    end
+  end
+  ORCH --> FETCH
+  ORCH --> JOBS
+  ORCH --> GW
+  UI --> OPP
+  UI --> HN
+  FETCH --> WEB[(Rival pages)]
+  JOBS --> ATS[(Greenhouse / Lever / Ashby)]
+  OPP --> EV[(Devpost / Devfolio / Unstop / Luma)]
+  HN --> ALG[(HN Algolia)]
+  CACHE --> BUDGET --> POOL
+  POOL --> P1[Groq free: gpt-oss-120b, gpt-oss-20b, qwen3]
+  POOL --> P2[OpenRouter :free]
+  POOL --> P3[GitHub Models free]
+  POOL --> P4[Gemini free: optional, can be switched off]
+  POOL --> P5[Ollama: your own open-weight model]
+  POOL -. every lane busy or down .-> RULES[Rules only: no AI, the app never hard-fails]
+  KV[(Upstash Redis, optional: shared cooldowns and budgets)] -.-> POOL

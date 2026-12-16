@@ -1,0 +1,60 @@
+# Reliability: what we tested, what we did not
+
+Free AI tiers are small and they change. Vigie is built on the assumption that they **will** run out, and that a reviewer will open the link at a bad moment. This page says what protects against that, the evidence for each claim, and where the evidence stops.
+
+## 1. Capacity, in numbers
+
+Free-tier limits were read from the providers' own pages on 2026-12-16 and may change: [Groq](https://console.groq.com/docs/rate-limits), [Gemini API](https://aistudio.google.com/docs/rate-limits.md), [OpenRouter](https://openrouter.ai/docs/api_reference/limits), [GitHub Models](https://docs.github.com/en/github-models). Each lane in `lib/llm/lanes.ts` is set **below** the published limit so it stops itself before the provider has to.
+
+| Provider (free plan) | Lanes | Soft limit per lane | Calls a day, roughly |
+|---|---|---|---|
+| Groq | gpt-oss-120b, gpt-oss-20b, qwen3.8-27b | 10 per minute, 95 per day, 7.2K tokens per minute | 285 |
+| OpenRouter `:free` | gpt-oss-120b, Llama 3.3 70B, Gemma | 15 per minute, 45 per day shared by the whole account | 45 |
+| GitHub Models | gpt-4.1-mini | 10 per minute, 40 per day | 40 |
+| Gemini (optional, can be switched off) | Flash-lite, Gemma, Flash | 4–25 per minute | up to a few hundred |
+| Ollama (your own machine) | open-weight models | none | unlimited |
+
+Demand is small. The **demo workspace needs 0 live calls** (its answers are recorded). A live weekly scan is one cheap triage call plus one analysis call per change that passes the rules, so **1–4 calls** a scan. A reviewer who runs five live scans uses about 15 calls; Groq alone covers that for roughly 19 such reviewers a day, and the other providers add to it. What the deployment really has is shown at *Settings → AI capacity* and at `/api/llm/status`.
+
+## 2. What happens when something goes wrong
+
+Each row is a test that injects the failure with stubbed providers. They are in `tests/gateway.test.ts` (12), `tests/gateway-chaos.test.ts` (about 45) and `tests/limits.test.ts`.
+
+| Failure | What Vigie does |
+|---|---|
+| A model returns `429` (per minute) | Rests that lane for the time the provider asked, sends the next request to another lane, brings the lane back afterwards |
+| A model's daily budget is spent | Rests only that model; its siblings keep serving. OpenRouter's account-wide cap rests every `:free` lane at once |
+| `401`, `402`, `403`, `404` | Switches off the provider (key or credit) or parks the lane (model removed) for hours; the others keep serving |
+| `5xx` or a network error | One retry, then the next lane; repeated failures trip a circuit breaker. A timeout is not retried |
+| Invalid JSON, wrong fields, empty reply | One repair call, then the next lane; two bad runs park the lane |
+| Reply cut off (`finish_reason=length`) | Retried once with double the token budget |
+| A model rejects the system role, JSON mode or `reasoning_effort` | Learns it, adapts the request, remembers |
+| A request too big for a small window (Groq ~8K tokens a minute) | Never sent to that lane; an oversized triage batch is split in two and merged |
+| A burst of identical requests | One upstream call is shared (single flight), then served from cache |
+| A visitor or the whole site spends its daily budget | Shared keys stop for that visitor or for everyone; a visitor's own key still works |
+| The shared store (Upstash) is down | State falls back to this process; requests keep being served |
+| **Every lane busy or down** | Answers in milliseconds with a rules-only analysis and says when to come back. The header pill and the Rivals page say so. The app never hard-fails |
+
+## 3. Evidence
+
+- **302 automated tests in 23 files pass** (`npm test`, no network, no keys), including the chaos, load and story tests.
+- **Load.** A simulated 13-hour day of 1,500 requests over stubbed providers produced no fallback and **no provider-limit violation**; Groq alone survives a burst of concurrent users by degrading to rules, never by erroring or exceeding 10 requests a minute (`describe("load: stays inside the real free-tier limits")`).
+- **Real provider, today.** `npm run ai:probe` with a free Groq key on 2026-12-16: 3 of 3 lanes answered (0.2–0.6 s). The demo's 12 recorded answers came from those three models.
+- **The demo is checked against the recorded answers.** `tests/demo-baked-real.test.ts` replays the whole eight-week story from the shipped `data/demo/llm-cache.json` with no provider and no network: every AI step is served from the file, three payoffs happen (tripwires fire in scans 5, 7 and 8), three calls settle and the calibration meter appears. `tests/demo-bake-stability.test.ts` shows that whatever a reviewer decides, the AI steps do not change.
+- **Black-box smoke test.** `npm run smoke` boots nothing itself and runs 14 checks against a running server (8 pages render, friendly 404, security headers, `/api/health`, `/api/llm/status` without secrets, malformed `/api/llm` input refused, SSRF refusals). 14 of 14 passed on a production build.
+- **Security and hygiene.** Strict TypeScript and ESLint with no errors; `npm run check:secrets`; the client IP is read from the proxy headers in a way a visitor cannot spoof; an AI provider can be switched off without a deploy (`AI_DISABLED_PROVIDERS`).
+
+## 4. Found by running it for real (and fixed)
+
+Running the recording against real models found two bugs that stubs had hidden:
+
+1. **Pacing.** The eighth week failed the first time: all three Groq lanes were inside their per-minute token window. The gateway behaved correctly (it paced, it did not hammer), and the recording script now waits for a free slot instead of giving up.
+2. **Quote checking.** The prompts show the model changed lines joined with a `⏎` marker, and two models copied the marker into their quotes. Vigie rejected those quotes as "not found" and fell back to its standard hypotheses, which is the safe behaviour, but it threw away correct answers. The verifier now accepts a quote whose pieces are each verbatim and in order, and still rejects an invented, reordered or non-adjacent one (`tests/verify-quotes.test.ts`).
+
+## 5. What we have not verified
+
+- **Only Groq has been exercised with a live key.** The OpenRouter, GitHub Models and Gemini lanes are covered by stubbed tests and discover their models at run time, but nobody on the team has called them for real. Their model names and limits may differ from what we configured; the gateway learns from the first replies, and `npm run ai:probe` tells an operator the truth in a minute.
+- **Serverless hosting is looser.** Per-minute windows live in each instance's memory. Upstash makes cooldowns and budgets shared, but the Upstash path has only been tested against a stub.
+- **The Docker image and the GitHub Actions workflow have not been run** in the authoring environment.
+- **Free tiers change without notice.** The probe and the capacity panel exist for that reason.
+- **Rules-only mode is plain on purpose.** When no model is available the analysis is a standard library of explanations, badged as such. It keeps the app useful; it is not a substitute for a model.

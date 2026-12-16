@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vigie: the founder's weekly market scan
 
-## Getting Started
+One scan, once a week, for a founder who has no time:
 
-First, run the development server:
+- **Rivals**: reads your rivals' public pricing, changelog, blog and careers pages, diffs them, drops the noise, and shows only the changes that matter, with verified quotes, archive links, and *tripwires* that would prove each explanation wrong. You log how sure you are; when a tripwire fires, Vigie settles your call and scores your calibration.
+- **Opportunities**: merges Devpost, Devfolio, Unstop and Luma, ranks by distance, fit, value and urgency, and warns when "Go" blows your monthly hour budget.
+- **Customers**: scores companies hiring on Hacker News against your ideal-customer rubric, quotes the matching sentence, and compares what you *say* you want with what you *pick*.
+
+It shows everything it dropped, lets you put it back, and never sends or posts anything for you.
+
+Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open-weight models only at runtime.
+
+## Try it (no keys, no install, no AI quota)
+
+- **Hosted:** `<add the deployed URL here before submitting>`
+- **In your browser, nothing to install:** open the repository in GitHub Codespaces (`https://codespaces.new/OWNER/REPO`, replace `OWNER/REPO`). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
+- **Locally:** see *Run it* below.
+
+Click **Open the demo** on the home page. A three-minute path appears on the Brief and ticks itself off as you go. The demo plays **eight simulated weeks** of two *fictional* rivals (Brightloom Code and Quillstone Review). Their pages are generated offline, and the model answers for them were recorded once from real free-tier models (Groq: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) and ship in `data/demo/llm-cache.json`. A reviewer therefore spends **zero AI quota** and sees the same cards every time. The whole story is 12 AI calls and about 17.6K tokens, once.
+
+## Run it
+Requires Node 20.12+ (22 recommended).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: add free keys (see below)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With no keys it still works: the demo uses its recorded answers, and live scans fall back to plain **rules-only** mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm test` | 300+ unit, chaos and story tests (no network, no keys) |
+| `npm run typecheck` / `npm run lint` | strict TypeScript, ESLint |
+| `NEXT_STANDALONE=0 npm run build && npm run smoke` | production build, then 14 black-box checks against it (`SMOKE_AI=1` adds one real AI call) |
+| `npm run ai:probe` | one tiny request per free model, then a verdict on how much capacity you really have |
+| `npm run bake:demo` | re-record the demo's model answers with your free keys (`--force` asks the models again) |
+| `npm run story:trace` | shows which tripwire fires in which simulated week |
+| `npm run check:secrets` | fails if a key-like string is in the repository |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Why it should not run out on judging day
 
-## Learn More
+Free tiers are small (Groq: 100 requests per day per model; Gemini, OpenRouter and GitHub Models are smaller), so the design assumes they *will* run out:
 
-To learn more about Next.js, take a look at the following resources:
+1. **The demo needs no live AI.** Its answers are recorded, so any number of reviewers cost nothing.
+2. **Live scans use a pool of free models, not one.** The gateway (`lib/llm/gateway.server.ts`) keeps a lane per provider and model with its own per-minute, per-day and per-token limits, picks the lane with the most headroom, and learns real limits from the provider's own `429` replies. Failures rest a lane for a while instead of retrying into it.
+3. **Identical requests are answered once**: in-flight de-duplication, an in-memory cache, and an optional shared cache.
+4. **Per-visitor and global daily budgets** protect the shared keys. A visitor's own key (Settings) bypasses them.
+5. **When every model is busy, the app does not break.** It falls back to rules-only analysis and says so in a pill in the header and in Settings → *AI capacity*.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Measured, not hoped: a simulated 13-hour day of 1,500 requests over stubbed providers produced 0 fallbacks and 0 provider-limit violations, and the chaos tests inject 429s, outages, empty and truncated replies. Details and the honest limits of that evidence are in `docs/RELIABILITY.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Free keys (set any subset; more keys, more capacity)
 
-## Deploy on Vercel
+| Variable | Where | Notes |
+|---|---|---|
+| `GROQ_API_KEY` | console.groq.com/keys | free, no card; three open-weight models |
+| `OPENROUTER_API_KEY` | openrouter.ai/keys | `:free` models only. **Do not buy credits** (paid use breaks the challenge rules) |
+| `GITHUB_MODELS_TOKEN` | github.com/settings/tokens | free; `models:read` permission |
+| `GEMINI_API_KEY` | aistudio.google.com/apikey | free tier; see the note below before using it |
+| `OLLAMA_BASE_URL` | your own machine | unlimited and private; open-weight models you run yourself |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | upstash.com (free, no card) | shares cooldowns and budgets between serverless instances |
+| `AI_DAILY_CALLS_PER_IP` (60), `AI_DAILY_CALLS_GLOBAL` (800) | | public-demo protection |
+| `AI_DISABLED_PROVIDERS` | | e.g. `gemini`: that provider is never contacted, even with a visitor's own key |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Use **one key per provider**. Extra accounts or keys of the same provider do not raise its limits and can get an account restricted.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Using free tiers within the rules
+
+- Obey `429` and `Retry-After`; never loop on a failure. The gateway does this for you.
+- Do not run load tests against live free tiers. The chaos and load tests use stubbed providers.
+- Do not rotate accounts or keys to multiply a quota, and do not put the web text of unknown pages into a prompt without the guard: lines that read like instructions to an AI are withheld from the model (`lib/llm/prompts/common.ts`).
+- If a provider warns or restricts an account, stop and read its notice. `AI_DISABLED_PROVIDERS` switches a provider off without a code change. Google's free tier also allows your prompts to be used to improve its products; leave Gemini off a public deployment if that matters to you.
+
+## Hosting
+
+- **One long-running server is the simplest and most accurate** (cooldowns and per-minute windows live in memory): the Docker image (`docker compose -f docker/docker-compose.yml up --build`, port 3000, health check on `/api/health`) runs anywhere a container runs, including a free Hugging Face Docker Space (`app_port: 3000`). Not tested in the authoring environment.
+- **Vercel Hobby (free) works too.** Add the two Upstash variables so budgets and cooldowns are shared between instances; without them each instance keeps its own, which is looser but still safe because every lane also learns from the provider's replies.
+- State lives in the visitor's browser (IndexedDB). There is no database to run.
+
+## Replay 2025
+A year of real pricing-page history (Cursor, Windsurf/Codeium, GitHub Copilot) replayed week by week, built from Internet Archive snapshots:
+
+```bash
+npm run replay:fetch    # polite, resumable download; stops if the Archive returns 429
+npm run replay:build    # uses your free LLM keys if present, otherwise rules-only
+```
+Without the built file, `/replay` points to the demo story instead; the rest of the app is unaffected. If the Archive blocks you (it did us, with a 429 "suspected abusive bot traffic"), wait and run it again later from your own connection. Do not lower the delays in `scripts/wayback.ts` and do not route around the block.
+
+## How it works
+Stateless Next.js routes fetch pages and call models; all state is in your browser (IndexedDB). See `docs/architecture.mmd`.
+
+Docs: `docs/AI_DISCLOSURE.md`, `docs/HUMAN_JUDGMENT.md`, `docs/RESPONSIBLE_AI.md`, `docs/TIME_SAVED.md`, `docs/RELIABILITY.md`, `docs/SUBMISSION.md`.
+
+## Deviations from the plan
+No shadcn/ui (hand-written Tailwind components); the LLM cache key omits the model so results are shared across providers; Node 20 is supported; the generic "any events page" extractor and `/eval` page are not built yet.
+
+MIT licensed. See `NOTICE.md`.
