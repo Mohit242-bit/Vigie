@@ -1,0 +1,153 @@
+"use client";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import { Matrix4, type Mesh, PerspectiveCamera, ShaderMaterial, Vector2, Vector3 } from "three";
+import { OCEAN_FRAG, OCEAN_VERT } from "./shader";
+import { LAMP_AZ, LAMP_POS, MOON_DIR, SIGNALS, STILL_T, beamDir, beamFacing, poseCamera, projectSignals, sinceSwept } from "./scene";
+
+/** sRGB hex to linear light, optionally scaled. */
+const lin = (hex: string, k = 1) => {
+  const n = parseInt(hex.slice(1), 16);
+  return new Vector3(Math.pow(((n >> 16) & 255) / 255, 2.2) * k, Math.pow(((n >> 8) & 255) / 255, 2.2) * k, Math.pow((n & 255) / 255, 2.2) * k);
+};
+
+const PALETTES = {
+  night: { cZenith: "#020306", cSky: "#060b11", cHorizon: "#131c25", cDeep: "#010305", cScatter: "#0c2c36", cMoon: "#ffecd2", cLamp: "#ffb15a", cLand: "#04070a" },
+  // Dawn: the same sea at the end of the watch, the sun just clear of the horizon behind the lighthouse's headland.
+  dawn: { cZenith: "#0a121c", cSky: "#1f2c3b", cHorizon: "#b9805c", cDeep: "#02060a", cScatter: "#123440", cMoon: "#ffcf98", cLamp: "#ffb15a", cLand: "#0a0e12" },
+};
+export type OceanVariant = keyof typeof PALETTES;
+const SUN_DIR = new Vector3(Math.sin(0.16) * Math.cos(0.035), Math.sin(0.035), -Math.cos(0.16) * Math.cos(0.035)).normalize();
+
+/** A signal's own light: a slow navigation-light blink, and a bright pulse when the beam sweeps it. */
+function glowFor(i: number, t: number, since: number) {
+  const phase = ((t + i * 1.37) % 4.2) / 4.2;
+  const blink = phase < 0.12 ? Math.sin((phase / 0.12) * Math.PI) : 0;
+  const swept = Number.isFinite(since) ? Math.exp(-since * 1.1) * 1.6 : 0;
+  return 0.45 + blink * 0.5 + swept;
+}
+
+export interface OceanProps {
+  /** One still frame (reduced motion, or the poster capture). */
+  still: boolean;
+  /** The moment the still frame shows (defaults to STILL_T). */
+  stillT?: number;
+  /** Night watch (the hero) or dawn (the closing call). */
+  variant?: OceanVariant;
+  /** Render continuously only while on screen. */
+  active: boolean;
+  labels: React.RefObject<(HTMLDivElement | null)[]>;
+  pointer: React.RefObject<{ x: number; y: number }>;
+  onReady: () => void;
+  className?: string;
+}
+
+function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, onReady }: Omit<OceanProps, "active" | "className">) {
+  const dawn = variant === "dawn";
+  const smooth = useRef({ x: 0, y: 0 });
+  const frames = useRef({ n: 0, acc: 0, count: 0, ready: false });
+  const mesh = useRef<Mesh>(null);
+  const buf = useMemo(() => new Vector2(), []);
+  const material = useMemo(() => new ShaderMaterial({
+    vertexShader: OCEAN_VERT,
+    fragmentShader: OCEAN_FRAG,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uInvProj: { value: new Matrix4() },
+      uCamWorld: { value: new Matrix4() },
+      uCamPos: { value: new Vector3() },
+      uPixelAngle: { value: 0.001 },
+      uExposure: { value: dawn ? 1.15 : 1.3 },
+      uMoonDir: { value: (dawn ? SUN_DIR : MOON_DIR).clone() },
+      uStars: { value: dawn ? 0.15 : 1 },
+      uSunMode: { value: dawn ? 1 : 0 },
+      uLampPos: { value: LAMP_POS.clone() },
+      uLampAz: { value: LAMP_AZ },
+      uBeamDir: { value: new Vector3(0, 0, -1) },
+      uBeamPower: { value: dawn ? 0 : 1.9 },
+      uFlash: { value: 0 },
+      uBuoyPos: { value: SIGNALS.map((s) => s.pos.clone()) },
+      uBuoyCol: { value: SIGNALS.map((s) => lin(s.color)) },
+      uBuoyGlow: { value: [1, 1, 1] },
+      uPing: { value: [1, 1, 1] },
+      ...Object.fromEntries(Object.entries(PALETTES[variant]).map(([k, v]) => [k, { value: lin(v) }])),
+    },
+  }), [dawn, variant]);
+
+  useFrame((state, delta) => {
+    // Uniforms are written through the mesh (the render loop's own object), never through the memoised material itself.
+    const m = mesh.current;
+    if (!m) return;
+    const u = (m.material as ShaderMaterial).uniforms;
+    // Live time starts at the poster's moment, so the still frame underneath comes alive instead of jumping.
+    const t = still ? stillT : stillT + state.clock.elapsedTime;
+    const { width, height } = state.size;
+    const p = pointer.current ?? { x: 0, y: 0 };
+    smooth.current.x += (p.x - smooth.current.x) * Math.min(1, delta * 2.2);
+    smooth.current.y += (p.y - smooth.current.y) * Math.min(1, delta * 2.2);
+    const cam = poseCamera(state.camera as PerspectiveCamera, { t, aspect: width / height, px: still ? 0 : smooth.current.x, py: still ? 0 : smooth.current.y, motion: !still });
+
+    state.gl.getDrawingBufferSize(buf);
+    u.uTime.value = t;
+    u.uInvProj.value.copy(cam.projectionMatrixInverse);
+    u.uCamWorld.value.copy(cam.matrixWorld);
+    u.uCamPos.value.copy(cam.position);
+    u.uPixelAngle.value = (2 * Math.tan(((cam.fov / 2) * Math.PI) / 180)) / Math.max(buf.y, 1);
+    beamDir(t, u.uBeamDir.value);
+    u.uFlash.value = dawn ? 0 : beamFacing(t);
+
+    const spots = projectSignals(cam, width, height);
+    SIGNALS.forEach((s, i) => {
+      const since = dawn ? Infinity : sinceSwept(t, s.pos);
+      u.uBuoyGlow.value[i] = dawn ? 0 : glowFor(i, t, since);
+      u.uPing.value[i] = Number.isFinite(since) ? Math.min(since / 2.2, 1) : 1;
+      const el = labels.current?.[i];
+      const at = spots[i];
+      if (!el) return;
+      if (!at || at.x < 140 || at.x > width - 140) { el.style.visibility = "hidden"; return; }
+      el.style.visibility = "visible";
+      el.style.transform = `translate3d(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px, 0)`;
+      el.dataset.lit = since < 3.2 ? "1" : "0";
+    });
+
+    // Lower the resolution if this device struggles, rather than dropping frames.
+    const f = frames.current;
+    f.count++;
+    if (!still && f.count > 30) {
+      f.n++; f.acc += delta;
+      if (f.n === 90) {
+        const avg = f.acc / f.n;
+        const dpr = state.viewport.dpr;
+        if (avg > 1 / 38 && dpr > 0.8) state.setDpr(Math.max(0.75, dpr - 0.35));
+        f.n = 0; f.acc = 0;
+      }
+    }
+    if (!f.ready) { f.ready = true; requestAnimationFrame(() => requestAnimationFrame(onReady)); }
+  });
+
+  return (
+    <mesh ref={mesh} frustumCulled={false} material={material}>
+      <planeGeometry args={[2, 2]} />
+    </mesh>
+  );
+}
+
+export default function OceanCanvas({ still, stillT, variant, active, labels, pointer, onReady, className }: OceanProps) {
+  return (
+    <Canvas
+      className={className}
+      flat
+      linear
+      dpr={[1, 1.5]}
+      frameloop={still ? "demand" : active ? "always" : "never"}
+      gl={{ antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance" }}
+      camera={{ fov: 37, near: 0.1, far: 4000, position: [0, 2.4, 0] }}
+      onCreated={({ gl }) => gl.setClearColor("#05070a", 1)}
+      aria-hidden
+    >
+      <Ocean still={still} stillT={stillT} variant={variant} labels={labels} pointer={pointer} onReady={onReady} />
+    </Canvas>
+  );
+}

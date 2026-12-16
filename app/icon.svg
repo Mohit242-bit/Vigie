@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#13213a"/>
-  <defs><clipPath id="lens"><circle cx="32" cy="32" r="19"/></clipPath></defs>
-  <circle cx="32" cy="32" r="19" fill="#f7f1e3"/>
-  <g clip-path="url(#lens)">
-    <circle cx="40" cy="24" r="4.5" fill="#e7b25a"/>
-    <path d="M10 37 C16 34 20 34 26 37 S36 40 42 37 S50 34 56 37 V56 H10 Z" fill="#2c6e7a"/>
-    <path d="M22.5 35.2 L28.5 21.5 L28.5 35.2 Z" fill="#13213a"/>
-    <path d="M20.5 35.6 H31.5 L29.6 38.6 H22.6 Z" fill="#13213a"/>
+  <rect width="64" height="64" rx="14" fill="#05070a"/>
+  <defs><clipPath id="l"><circle cx="32" cy="32" r="17.6"/></clipPath></defs>
+  <g clip-path="url(#l)">
+    <rect x="0" y="35.6" width="64" height="30" fill="#ece7de" opacity="0.2"/>
+    <path d="M0 41h64M0 46.2h64" stroke="#ece7de" stroke-width="1.4" opacity="0.28"/>
   </g>
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#c8963e" stroke-width="3.2"/>
+  <circle cx="32" cy="32" r="18.5" fill="none" stroke="#ece7de" stroke-width="2.6"/>
+  <path d="M13.6 35.6H50.4" stroke="#ece7de" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="39" cy="29" r="3.2" fill="#f2a541"/>
 </svg>

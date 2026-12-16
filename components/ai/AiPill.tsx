@@ -25,7 +25,7 @@ export function AiPill() {
   }
   return (
     <Link href="/settings#ai-capacity" title={title} aria-label={`${label}. ${title}`}
-      className={clsx("inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs",
+      className={clsx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium",
         tone === "green" && "border-emerald-300 bg-emerald-50 text-emerald-900",
         tone === "amber" && "border-amber-300 bg-amber-50 text-amber-900",
         tone === "gray" && "border-stone-300 bg-white text-stone-600")}>

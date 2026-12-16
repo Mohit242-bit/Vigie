@@ -1,29 +1,30 @@
 import { useId } from "react";
 
-/** Vigie's mark: the view through the lookout's telescope, a sail on the horizon. Same drawing as app/icon.svg. */
-export function Mark({ size = 28, className }: { size?: number; className?: string }) {
+/**
+ * Vigie's mark: the lookout's lens. A horizon across it, the sea below, and one signal spotted above the line.
+ * Drawn in currentColor so it sits on night or paper; the signal keeps the lamp amber. Same drawing as app/icon.svg.
+ */
+export function Mark({ size = 28, className, signal = "#f2a541" }: { size?: number; className?: string; signal?: string }) {
   const id = useId();
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="15" fill="#13213a" />
-      <defs><clipPath id={id}><circle cx="32" cy="32" r="19" /></clipPath></defs>
-      <circle cx="32" cy="32" r="19" fill="#f7f1e3" />
+    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+      <defs><clipPath id={id}><circle cx="16" cy="16" r="11.5" /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
-        <circle cx="40" cy="24" r="4.5" fill="#e7b25a" />
-        <path d="M10 37 C16 34 20 34 26 37 S36 40 42 37 S50 34 56 37 V56 H10 Z" fill="#2c6e7a" />
-        <path d="M22.5 35.2 L28.5 21.5 L28.5 35.2 Z" fill="#13213a" />
-        <path d="M20.5 35.6 H31.5 L29.6 38.6 H22.6 Z" fill="#13213a" />
+        <rect x="0" y="18.6" width="32" height="14" fill="currentColor" opacity="0.2" />
+        <path d="M0 22.2h32M0 25.6h32" stroke="currentColor" strokeWidth="0.9" opacity="0.28" />
       </g>
-      <circle cx="32" cy="32" r="19" fill="none" stroke="#c8963e" strokeWidth="3.2" />
+      <circle cx="16" cy="16" r="12.1" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.9 18.6H28.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="20.6" cy="14.2" r="2.05" fill={signal} />
     </svg>
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, tone = "ink" }: { className?: string; tone?: "ink" | "bone" }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
+    <span className={`inline-flex items-center gap-2.5 ${tone === "bone" ? "text-bone" : "text-ink"} ${className ?? ""}`}>
       <Mark size={26} />
-      <span className="font-display text-[1.35rem] font-semibold leading-none tracking-tight text-ink">Vigie</span>
+      <span className="font-display text-[1.6rem] leading-none tracking-[-0.01em]">Vigie</span>
     </span>
   );
 }

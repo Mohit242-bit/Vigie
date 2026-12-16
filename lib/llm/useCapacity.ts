@@ -1,7 +1,7 @@
 "use client";
 // One shared poller for GET /api/llm/status (the server's free-tier capacity). Every component that shows capacity uses this hook,
 // so the header pill, the Rivals notice and the Settings panel cost one request a minute in total.
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import type { GatewayStatus } from "@/lib/llm/gateway.server";
 
 export type Capacity = Partial<Omit<GatewayStatus, "mode" | "lanes">> & { ok: boolean; mode: GatewayStatus["mode"]; lanes: GatewayStatus["lanes"] };
@@ -9,7 +9,7 @@ export type Capacity = Partial<Omit<GatewayStatus, "mode" | "lanes">> & { ok: bo
 const FRESH_MS = 30_000;
 let cached: { at: number; value: Capacity | null } | null = null;
 let inflight: Promise<Capacity | null> | null = null;
-const subs = new Set<(c: Capacity | null) => void>();
+const subs = new Set<() => void>();
 
 export async function loadCapacity(force = false): Promise<Capacity | null> {
   if (!force && cached && Date.now() - cached.at < FRESH_MS) return cached.value;
@@ -22,20 +22,29 @@ export async function loadCapacity(force = false): Promise<Capacity | null> {
       value = j && typeof j.mode === "string" && Array.isArray(j.lanes) ? j : null;
     } catch { value = null; }
     cached = { at: Date.now(), value };
-    subs.forEach((s) => s(value));
+    subs.forEach((s) => s());
     return value;
   })().finally(() => { inflight = null; });
   return inflight;
 }
 
 /** `null` until the first answer (or if the status endpoint cannot be reached: callers must then say nothing, not guess). */
+function subscribe(onChange: () => void) {
+  subs.add(onChange);
+  return () => { subs.delete(onChange); };
+}
+const snapshot = () => cached?.value ?? null;
+// The server never knows the capacity, so hydration always starts from null; the client's cached answer follows straight after.
+// (Reading the cache in a useState initializer made the first client render differ from the server's whenever another
+// component had already loaded it, which React reports as a hydration mismatch.)
+const serverSnapshot = () => null;
+
 export function useCapacity(pollMs = 60_000): { cap: Capacity | null; refresh: () => Promise<void> } {
-  const [cap, setCap] = useState<Capacity | null>(cached?.value ?? null);
+  const cap = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   useEffect(() => {
-    subs.add(setCap);
     void loadCapacity();
     const t = setInterval(() => { if (document.visibilityState === "visible") void loadCapacity(true); }, pollMs);
-    return () => { subs.delete(setCap); clearInterval(t); };
+    return () => clearInterval(t);
   }, [pollMs]);
   return { cap, refresh: async () => { await loadCapacity(true); } };
 }

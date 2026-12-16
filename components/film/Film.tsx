@@ -112,7 +112,7 @@ export function Film() {
     <div className="min-h-screen bg-[#0d1626] text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <Link href="/welcome" className="font-display text-2xl font-semibold">Vigie</Link>
+          <Link href="/welcome" className="font-film text-2xl font-semibold">Vigie</Link>
           <p className="text-sm text-white/70">The film: {fmtTime(TOTAL)}, drawn in code. Every frame is a pure function of time.</p>
           <div className="ml-auto flex gap-3 text-sm">
             <a className="underline decoration-white/40 underline-offset-4 hover:decoration-white" href="/film?board=1">Storyboard</a>
@@ -156,7 +156,7 @@ function Storyboard() {
         <div className="mb-8 flex flex-wrap items-end gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b07a28]">Storyboard</p>
-            <h1 className="font-display text-4xl font-semibold">Vigie, the film: {SCENES.length} scenes, {fmtTime(TOTAL)}</h1>
+            <h1 className="font-film text-4xl font-semibold">Vigie, the film: {SCENES.length} scenes, {fmtTime(TOTAL)}</h1>
             <p className="mt-2 max-w-3xl text-sm text-[#33435e]">Drawn in code as SVG. Each frame is a pure function of time, so these stills are exactly what the film shows at those moments. The cards and numbers are the real ones from the demo workspace and the evaluation.</p>
           </div>
           <div className="ml-auto flex gap-3 text-sm"><a className="underline underline-offset-4" href="/film">Play the film</a><Link className="underline underline-offset-4" href="/welcome">The story</Link></div>
@@ -164,7 +164,7 @@ function Storyboard() {
         <div className="space-y-12">
           {rows.map(({ s, start: s0 }, k) => (
             <section key={s.id} aria-labelledby={`sb-${s.id}`}>
-              <h2 id={`sb-${s.id}`} className="mb-3 font-display text-2xl font-semibold">{k + 1}. {s.title} <span className="text-base font-normal text-[#33435e]">{fmtTime(s0)}–{fmtTime(s0 + s.dur)}</span></h2>
+              <h2 id={`sb-${s.id}`} className="mb-3 font-film text-2xl font-semibold">{k + 1}. {s.title} <span className="text-base font-normal text-[#33435e]">{fmtTime(s0)}–{fmtTime(s0 + s.dur)}</span></h2>
               <div className="grid gap-4 md:grid-cols-3">
                 {s.keyframes.map((kf) => {
                   const cap = s.captions.find((c) => kf >= c.from && kf <= c.to) ?? s.captions.reduce((a, c) => (Math.abs(c.from - kf) < Math.abs(a.from - kf) ? c : a));

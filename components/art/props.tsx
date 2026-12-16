@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { C, STROKE, osc } from "./kit";
 import { Telescope } from "./characters";
 
-export const SANS: React.CSSProperties = { fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" };
-export const SERIF: React.CSSProperties = { fontFamily: "var(--font-display), Georgia, serif", fontVariationSettings: '"SOFT" 50' };
-export const HAND: React.CSSProperties = { fontFamily: "var(--font-hand), 'Comic Sans MS', cursive" };
+export const SANS: React.CSSProperties = { fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif" };
+export const SERIF: React.CSSProperties = { fontFamily: "var(--font-fraunces), Georgia, serif", fontVariationSettings: '"SOFT" 50' };
+export const HAND: React.CSSProperties = { fontFamily: "var(--font-caveat), 'Comic Sans MS', cursive" };
 
 /** Vigie's ship, facing right, origin at the waterline. `nest` is drawn inside the crow's nest, `helm` at the wheel. */
 export function Ship({ t, nest, helm, sail = C.sail, sailShade = C.sailShade, flag = C.brass, name = "VIGIE" }: { t: number; nest?: ReactNode; helm?: ReactNode; sail?: string; sailShade?: string; flag?: string; name?: string }) {

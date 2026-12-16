@@ -23,6 +23,7 @@
     "eval:real": "tsx scripts/real-page-test.ts"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "cheerio": "^1.2.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
@@ -39,6 +40,7 @@
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
     "robots-parser": "^3.1.2",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -47,6 +49,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "adm-zip": "^0.6.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",

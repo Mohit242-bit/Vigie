@@ -35,96 +35,101 @@ export function CheckpointDemo() {
   const outcome = pickedH ? sampleOutcome(pickedH.id) : null;
 
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/10 sm:p-6">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
-        <span className="text-sm font-semibold text-ink">Brightloom Code</span>
-        <span className="rounded-md bg-paper-deep px-2 py-0.5 font-medium">pricing</span>
-        <span>a fictional rival · the demo&apos;s third scan</span>
+    <div className="panel overflow-hidden rounded-[22px]">
+      <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.07] px-5 py-3 sm:px-6">
+        <span className="h-1.5 w-1.5 rounded-full bg-flare shadow-[0_0_10px_#e2603e]" />
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-2">Rivals</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone-3">/ Brightloom Code / pricing</span>
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-bone-3">a fictional rival · scan 3</span>
       </div>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink">{A.summary}</p>
-      <div className="mt-3 space-y-2">
+      <div className="p-5 sm:p-6">
+      <p className="text-[15.5px] leading-[1.65] text-bone">{A.summary}</p>
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {A.evidence.map((e) => (
-          <blockquote key={e.side} className="border-l-2 border-ink/15 pl-3 text-xs leading-relaxed text-ink-soft">
-            {e.quote.split(/\s*⏎\s*/).filter(Boolean).map((l, i) => <span key={i} className="block">{l}</span>)}
-            <span className="mt-1 inline-block rounded bg-kelp-soft px-1.5 py-0.5 text-[11px] font-semibold text-kelp">✓ found word for word on the {e.side} page</span>
+          <blockquote key={e.side} className="min-w-0 rounded-lg border border-white/[0.06] bg-black/25 px-3 py-2.5 font-mono text-[11px] leading-[1.6] text-bone-3">
+            <span className="mb-1 block text-[9.5px] uppercase tracking-[0.18em] text-bone-3/80">{e.side === "before" ? "Last week" : "This week"}</span>
+            {e.quote.split(/\s*⏎\s*/).filter(Boolean).map((l, i) => <span key={i} className="block truncate text-bone-2">{l}</span>)}
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-moss/35 bg-moss/10 px-2 py-0.5 text-[9.5px] uppercase tracking-[0.12em] text-moss" title={`Found word for word on the ${e.side} page`}>✓ found word for word</span>
           </blockquote>
         ))}
       </div>
 
       {/* Stays on screen once logged, so the answer below reads against the card you decided on. */}
-      <fieldset className="mt-5" disabled={!!asked || !!logged}>
-        <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Which explanation do you believe?</legend>
-        <p className="mt-1 text-xs text-ink-soft">Hypotheses, not facts. Shown in a shuffled order with none pre-selected, so the list can&apos;t pick for you.</p>
+      <fieldset className="mt-6" disabled={!!asked || !!logged}>
+        <legend className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-bone-2">Which explanation do you believe?</legend>
+        <p className="mt-1.5 text-[12.5px] text-bone-3">Hypotheses, not facts. Shuffled, with none pre-selected, so the list can&apos;t pick for you.</p>
         <div className="mt-3 space-y-2">
           {order.map((i) => {
             const h = A.hypotheses[i];
+            const on = hyp === h.id;
             return (
-              <label key={h.id} className={`flex cursor-pointer gap-3 rounded-xl border p-3 text-sm transition-colors ${hyp === h.id ? "border-brass bg-brass-soft/60" : "border-ink/10 hover:border-ink/25"} ${logged && hyp !== h.id ? "opacity-50" : ""}`}>
-                <input type="radio" name="sample-h" value={h.id} className="mt-1 accent-[#13213a]" checked={hyp === h.id} onChange={() => setHyp(h.id)} />
+              <label key={h.id} className={`flex cursor-pointer gap-3 rounded-xl border p-3.5 text-sm transition-[border-color,background-color,opacity] duration-300 ${on ? "border-lamp/60 bg-lamp/[0.07]" : "border-white/[0.08] bg-white/[0.015] hover:border-white/20"} ${logged && !on ? "opacity-40" : ""}`}>
+                <input type="radio" name="sample-h" value={h.id} className="mt-1 h-3.5 w-3.5 shrink-0 accent-[#f2a541]" checked={on} onChange={() => setHyp(h.id)} />
                 <span>
-                  <span className="font-semibold text-ink">{h.label}.</span> <span className="text-ink-soft">{h.explanation}</span>
-                  <span className="mt-1 block text-xs text-ink-soft">Watching for: {h.tripwires.map((t) => t.description).join("; ")}</span>
+                  <span className="font-medium text-bone">{h.label}.</span> <span className="text-bone-2">{h.explanation}</span>
+                  <span className="mt-1.5 block font-mono text-[10.5px] leading-relaxed text-bone-3">Watching for: {h.tripwires.map((t) => t.description).join("; ")}</span>
                 </span>
               </label>
             );
           })}
         </div>
-        <label className="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink">
+        <label className="mt-5 flex flex-wrap items-center gap-4 text-sm text-bone">
           <span>How sure are you?</span>
-          <input type="range" min={50} max={95} step={5} value={conf} onChange={(e) => setConf(Number(e.target.value))} aria-valuetext={`${conf} percent`} className="w-48 accent-[#13213a]" />
-          <span className={`w-12 font-semibold tabular-nums ${conf >= 80 ? "text-coral" : "text-ink"}`}>{conf}%</span>
+          <input type="range" min={50} max={95} step={5} value={conf} onChange={(e) => setConf(Number(e.target.value))} aria-valuetext={`${conf} percent`} className="w-48 accent-[#f2a541]" />
+          <span className={`w-12 font-mono text-[15px] tabular-nums ${conf >= 80 ? "text-flare" : "text-bone"}`}>{conf}%</span>
         </label>
         {!asked && !logged && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" disabled={!hyp} onClick={() => submit("act")} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:bg-ink/20">Act on it</button>
-            <button type="button" disabled={!hyp} onClick={() => submit("watch")} className="rounded-lg border border-ink/20 bg-white px-4 py-2 text-sm font-semibold text-ink transition disabled:cursor-not-allowed disabled:text-ink/30">Keep watching</button>
-            <button type="button" onClick={() => submit("ignore")} className="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft underline-offset-4 hover:underline">Ignore</button>
-            {!hyp && <span className="font-hand text-xl text-coral">locked until you choose</span>}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <button type="button" disabled={!hyp} onClick={() => submit("act")} className="h-10 rounded-full bg-bone px-5 text-sm font-medium text-night transition disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-bone/30">Act on it</button>
+            <button type="button" disabled={!hyp} onClick={() => submit("watch")} className="h-10 rounded-full border border-white/15 px-5 text-sm font-medium text-bone transition hover:border-white/30 disabled:cursor-not-allowed disabled:text-bone/30 disabled:hover:border-white/15">Keep watching</button>
+            <button type="button" onClick={() => submit("ignore")} className="h-10 rounded-full px-3 text-sm font-medium text-bone-3 underline-offset-4 hover:text-bone hover:underline">Ignore</button>
+            {!hyp && <span className="ml-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-lamp">Locked until you choose</span>}
           </div>
         )}
       </fieldset>
 
       {challenge && !logged && (
-        <div className="mt-4 rounded-xl border border-brass/50 bg-brass-soft/50 p-4 text-sm" role="alert">
-          <p className="font-semibold text-ink">You are {conf}% sure. Before you lock it in, here is the case against your pick.</p>
-          <ul className="mt-2 space-y-2">
+        <div className="mt-5 rounded-xl border border-lamp/35 bg-lamp/[0.06] p-4 text-sm" role="alert">
+          <p className="font-medium text-bone">You are {conf}% sure. Before you lock it in, here is the case against your pick.</p>
+          <ul className="mt-3 space-y-2.5">
             {challenge.alternatives.map((alt) => (
-              <li key={alt.label}><b>{alt.label}.</b> <span className="text-ink-soft">{alt.explanation}</span>
-                <span className="block text-xs text-ink-soft">You would see: {alt.watch.join("; ")}</span></li>
+              <li key={alt.label} className="text-bone-2"><span className="font-medium text-bone">{alt.label}.</span> {alt.explanation}
+                <span className="mt-1 block font-mono text-[10.5px] text-bone-3">You would see: {alt.watch.join("; ")}</span></li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-ink-soft">{challenge.history ? `Your settled calls at ${challenge.history.range} were backed ${Math.round(challenge.history.hitRate * 100)}% of the time.` : "You have no settled calls at this confidence yet, so there is no track record to lean on."}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => setLogged({ choice: asked!, hyp, conf, challenge: "kept" })} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white">Keep {conf}%</button>
-            <button type="button" onClick={() => { const lower = Math.round(challenge.lowerTo * 100); setConf(lower); setLogged({ choice: asked!, hyp, conf: lower, challenge: "lowered" }); }} className="rounded-lg border border-ink/20 bg-white px-4 py-2 text-sm font-semibold text-ink">Lower to {Math.round(challenge.lowerTo * 100)}%</button>
-            <button type="button" onClick={() => setAsked(null)} className="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft underline-offset-4 hover:underline">Go back</button>
+          <p className="mt-3 text-[12.5px] text-bone-3">{challenge.history ? `Your settled calls at ${challenge.history.range} were backed ${Math.round(challenge.history.hitRate * 100)}% of the time.` : "You have no settled calls at this confidence yet, so there is no track record to lean on."}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setLogged({ choice: asked!, hyp, conf, challenge: "kept" })} className="h-10 rounded-full bg-bone px-5 text-sm font-medium text-night">Keep {conf}%</button>
+            <button type="button" onClick={() => { const lower = Math.round(challenge.lowerTo * 100); setConf(lower); setLogged({ choice: asked!, hyp, conf: lower, challenge: "lowered" }); }} className="h-10 rounded-full border border-white/15 px-5 text-sm font-medium text-bone hover:border-white/30">Lower to {Math.round(challenge.lowerTo * 100)}%</button>
+            <button type="button" onClick={() => setAsked(null)} className="h-10 rounded-full px-3 text-sm font-medium text-bone-3 underline-offset-4 hover:text-bone hover:underline">Go back</button>
           </div>
         </div>
       )}
 
       <div aria-live="polite">
         {logged && (
-          <div className="mt-5 rounded-xl bg-paper p-4 text-sm">
+          <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4 text-sm">
             {pickedH ? (
               <>
-                <p className="font-semibold text-ink">Logged: you chose to {CHOICE_TEXT[logged.choice]}, believing “{pickedH.label}” at {logged.conf}%{logged.challenge === "lowered" ? ", lowered after the challenge" : logged.challenge === "kept" ? ", kept after the challenge" : ""}.</p>
-                <p className="mt-1 text-ink-soft">Tripwires now armed for your pick: {pickedH.tripwires.map((t) => `${t.description} (within ${t.windowDays} days)`).join("; ")}.</p>
-                <p className="mt-2 text-ink">
+                <p className="font-medium text-bone">Logged: you chose to {CHOICE_TEXT[logged.choice]}, believing “{pickedH.label}” at {logged.conf}%{logged.challenge === "lowered" ? ", lowered after the challenge" : logged.challenge === "kept" ? ", kept after the challenge" : ""}.</p>
+                <p className="mt-1.5 text-bone-3">Tripwires now armed for your pick: {pickedH.tripwires.map((t) => `${t.description} (within ${t.windowDays} days)`).join("; ")}.</p>
+                <p className="mt-3 text-bone-2">
                   Two scans later in the demo, Brightloom adds a $60 Business plan.{" "}
                   {outcome?.heldUp
-                    ? <>That fires your tripwire “{outcome.fired[0]}”, so the call settles itself: <b>it held up</b>.</>
-                    : <>That fires the other two explanations&apos; tripwires, not yours, so the call settles itself: <b>a different explanation fired</b>. It still counts toward your track record.</>}
+                    ? <>That fires your tripwire “{outcome.fired[0]}”, so the call settles itself: <b className="font-medium text-moss">it held up</b>.</>
+                    : <>That fires the other two explanations&apos; tripwires, not yours, so the call settles itself: <b className="font-medium text-lamp">a different explanation fired</b>. It still counts toward your track record.</>}
                 </p>
-                <p className="mt-1 text-xs text-ink-soft">For your own “How you used the AI” report: the model listed this explanation {ORDINAL[modelRank]}; you saw it {ORDINAL[shownRank]}.</p>
+                <p className="mt-2 font-mono text-[10.5px] text-bone-3">For your own “How you used the AI” report: the model listed this explanation {ORDINAL[modelRank]}; you saw it {ORDINAL[shownRank]}.</p>
               </>
             ) : (
-              <p className="text-ink">Ignored without taking a position. It stays in the Decision log, where one click puts it back.</p>
+              <p className="text-bone-2">Ignored without taking a position. It stays in the Decision log, where one click puts it back.</p>
             )}
-            <button type="button" onClick={reset} className="mt-3 text-xs font-medium text-ink underline underline-offset-4">Try again</button>
+            <button type="button" onClick={reset} className="mt-3 text-[13px] font-medium text-bone underline decoration-white/25 underline-offset-4 hover:decoration-lamp">Try again</button>
           </div>
         )}
       </div>
-      <p className="mt-4 text-[11px] text-ink-soft">Same code as the app (<code>lib/rivals/order.ts</code>, <code>lib/rivals/challenge.ts</code>); the card is the one the model wrote when the demo was recorded. Nothing here is saved.</p>
+      <p className="mt-5 font-mono text-[10px] leading-relaxed text-bone-3">Same code as the app: lib/rivals/order.ts and lib/rivals/challenge.ts. The card is the one the model wrote when the demo was recorded. Nothing here is saved.</p>
+      </div>
     </div>
   );
 }
