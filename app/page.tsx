@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { activeWorkspace, getDB } from "@/lib/db";
-import { enterDemo } from "@/lib/demo";
 import { useProfile } from "@/lib/useProfile";
 import { useOpportunities, decideOpportunity } from "@/lib/opportunities/useOpps";
 import { OppCard } from "@/components/opportunities/OppCard";
@@ -12,6 +11,7 @@ import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { JudgePath } from "@/components/brief/JudgePath";
 import { TimeSavedCard } from "@/components/brief/TimeSavedCard";
 import { Btn, Card, H1 } from "@/components/ui/bits";
+import { Landing } from "@/components/landing/Landing";
 import { buildBriefMarkdown } from "@/lib/brief/markdown";
 
 export default function Home() {
@@ -22,15 +22,7 @@ export default function Home() {
   const rivals = useLiveQuery(() => db.rivals.toArray(), [], []) ?? [];
   const rej = useLiveQuery(() => db.rejections.filter((r) => !r.overturned).count(), [], 0) ?? 0;
   if (profile === undefined) return null;
-  if (!profile) return (
-    <div className="max-w-2xl">
-      <H1 sub="Every week, in a few minutes: what your rivals changed, which events are worth your hours, and which companies fit. It shows what it dropped. You make the calls.">Vigie, the founder's weekly market scan</H1>
-      <Card className="space-y-3">
-        <p className="text-sm">Want to see it work first? The demo workspace is a fictional founder and two fictional rivals, played over eight simulated weeks. It needs no keys and uses no AI quota.</p>
-        <div className="flex gap-2"><Btn variant="primary" onClick={async () => { await enterDemo(); window.location.href = "/"; }}>Open the demo</Btn><Link href="/onboarding"><Btn>Set up my startup</Btn></Link></div>
-      </Card>
-    </div>
-  );
+  if (!profile) return <Landing />;
   const goItems = (opps.ranked ?? []).filter((o) => opps.decided.get(o.id) === "go");
   const exportMd = () => {
     const md = buildBriefMarkdown({ profile, changes, rivalName: (id) => rivals.find((r) => r.id === id)?.name ?? "Rival", opps: opps.needsYou, goItems, filtered: rej });
