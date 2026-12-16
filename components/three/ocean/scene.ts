@@ -93,3 +93,14 @@ export function projectSignals(cam: PerspectiveCamera, width: number, height: nu
     return { x: (v.x * 0.5 + 0.5) * width, y: (-v.y * 0.5 + 0.5) * height };
   });
 }
+
+/** True when a label pinned at (x, y) (its box standing above the point) would cover the copy block. Coordinates are relative to the label's parent. */
+export function coversCopy(label: HTMLElement, x: number, y: number, copy: HTMLElement | null | undefined) {
+  const host = label.parentElement;
+  if (!copy || !host) return false;
+  const o = host.getBoundingClientRect(), c = copy.getBoundingClientRect();
+  const w = label.firstElementChild instanceof HTMLElement ? label.firstElementChild.offsetWidth : 260;
+  const h = label.firstElementChild instanceof HTMLElement ? label.firstElementChild.offsetHeight : 90;
+  const pad = 14;
+  return x + w / 2 > c.left - o.left - pad && x - w / 2 < c.right - o.left + pad && y > c.top - o.top - pad && y - h < c.bottom - o.top + pad;
+}

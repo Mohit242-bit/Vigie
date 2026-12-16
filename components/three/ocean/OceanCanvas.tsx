@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { Matrix4, type Mesh, PerspectiveCamera, ShaderMaterial, Vector2, Vector3 } from "three";
 import { OCEAN_FRAG, OCEAN_VERT } from "./shader";
-import { BEAM_PERIOD, LAMP_AZ, LAMP_POS, MOON_DIR, SIGNALS, STILL_T, angleDiff, beamAzimuth, beamDir, beamDirAt, beamFacing, facingAt, fromLamp, poseCamera, projectSignals, sinceSwept } from "./scene";
+import { BEAM_PERIOD, LAMP_AZ, LAMP_POS, MOON_DIR, SIGNALS, STILL_T, angleDiff, beamAzimuth, beamDir, beamDirAt, beamFacing, coversCopy, facingAt, fromLamp, poseCamera, projectSignals, sinceSwept } from "./scene";
 
 /** sRGB hex to linear light, optionally scaled. */
 const lin = (hex: string, k = 1) => {
@@ -40,10 +40,12 @@ export interface OceanProps {
   /** x, y: the pointer over the window, for parallax (-1..1). sx, sy: over the scene itself, and `at`, when it last moved there. */
   pointer: React.RefObject<{ x: number; y: number; sx?: number; sy?: number; at?: number }>;
   onReady: () => void;
+  /** Labels that would cover this element are hidden. */
+  avoid?: React.RefObject<HTMLElement | null>;
   className?: string;
 }
 
-function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, onReady }: Omit<OceanProps, "active" | "className">) {
+function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, onReady, avoid }: Omit<OceanProps, "active" | "className">) {
   const dawn = variant === "dawn";
   const smooth = useRef({ x: 0, y: 0 });
   const frames = useRef({ n: 0, acc: 0, count: 0, ready: false });
@@ -146,7 +148,7 @@ function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, on
       const el = labels.current?.[i];
       const at = spots[i];
       if (!el) return;
-      if (!at || at.x < 140 || at.x > width - 140) { el.style.visibility = "hidden"; return; }
+      if (!at || at.x < 140 || at.x > width - 140 || coversCopy(el, at.x, at.y, avoid?.current)) { el.style.visibility = "hidden"; return; }
       el.style.visibility = "visible";
       el.style.transform = `translate3d(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px, 0)`;
       el.dataset.lit = since < 3.2 ? "1" : "0";
@@ -174,7 +176,7 @@ function Ocean({ still, stillT = STILL_T, variant = "night", labels, pointer, on
   );
 }
 
-export default function OceanCanvas({ still, stillT, variant, active, labels, pointer, onReady, className }: OceanProps) {
+export default function OceanCanvas({ still, stillT, variant, active, labels, pointer, onReady, avoid, className }: OceanProps) {
   return (
     <Canvas
       className={className}
@@ -187,7 +189,7 @@ export default function OceanCanvas({ still, stillT, variant, active, labels, po
       onCreated={({ gl }) => gl.setClearColor("#05070a", 1)}
       aria-hidden
     >
-      <Ocean still={still} stillT={stillT} variant={variant} labels={labels} pointer={pointer} onReady={onReady} />
+      <Ocean still={still} stillT={stillT} variant={variant} labels={labels} pointer={pointer} onReady={onReady} avoid={avoid} />
     </Canvas>
   );
 }

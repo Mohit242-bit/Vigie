@@ -29,6 +29,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
+  const copy = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number; sx?: number; sy?: number; at?: number }>({ x: 0, y: 0 });
   const [steered, setSteered] = useState(false);
   const [mode, setMode] = useState<"pending" | "gl" | "poster">("pending");
@@ -75,7 +76,7 @@ export function Hero() {
     let gone = false;
     const place = async () => {
       const { PerspectiveCamera } = await import("three");
-      const { poseCamera, projectSignals, STILL_T } = await import("@/components/three/ocean/scene");
+      const { poseCamera, projectSignals, coversCopy, STILL_T } = await import("@/components/three/ocean/scene");
       const el = section.current;
       if (gone || !el) return;
       const W = el.clientWidth, H = el.clientHeight;
@@ -87,7 +88,7 @@ export function Hero() {
         const l = labels.current[i];
         if (!l) return;
         const x = at ? at.x * k + ox : -1, y = at ? at.y * k + oy : -1;
-        const inView = at && x > 40 && x < W - 40;
+        const inView = at && x > 40 && x < W - 40 && !coversCopy(l, x, y, copy.current);
         l.style.visibility = inView ? "visible" : "hidden";
         l.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       });
@@ -110,6 +111,7 @@ export function Hero() {
           stillT={stillT}
           active={active}
           labels={labels}
+          avoid={copy}
           pointer={pointer}
           onReady={() => setReady(true)}
         />
@@ -153,7 +155,7 @@ export function Hero() {
 
       {/* the copy */}
       <div className={`relative z-10 mx-auto flex h-full max-w-[1240px] flex-col items-center px-6 text-center sm:px-10 ${clean ? "invisible" : ""}`}>
-        <div className="over-scene mt-[clamp(6.5rem,17vh,11rem)] flex max-w-[52rem] flex-col items-center">
+        <div ref={copy} className="over-scene mt-[clamp(6.5rem,17vh,11rem)] flex max-w-[52rem] flex-col items-center">
           <p className="hero-in font-mono text-[11px] uppercase tracking-[0.28em] text-bone-2" style={{ animationDelay: "80ms" }}>
             <span className="max-sm:hidden">Vigie<span className="mx-2.5 text-bone-3">/</span></span>a weekly market scan for founders
           </p>
