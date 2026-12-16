@@ -96,8 +96,8 @@ export default function Rivals() {
         {disc && (
           <div className="mt-3 space-y-1 text-sm">
             <p className="font-medium">Found on {disc.domain}:</p>
-            {disc.found.map((f) => <label key={f.url} className="flex gap-2"><input type="checkbox" checked={pick.has(f.url)} onChange={() => setPick((s) => { const n = new Set(s); n.has(f.url) ? n.delete(f.url) : n.add(f.url); return n; })} />{f.type}: <span className="text-stone-600">{f.url}</span></label>)}
-            {disc.ats.map((a) => { const k = `ats:${a.kind}:${a.slug}`; return <label key={k} className="flex gap-2"><input type="checkbox" checked={pick.has(k)} onChange={() => setPick((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; })} />jobs via {a.kind} ({a.count} open roles)</label>; })}
+            {disc.found.map((f) => <label key={f.url} className="flex gap-2"><input type="checkbox" checked={pick.has(f.url)} onChange={() => setPick((s) => { const n = new Set(s); if (n.has(f.url)) n.delete(f.url); else n.add(f.url); return n; })} />{f.type}: <span className="text-stone-600">{f.url}</span></label>)}
+            {disc.ats.map((a) => { const k = `ats:${a.kind}:${a.slug}`; return <label key={k} className="flex gap-2"><input type="checkbox" checked={pick.has(k)} onChange={() => setPick((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; })} />jobs via {a.kind} ({a.count} open roles)</label>; })}
             {!disc.found.length && !disc.ats.length && <p className="text-stone-600">No readable pages. Some sites need a real browser, which Vigie doesn't use.</p>}
             {disc.skipped.length > 0 && <p className="text-xs text-stone-500">Skipped: {disc.skipped.map((s) => `${s.url.replace(/^https?:\/\//, "")} (${s.reason})`).join(", ")}</p>}
             <Btn variant="primary" onClick={addRival} disabled={!pick.size}>Track these</Btn>

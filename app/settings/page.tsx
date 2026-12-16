@@ -42,7 +42,12 @@ export default function Settings() {
       <Card className="mt-4 space-y-2">
         <h2 className="font-medium">Your data</h2>
         <p className="text-xs text-stone-600">Everything is stored in this browser (IndexedDB). Clearing it cannot be undone.</p>
-        <Btn onClick={async () => { if (confirm("Delete all data in the current workspace?")) { await clearWorkspace(); window.location.href = "/"; } }}>Delete this workspace's data</Btn>
+        <Btn onClick={async () => {
+          if (!confirm("Delete all data in the current workspace?")) return;
+          await clearWorkspace();
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload re-opens an empty database
+          window.location.href = "/";
+        }}>Delete this workspace's data</Btn>
       </Card>
     </div>
   );

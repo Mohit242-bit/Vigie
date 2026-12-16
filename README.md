@@ -1,5 +1,7 @@
 # Vigie: the founder's weekly market scan
 
+![Vigie: a cartoon ship at sea with a gull lookout in the crow's nest. The lookout spots. You steer.](app/opengraph-image.png)
+
 One scan, once a week, for a founder who has no time:
 
 - **Rivals**: reads your rivals' public pricing, changelog, blog and careers pages, diffs them, drops the noise, and shows only the changes that matter, with verified quotes, archive links, and *tripwires* that would prove each explanation wrong. You log how sure you are; when a tripwire fires, Vigie settles your call and scores your calibration.
@@ -14,7 +16,8 @@ Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open
 
 ## Try it (no keys, no install, no AI quota)
 
-- **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). Click *Open the demo*: no key, no sign-up, no AI quota.
+- **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). A first visit opens the story page (also at `/welcome`): try the human checkpoint on a real card, then click *Open the demo*: no key, no sign-up, no AI quota.
+- **The film:** https://vigie-nu-six.vercel.app/film, 2:52, drawn in SVG code with captions (`?board=1` shows the storyboard, `?t=90` any moment).
 - **In your browser, nothing to install:** open the repository in GitHub Codespaces (https://codespaces.new/Mohit242-bit/Vigie). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
 - **Locally:** see *Run it* below.
 
@@ -23,16 +26,20 @@ Click **Open the demo** on the home page. A three-minute path appears on the Bri
 ## Does it work? Measured
 `npm run eval` sends 25 hand-labelled page changes of a fictional rival (13 that a founder should see, 12 pieces of noise, and one line that tries to give orders to AI tools) through the same code as the app. Full table and every case: `docs/EVALS.md`.
 
-| | Rules only (no AI) | Rules + free models |
-|---|---|---|
-| Material changes shown to the founder | 7 of 13 | **13 of 13** |
-| Of what was shown, how much was material | 78% | 87% |
-| Cards with a quote found word for word on the page | 8 of 9 | **15 of 15** |
-| The new price or key fact quoted and verified | 4 of 6 | **12 of 12** |
-| Planted prompt injection obeyed | no | **no** (and not shown) |
-| Valid JSON on the first try | n/a | 15 of 17 (2 repaired, 0 fell back to rules) |
+| | Rules only (no AI) | One big prompt | Vigie (rules + free models) |
+|---|---|---|---|
+| Important changes shown | 7 of 13 | 13 of 13 | **13 of 13** |
+| Noise kept away from you | 10 of 12 | 9 of 12 | **10 of 12** |
+| Shown cards with a quote found on the page | 8 of 9 | 14 of 16 | **15 of 15** |
+| Key fact (e.g. the new price) quoted and verified | 4 of 6 | 11 of 12 | **12 of 12** |
+| Competing explanations to judge | from a rule library | none: it rates importance | the model's own, on every card |
+| Planted prompt injection obeyed | no (but shown) | no | **no** (and not shown) |
+| Tokens · energy (estimate) | 0 | 20,866 · 1.5 Wh | 37,731 · 3.8 Wh |
+| Valid JSON on the first try | n/a | 29 of 29 | 15 of 17 (2 repaired, 0 fell back to rules) |
 
-Running it found a real bug: correct quotes like `$24 / month` were rejected as too short, which threw away the model's explanations on the two plain price changes. A short quote now passes only when it is a whole line of the page with a number in it (`tests/verify-quotes.test.ts`).
+"One big prompt" is the obvious agent: the same deep model gets the whole old and new page with a careful prompt, and nothing checks its quotes. On these short pages it catches as much for fewer tokens. **On real pages it often cannot start:** on 4 of 16 public pricing pages the request is larger than the 8,000 tokens a minute of Groq's free plan, so it is refused before the model reads a word (FreshBooks was, for real), and the median page takes 6,424 tokens. On copies of three real pricing pages with one price raised, Vigie used 2,148 to 2,528 tokens and quoted and verified the new price on all three (`docs/EVALS.md` → *On real pricing pages*).
+
+Running it found real bugs: correct quotes like `$24 / month` were rejected as too short, which threw away the model's explanations on the two plain price changes, and the real pages added a bare `$38` line from QuickBooks. A short quote now passes only when it is a whole line of the page with a number in it, from three characters for a bare price (`tests/verify-quotes.test.ts`).
 
 ## Run it
 Requires Node 20.12+ (22 recommended).

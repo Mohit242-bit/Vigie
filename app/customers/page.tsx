@@ -19,7 +19,7 @@ export default function Customers() {
   const [title, setTitle] = useState("");
   const [err, setErr] = useState("");
   const [openers, setOpeners] = useState<Record<string, OpenerDraft>>({});
-  const decisions = useLiveQuery(() => db.decisions.where("lens").equals("customers").toArray(), [], []) ?? [];
+  const decisions = useLiveQuery(() => db.decisions.where("lens").equals("customers").toArray(), [], []);
   const rubric = useLiveQuery(async () => (await db.rubric.get("current")) ?? { ...DEFAULT_RUBRIC, id: "current" as const }, [], undefined);
   useEffect(() => { fetch("/api/customers/hn").then((r) => r.json()).then((j) => { setRaw(j.accounts ?? []); setTitle(j.title ?? (j.cached ? "saved copy" : "")); if (!j.ok) setErr("Couldn't reach Hacker News and there's no saved copy."); }).catch(() => setErr("Couldn't load accounts.")); }, []);
   const decided = useMemo(() => new Map(decisions.map((d) => [d.itemId, d.choice])), [decisions]);

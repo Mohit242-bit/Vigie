@@ -25,9 +25,19 @@ const must = (cond: unknown, msg: string) => { if (!cond) throw new Error(msg); 
 const checks: [string, () => Promise<void>][] = [];
 const check = (name: string, fn: () => Promise<void>) => checks.push([name, fn]);
 
-for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Replay"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"]] as const) {
+for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Replay"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"], ["/welcome", "One big prompt"], ["/film", "The film"], ["/demo", "Opening the demo"]] as const) {
   check(`page ${path} renders`, async () => { const r = await get(path); must(r.status === 200, `HTTP ${r.status}`); must(r.text.includes(needle), `missing "${needle}"`); });
 }
+check("the link preview image is declared and served (1200×630 PNG)", async () => {
+  const r = await get("/welcome");
+  const m = r.text.match(/<meta property="og:image" content="([^"]+)"/);
+  must(m, "no og:image tag");
+  must(r.text.includes('og:image:width" content="1200"') && r.text.includes('og:image:height" content="630"'), "og:image is not 1200×630");
+  const u = new URL(m![1].replace(/&amp;/g, "&")); // metadataBase may name the production site: fetch the same path from the site under test
+  const img = await fetch(base + u.pathname + u.search, { signal: T() });
+  must(img.status === 200, `HTTP ${img.status}`);
+  must((img.headers.get("content-type") ?? "").startsWith("image/png"), "not a PNG");
+});
 check("unknown page gives the friendly 404", async () => { const r = await get("/no-such-page-" + Date.now()); must(r.status === 404, `HTTP ${r.status}`); must(r.text.includes("does not exist"), "custom 404 not shown"); });
 check("safety headers are set and the framework is not advertised", async () => {
   const r = await get("/");
