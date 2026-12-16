@@ -10,12 +10,7 @@
 import { z } from "zod";
 import { INPUT_SCHEMAS, OUTPUT_SCHEMAS, type Task, type Tier } from "./schemas";
 import { sha256Hex } from "@/lib/hash";
-import * as triage from "./prompts/triage";
-import * as analyze from "./prompts/analyze";
-import * as icpRubric from "./prompts/icpRubric";
-import * as accountExtract from "./prompts/accountExtract";
-import * as opener from "./prompts/opener";
-import * as oppExtract from "./prompts/oppExtract";
+import { PROMPTS, buildMessages, parseOutput as tryParse, stripThink, type ChatMsg } from "./prompt";
 import { repairPrompt } from "./prompts/repair";
 import { BASES, ENV_KEYS, LANE_SPECS, PROVIDERS, DEFAULT_ORDER, modelsUrl, pinnedSpecs, type LaneCaps, type LaneSpec, type ProviderId } from "./lanes";
 import { __resetDefaultKV, defaultKV, type KV } from "./kv.server";
@@ -46,7 +41,6 @@ export type GatewayResult =
   | { ok: true; data: unknown; meta: GatewayMeta }
   | { ok: false; error: "budget_exhausted" | "all_providers_failed" | "invalid_input"; fallback: "rules"; detail?: string; retryAfterSec?: number };
 
-const PROMPTS = { triage, analyze, icpRubric, accountExtract, opener, oppExtract } as const;
 const MAX_TOKENS: Record<Task, number> = { triage: 1200, analyze: 1400, icpRubric: 900, accountExtract: 1500, opener: 300, oppExtract: 2000 };
 const TOTAL_MS = 50_000;
 const PER_ATTEMPT_MS: Record<Tier, number> = { cheap: 22_000, deep: 35_000 };
@@ -233,22 +227,12 @@ function reserve(l: Lane, need: number, now: number) {
 }
 
 // ---------- chat ----------
-interface ChatMsg { role: "system" | "user" | "assistant"; content: string }
 type ChatOk = { ok: true; content: string; tokensIn: number; tokensOut: number }
 type ChatFail =
   | { ok: false; kind: "rate_limited"; info: LimitInfo }
   | { ok: false; kind: "auth" | "payment" | "forbidden" | "not_found" | "too_big" | "bad_request" | "transient" | "deadline" | "empty" };
 
-export function stripCodeFences(text: string): string {
-  let t = text.trim();
-  t = t.replace(/^```[a-zA-Z]*\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
-  if (!t.startsWith("{")) {
-    const a = t.indexOf("{"), b = t.lastIndexOf("}");
-    if (a >= 0 && b > a) t = t.slice(a, b + 1);
-  }
-  return t;
-}
-const stripThink = (t: string) => t.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+export { stripCodeFences } from "./prompt";
 
 function foldSystem(messages: ChatMsg[]): ChatMsg[] {
   const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
@@ -325,17 +309,6 @@ async function chat(l: Lane, messages: ChatMsg[], maxTokens: number, tier: Tier,
   return { ok: false, kind: "transient" };
 }
 
-function buildMessages(task: Task, input: unknown): ChatMsg[] {
-  const p = PROMPTS[task] as { system: string | ((d: string) => string); buildUser: (i: never) => string };
-  const sys = typeof p.system === "function" ? p.system((input as { today: string }).today) : p.system;
-  return [{ role: "system", content: sys }, { role: "user", content: p.buildUser(input as never) }];
-}
-function tryParse(schema: z.ZodType, text: string): { ok: true; data: unknown } | { ok: false; error: string } {
-  let obj: unknown;
-  try { obj = JSON.parse(stripCodeFences(text)); } catch { return { ok: false, error: "reply was not valid JSON" }; }
-  const r = schema.safeParse(obj);
-  return r.success ? { ok: true, data: r.data } : { ok: false, error: z.prettifyError(r.error) };
-}
 
 // ---------- cache keys ----------
 const omit = <T extends object>(o: T, keys: string[]) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));

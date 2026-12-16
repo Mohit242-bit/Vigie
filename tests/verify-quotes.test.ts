@@ -11,6 +11,14 @@ describe("verifyQuote", () => {
     expect(verifyQuote("Everything in Hobby, plus unlimited refunds", page)).toBe(false);
     expect(verifyQuote("$25", page)).toBe(false);
   });
+  it("accepts a short quote only when it is a whole line with a number in it (a price line)", () => {
+    expect(verifyQuote("$25 /month", page)).toBe(true);
+    expect(verifyQuote("$25 / month.", ["Pro", "$25 / month"])).toBe(true);
+    expect(verifyQuote("$25", page)).toBe(false); // a fragment of a line
+    expect(verifyQuote("Teams", page)).toBe(false); // a whole line, but no number
+    expect(verifyQuote("$99 /month", page)).toBe(false); // not on the page
+    expect(verifyQuote("15%", ["15%"])).toBe(false); // too short to mean anything on its own
+  });
   it("accepts consecutive lines copied with the prompt's ⏎ marker", () => {
     expect(verifyQuote("$25 /month ⏎ Everything in Hobby, plus unlimited completions ⏎ Teams ⏎ $48 /month per user", page)).toBe(true);
   });

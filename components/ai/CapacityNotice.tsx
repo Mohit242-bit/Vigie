@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useAISettings } from "@/lib/settings";
 import { useCapacity, nextResetLocal } from "@/lib/llm/useCapacity";
 import { Card } from "@/components/ui/bits";
+import { useOnDeviceStatus } from "@/lib/llm/useOnDevice";
 
 /**
  * Shown only when AI is actually going to be thin. `cachedStory` = the page is the demo story, whose AI answers are pre-saved,
@@ -11,6 +12,11 @@ import { Card } from "@/components/ui/bits";
 export function CapacityNotice({ cachedStory = false }: { cachedStory?: boolean }) {
   const ai = useAISettings();
   const { cap } = useCapacity();
+  const [device] = useOnDeviceStatus();
+  const deviceOn = ai.onDevice !== "off" && device === "available";
+  const deviceTip = deviceOn
+    ? " Meanwhile the model built into Chrome answers on this computer, with no quota."
+    : device === "downloadable" || device === "downloading" ? " Or turn on the model built into Chrome, which has no quota (Settings)." : "";
   if (!cap || ai.rulesOnly || Object.values(ai.byok).some(Boolean)) return null;
   if (cachedStory && (cap.bakedEntries ?? 0) > 0) return null;
   if (cap.mode === "full") return null;
@@ -30,7 +36,7 @@ export function CapacityNotice({ cachedStory = false }: { cachedStory?: boolean 
         {out
           ? `Scans still work: Vigie drops noise and shows changes with plain rules, and each card says so. AI explanations come back when the free quota resets (about ${nextResetLocal()} your time). `
           : "Scans still work. If the quota runs out Vigie switches to plain rules and says so on each card. "}
-        You can also paste your own free key in <Link className="underline" href="/settings#ai-capacity">Settings</Link>.
+        {deviceTip && <>{deviceTip.trim()} </>}You can also paste your own free key in <Link className="underline" href="/settings#ai-capacity">Settings</Link>.
       </p>
     </Card>
   );

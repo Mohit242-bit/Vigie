@@ -53,17 +53,19 @@ export function requestFootprint(model: string, tokensOut: number): Footprint | 
   return { wh, gCo2: usageG + embodiedG };
 }
 
-export interface CallsFootprint extends Footprint { estimated: number; unknown: number }
-/** All successful model calls (cached answers count once, for the call that recorded them). */
+export interface CallsFootprint extends Footprint { estimated: number; unknown: number; onDevice: number }
+/** All successful model calls (cached answers count once, for the call that recorded them). On-device answers ran on the founder's
+ *  own computer: no data centre involved, so they are counted apart, not estimated. */
 export function callsFootprint(calls: Pick<LLMCall, "ok" | "provider" | "model" | "tokensOut">[]): CallsFootprint {
-  let wh = 0, g = 0, estimated = 0, unknown = 0;
+  let wh = 0, g = 0, estimated = 0, unknown = 0, onDevice = 0;
   for (const c of calls) {
     if (!c.ok || c.provider === "rules") continue;
+    if (c.provider === "on-device") { onDevice++; continue; }
     const f = requestFootprint(c.model, c.tokensOut);
     if (!f) { unknown++; continue; }
     wh += f.wh; g += f.gCo2; estimated++;
   }
-  return { wh, gCo2: g, estimated, unknown };
+  return { wh, gCo2: g, estimated, unknown, onDevice };
 }
 
 /** "1.2 Wh", "0.35 Wh", "18 mWh" */

@@ -46,6 +46,11 @@ export function FrugalityCard() {
           <span className="text-stone-500"> An order-of-magnitude estimate with the open EcoLogits method, assuming cloud GPUs and a world-average grid.{fp.unknown ? ` ${fp.unknown} call${fp.unknown > 1 ? "s" : ""} on models whose size is not public are not counted.` : ""}</span>
         </p>
       )}
+      {fp.onDevice > 0 && (
+        <p className="mt-1 text-stone-700" data-testid="on-device-calls">
+          {fp.onDevice} answer{fp.onDevice > 1 ? "s" : ""} came from the model built into Chrome, on this computer: no cloud call, no quota, and the page text stayed here.
+        </p>
+      )}
       {f.byModel.length > 0 && <p className="mt-1 text-xs text-stone-500">Models used: {f.byModel.map((m) => `${m.model} ×${m.calls}`).join(", ")}. No paid credits.</p>}
     </Card>
   );

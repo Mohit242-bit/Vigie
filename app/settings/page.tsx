@@ -4,6 +4,7 @@ import { useAISettings, saveAISettings } from "@/lib/settings";
 import { clearWorkspace } from "@/lib/store";
 import { Btn, Card, H1 } from "@/components/ui/bits";
 import { CapacityPanel } from "@/components/ai/CapacityPanel";
+import { OnDevicePanel } from "@/components/ai/OnDevicePanel";
 import { getDB } from "@/lib/db";
 import { useProfile } from "@/lib/useProfile";
 import { DEFAULT_MANUAL_MIN } from "@/components/brief/TimeSavedCard";
@@ -26,6 +27,7 @@ export default function Settings() {
           <label key={k} className="block text-sm"><span className="mb-1 block text-stone-600">{k} key</span><input type="password" autoComplete="off" className={field} value={ai.byok[k] ?? ""} onChange={(e) => saveAISettings({ ...ai, byok: { ...ai.byok, [k]: e.target.value || undefined } })} /></label>
         ))}
       </Card>
+      <OnDevicePanel />
       <CapacityPanel />
       {profile && (
         <Card className="mt-4 space-y-2">

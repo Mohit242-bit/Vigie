@@ -78,11 +78,18 @@ describe("buildAnalysis", () => {
   const spec = (label: string) => ({ label, explanation: "e", tripwires: [{ type: "keyword" as const, params: { pattern: "sso|enterprise" }, windowDays: 60, description: "SSO appears" }] });
   it("verifies quotes (fixing sides), keeps AI hypotheses, tops up from library", async () => {
     const c = await base();
-    const out = { summary: "Pro price rose", evidence: [{ quote: "$24 /month", side: "before" as const }, { quote: "Pro includes a unicorn", side: "after" as const }], hypotheses: [spec("Moving upmarket"), spec("Price test")], implications: [], questionsForFounder: [], insufficientEvidence: false };
+    const out = { summary: "Pro price rose", evidence: [{ quote: "$24", side: "before" as const }, { quote: "Pro includes a unicorn", side: "after" as const }], hypotheses: [spec("Moving upmarket"), spec("Price test")], implications: [], questionsForFounder: [], insufficientEvidence: false };
     const a = buildAnalysis(c, out, "gpt", "ai|devtools", "2025-06-08T00:00:00Z");
-    expect(a.evidence.map((e) => [e.verified, e.side])).toEqual([[false, "before"], [false, "after"]]); // "$24 /month" is only 10 chars → too short to verify
+    expect(a.evidence.map((e) => [e.verified, e.side])).toEqual([[false, "before"], [false, "after"]]); // "$24" is a fragment of a line → too short to verify
     expect(a.verifiedQuoteCount).toBe(0);
     expect(a.hypotheses.every((h) => h.source === "library")).toBe(true); // unverified → library
+  });
+  it("verifies a whole price line although it is short, on the side where it really is", async () => {
+    const c = await base();
+    const out = { summary: "Pro price rose", evidence: [{ quote: "$24 /month", side: "before" as const }], hypotheses: [spec("Moving upmarket")], implications: [], questionsForFounder: [], insufficientEvidence: false };
+    const a = buildAnalysis(c, out, "gpt", "ai|devtools", "2025-06-08T00:00:00Z");
+    expect(a.evidence[0]).toMatchObject({ verified: true, side: "after" });
+    expect(a.hypotheses[0].source).toBe("ai");
   });
   it("keeps AI hypotheses when at least one quote verifies; wrong side is corrected", async () => {
     const c0 = await base();

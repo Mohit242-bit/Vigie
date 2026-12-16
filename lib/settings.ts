@@ -2,12 +2,15 @@
 import { useSyncExternalStore } from "react";
 import type { ProviderId } from "@/lib/llm/lanes";
 
+/** When to use the model built into Chrome (lib/llm/ondevice.ts): never, when the free cloud models are busy, or first. */
+export type OnDeviceMode = "off" | "fallback" | "prefer";
 export interface AISettings {
   rulesOnly: boolean;
+  onDevice: OnDeviceMode;
   providerOrder: ProviderId[];
   byok: { groq?: string; gemini?: string; openrouter?: string };
 }
-export const DEFAULT_AI: AISettings = { rulesOnly: false, providerOrder: ["groq", "gemini", "openrouter", "ollama"], byok: {} };
+export const DEFAULT_AI: AISettings = { rulesOnly: false, onDevice: "fallback", providerOrder: ["groq", "gemini", "openrouter", "ollama"], byok: {} };
 const KEY = "vigie.ai";
 let cache: AISettings | null = null;
 const listeners = new Set<() => void>();
