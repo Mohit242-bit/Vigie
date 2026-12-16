@@ -1,2 +1,52 @@
 @import "tailwindcss";
-body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Fonts come from next/font (app/layout.tsx) as CSS variables. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+}
+
+/* Vigie's palette: a night-blue ink, warm paper, brass for what matters, and one colour per lens. */
+@theme {
+  --color-ink: #13213a;
+  --color-ink-soft: #33435e;
+  --color-paper: #f7f3ea;
+  --color-paper-deep: #efe7d6;
+  --color-brass: #b07a28;
+  --color-brass-bright: #d9a441;
+  --color-brass-soft: #f4e7cb;
+  --color-sea: #2c6e7a;
+  --color-sea-soft: #dcecea;
+  --color-coral: #c9553f;
+  --color-coral-soft: #f8e1da;
+  --color-kelp: #3d7f55;
+  --color-kelp-soft: #e0efe4;
+  --color-harbor: #3f6aa6;
+  --color-harbor-soft: #e2eaf5;
+}
+
+html { overflow-x: clip; }
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headlines: Fraunces at a soft, slightly wonky setting reads warm without losing authority. */
+.font-display { font-variation-settings: "SOFT" 50, "WONK" 0; letter-spacing: -0.015em; }
+
+/* A section that breaks out of the page column to the full window width. */
+.bleed { width: 100vw; margin-left: calc(50% - 50vw); }
+
+:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, footer, nav, button { display: none !important; }
+  body { background: white !important; }
+}
