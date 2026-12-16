@@ -19,6 +19,13 @@ describe("verifyQuote", () => {
     expect(verifyQuote("$99 /month", page)).toBe(false); // not on the page
     expect(verifyQuote("15%", ["15%"])).toBe(false); // too short to mean anything on its own
   });
+  it("accepts a bare price that is a whole line (QuickBooks prints its list price as \"$38\" on its own line)", () => {
+    const qb = ["Simple Start", "See profit & loss in real time", "$38", "$19 /mo", "50% off for 3 months*"];
+    expect(verifyQuote("$38", qb)).toBe(true);
+    expect(verifyQuote("$19", qb)).toBe(false); // a fragment of "$19 /mo"
+    expect(verifyQuote("$46", qb)).toBe(false); // not on the page
+    expect(verifyQuote("38", ["38"])).toBe(false); // no currency: too short
+  });
   it("accepts consecutive lines copied with the prompt's ⏎ marker", () => {
     expect(verifyQuote("$25 /month ⏎ Everything in Hobby, plus unlimited completions ⏎ Teams ⏎ $48 /month per user", page)).toBe(true);
   });

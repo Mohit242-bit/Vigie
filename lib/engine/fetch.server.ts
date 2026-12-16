@@ -6,7 +6,7 @@ import robotsParser from "robots-parser";
 export interface SafeFetchOpts { maxBytes?: number; timeoutMs?: number; accept?: string; respectRobots?: boolean; headers?: Record<string, string> }
 export interface SafeFetchResult { ok: boolean; status: number; finalUrl: string; contentType: string; body: string; truncated?: boolean; error?: string }
 
-const UA = () => process.env.VIGIE_USER_AGENT || "VigieBot/0.1 (+https://github.com/OWNER/vigie)";
+const UA = () => process.env.VIGIE_USER_AGENT || "VigieBot/0.1 (+https://github.com/Mohit242-bit/Vigie)";
 
 export function isPublicIp(addr: string): boolean {
   try {

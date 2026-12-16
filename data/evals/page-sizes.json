@@ -1,0 +1,176 @@
+{
+ "about": "Text size of public pricing pages after Vigie's extractor (one GET each, robots.txt respected). Sizes only; no page text is kept.",
+ "summary": {
+  "measuredAt": "2026-12-16T12:45:53.074Z",
+  "pages": 20,
+  "read": 16,
+  "medianTokens": 3081,
+  "minTokens": 727,
+  "maxTokens": 6307,
+  "refused": 4,
+  "refusedPages": [
+   "github.com",
+   "freshbooks.com",
+   "notion.com",
+   "slack.com"
+  ],
+  "medianRequest": 6424,
+  "wholeMinute": 1,
+  "wholeMinutePages": [
+   "supabase.com"
+  ],
+  "freeTpm": 8000,
+  "charsPerToken": 4.4,
+  "answerTokens": 700
+ },
+ "pages": [
+  {
+   "url": "https://www.freshbooks.com/pricing",
+   "ok": true,
+   "lines": 378,
+   "chars": 17547,
+   "tokens": 3988,
+   "request": 8237
+  },
+  {
+   "url": "https://www.zoho.com/invoice/pricing.html",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.waveapps.com/pricing",
+   "ok": true,
+   "lines": 282,
+   "chars": 14852,
+   "tokens": 3375,
+   "request": 7012
+  },
+  {
+   "url": "https://www.xero.com/us/pricing-plans/",
+   "ok": true,
+   "lines": 290,
+   "chars": 13060,
+   "tokens": 2968,
+   "request": 6198
+  },
+  {
+   "url": "https://quickbooks.intuit.com/pricing/",
+   "ok": true,
+   "lines": 232,
+   "chars": 7456,
+   "tokens": 1695,
+   "request": 3650
+  },
+  {
+   "url": "https://www.notion.com/pricing",
+   "ok": true,
+   "lines": 333,
+   "chars": 21194,
+   "tokens": 4817,
+   "request": 9895
+  },
+  {
+   "url": "https://linear.app/pricing",
+   "ok": true,
+   "lines": 232,
+   "chars": 3197,
+   "tokens": 727,
+   "request": 1715
+  },
+  {
+   "url": "https://slack.com/pricing",
+   "ok": true,
+   "lines": 511,
+   "chars": 27752,
+   "tokens": 6307,
+   "request": 12876
+  },
+  {
+   "url": "https://www.figma.com/pricing/",
+   "ok": true,
+   "lines": 354,
+   "chars": 10686,
+   "tokens": 2429,
+   "request": 5119
+  },
+  {
+   "url": "https://www.canva.com/pricing/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://airtable.com/pricing",
+   "ok": true,
+   "lines": 31,
+   "chars": 3912,
+   "tokens": 889,
+   "request": 2040
+  },
+  {
+   "url": "https://zapier.com/pricing",
+   "ok": true,
+   "lines": 178,
+   "chars": 13277,
+   "tokens": 3017,
+   "request": 6296
+  },
+  {
+   "url": "https://www.intercom.com/pricing",
+   "ok": true,
+   "lines": 157,
+   "chars": 5461,
+   "tokens": 1241,
+   "request": 2744
+  },
+  {
+   "url": "https://vercel.com/pricing",
+   "ok": true,
+   "lines": 570,
+   "chars": 13557,
+   "tokens": 3081,
+   "request": 6424
+  },
+  {
+   "url": "https://supabase.com/pricing",
+   "ok": true,
+   "lines": 824,
+   "chars": 16744,
+   "tokens": 3805,
+   "request": 7872
+  },
+  {
+   "url": "https://github.com/pricing",
+   "ok": true,
+   "lines": 673,
+   "chars": 17381,
+   "tokens": 3950,
+   "request": 8162
+  },
+  {
+   "url": "https://www.atlassian.com/software/jira/pricing",
+   "ok": false,
+   "why": "only 0 tokens of text without JavaScript"
+  },
+  {
+   "url": "https://stripe.com/pricing",
+   "ok": true,
+   "lines": 139,
+   "chars": 7057,
+   "tokens": 1604,
+   "request": 3469
+  },
+  {
+   "url": "https://www.hubspot.com/pricing/marketing",
+   "ok": false,
+   "why": "only 0 tokens of text without JavaScript"
+  },
+  {
+   "url": "https://mailchimp.com/pricing/",
+   "ok": true,
+   "lines": 362,
+   "chars": 14782,
+   "tokens": 3360,
+   "request": 6980
+  }
+ ]
+}

@@ -39,7 +39,7 @@ Each row is a test that injects the failure with stubbed providers. They are in 
 
 ## 3. Evidence
 
-- **343 automated tests in 30 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
+- **352 automated tests in 33 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
 - **Evaluation against labelled cases.** `npm run eval`: on 25 hand-labelled changes the funnel with free models showed 13 of 13 material changes (rules alone: 7 of 13), kept 10 of 12 pieces of noise away, verified a quote on 15 of 15 cards, quoted the key fact in 12 of 12, and neither showed nor obeyed a planted prompt injection. 15 of 17 model answers were valid JSON on the first try, 2 after one repair. Details: `docs/EVALS.md`.
 - **Load.** A simulated 13-hour day of 1,500 requests over stubbed providers produced no fallback and **no provider-limit violation**; Groq alone survives a burst of concurrent users by degrading to rules, never by erroring or exceeding 10 requests a minute (`describe("load: stays inside the real free-tier limits")`).
 - **Real provider, today.** `npm run ai:probe` with a free Groq key on 2026-12-16: 3 of 3 lanes answered (0.2–0.6 s). The demo's 12 recorded answers came from those three models.
@@ -49,13 +49,14 @@ Each row is a test that injects the failure with stubbed providers. They are in 
 
 ## 4. Found by running it for real (and fixed)
 
-Running the recording against real models found two bugs that stubs had hidden:
+Running it against real models and real pages found these, which stubs had hidden:
 
 1. **Pacing.** The eighth week failed the first time: all three Groq lanes were inside their per-minute token window. The gateway behaved correctly (it paced, it did not hammer), and the recording script now waits for a free slot instead of giving up.
 2. **Quote checking.** The prompts show the model changed lines joined with a `⏎` marker, and two models copied the marker into their quotes. Vigie rejected those quotes as "not found" and fell back to its standard hypotheses, which is the safe behaviour, but it threw away correct answers. The verifier now accepts a quote whose pieces are each verbatim and in order, and still rejects an invented, reordered or non-adjacent one (`tests/verify-quotes.test.ts`).
 
 3. **Short price lines.** The evaluation showed correct quotes such as `$24 / month` failing the verifier's 12-character minimum, so the two plain price changes lost the model's explanations. A short quote now passes when it is a whole line of the page with a number in it; fragments such as `$24` still fail (`tests/verify-quotes.test.ts`, `tests/pipeline.test.ts`).
 4. **Bursts.** Fifteen analyses in a row ran into Groq's tokens-per-minute window, and eleven fell back to rules. A weekly scan rarely does that, but the browser now waits up to 20 s, twice, for a free slot, and the evaluation waits like a patient user and reports how long.
+5. **Bare prices.** On QuickBooks' real pricing page a price is a bare `$38` line. The short-quote rule wanted four characters, so a correct quote of the new price failed and the card would have lost the model's explanations. A bare currency price now counts from three characters when it is a whole line; `$24` cut out of a longer line still fails (`tests/verify-quotes.test.ts`).
 
 ## 5. What we have not verified
 

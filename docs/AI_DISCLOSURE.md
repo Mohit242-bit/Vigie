@@ -1,7 +1,7 @@
 # AI disclosure
 
 ## Built with AI assistance (build time only)
-Vigie's code, tests and documentation were written with **Claude Code** (Anthropic's Claude models: Opus 5.5 and Sonnet 5.5), working from a human-approved plan. The builder used a paid Claude subscription for this. That is allowed for building and must be declared; it is **not** part of the running product and nothing at runtime depends on it. A human directed the work, ran the checks and reviews every claim in the submission.
+Vigie's code, tests and documentation, the story page and the film (drawn in SVG code) were written with **Claude Code** (Anthropic's Claude models: Opus 5.5 and Sonnet 5.5), working from a human-approved plan. The builder used a paid Claude subscription for this. That is allowed for building and must be declared; it is **not** part of the running product and nothing at runtime depends on it. A human directed the work, ran the checks and reviews every claim in the submission.
 
 *If you also used GitHub Copilot or another assistant while building, add it here.*
 
@@ -31,6 +31,9 @@ Vigie's code, tests and documentation were written with **Claude Code** (Anthrop
 | Customers: build a rubric / draft an opener | 1 each, both optional | small |
 | Opportunities ranking | 0 (rules and scores, no AI) | 0 |
 | The evaluation (`npm run eval`, development only, 2026-12-16) | 17 (2 triage, 15 analysis) | 15,824 + 21,907 = 37,731 |
+| The one-prompt baseline in the same evaluation (development only) | 29 (one per case, the 4 unchanged pages included) | 14,677 + 6,189 = 20,866 |
+| Real pricing pages (`npm run eval:real`, development only) | One prompt: 3, one refused before using any token. Vigie: 6 (3 triage, 3 analysis) | One prompt: 10,862. Vigie: 7,164 |
+| Checking how Groq counts its per-minute limit (development only) | 2 one-word answers | 193 |
 
 Models used for the recording: gpt-oss-20b ×7, gpt-oss-120b ×4, qwen3.8-27b ×1. The funnel (rules, then a cheap model, then a deep model) is what keeps this small; the card "What the AI cost" on the Brief compares it with sending every page whole to a large model.
 

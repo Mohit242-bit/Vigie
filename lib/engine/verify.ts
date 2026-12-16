@@ -21,13 +21,15 @@ export const tidyQuote = (q: string) => q.replace(/\s*⏎\s*⏎\s*/g, " … ").r
  * True iff the quote is 12-300 chars (after normalization) and appears verbatim in the haystack. An excerpt joined with "…" (or "...")
  * is accepted when every piece is itself verbatim (12+ chars) and the pieces appear in the same order: still nothing invented.
  * A shorter quote counts only when it is a whole line of the page with a number in it: pricing pages put "$24 / month" on its own
- * line, and that line is the fact. A fragment ("$24") or a short line without a number ("Pro") still does not count.
+ * line, and that line is the fact. A bare price line ("$38", as on QuickBooks' pricing page) counts from 3 characters. A fragment
+ * of a longer line ("$24" out of "$24 / month") or a short line without a number ("Pro") still does not count.
  */
 export function verifyQuote(quote: string, haystackLines: string[]): boolean {
   const hay = normForMatch(haystackLines.join("\n"));
   const whole = normForMatch(quote);
   if (whole.length >= 12 && whole.length <= 300 && hay.includes(whole)) return true;
-  if (whole.length >= 4 && whole.length < 12 && /\d/.test(whole) && haystackLines.some((l) => normForMatch(l) === whole)) return true;
+  const shortest = /[$€£₹¥]/.test(whole) ? 3 : 4;
+  if (whole.length >= shortest && whole.length < 12 && /\d/.test(whole) && haystackLines.some((l) => normForMatch(l) === whole)) return true;
   const pieces = quote.split(/⏎\s*⏎|…|\.{3}/).map(normForMatch).filter(Boolean);
   if (pieces.length < 2 || pieces.some((p) => p.length < 12) || pieces.join(" ").length > 300) return false;
   let from = 0;

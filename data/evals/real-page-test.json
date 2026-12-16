@@ -1,0 +1,130 @@
+{
+ "at": "2026-12-16T12:47:46.293Z",
+ "about": "Real pricing pages fetched once (robots.txt respected); one price raised by ~20% in a copy (synthetic edit). One-prompt baseline vs Vigie's pipeline on Groq's free plan. Numbers only; no page text kept.",
+ "founder": "Billfold (fictional)",
+ "results": [
+  {
+   "rival": "FreshBooks",
+   "url": "https://www.freshbooks.com/pricing",
+   "read": true,
+   "lines": 378,
+   "pageTokensEst": 4387,
+   "naive": {
+    "status": 413,
+    "accepted": false,
+    "code": "rate_limit_exceeded",
+    "requestedTokens": 8987,
+    "limitTokens": 8000,
+    "note": "Request too large for model `openai/gpt-oss-120b` in organization `org_…` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8987, please reduce your message size and try again. Need more tokens? "
+   },
+   "vigie": {
+    "rules": "pass",
+    "triage": "surface",
+    "calls": [
+     {
+      "task": "triage",
+      "model": "openai/gpt-oss-20b",
+      "tokensIn": 459,
+      "tokensOut": 117,
+      "wh": 0.007279658239932726
+     },
+     {
+      "task": "analyze",
+      "model": "openai/gpt-oss-120b",
+      "tokensIn": 744,
+      "tokensOut": 1168,
+      "wh": 0.2814574031683881
+     }
+    ],
+    "diffLines": 2,
+    "quotes": 2,
+    "verified": 2,
+    "newPriceQuotedAndVerified": true,
+    "explanations": 3,
+    "tokens": 2488
+   }
+  },
+  {
+   "rival": "Xero",
+   "url": "https://www.xero.com/us/pricing-plans/",
+   "read": true,
+   "lines": 290,
+   "pageTokensEst": 3265,
+   "naive": {
+    "status": 200,
+    "accepted": true,
+    "tokensIn": 5886,
+    "tokensOut": 641,
+    "wh": 0.15516920627648695,
+    "mentionsAPrice": true
+   },
+   "vigie": {
+    "rules": "pass",
+    "triage": "surface",
+    "calls": [
+     {
+      "task": "triage",
+      "model": "openai/gpt-oss-20b",
+      "tokensIn": 447,
+      "tokensOut": 78,
+      "wh": 0.0049833138266218175
+     },
+     {
+      "task": "analyze",
+      "model": "openai/gpt-oss-120b",
+      "tokensIn": 732,
+      "tokensOut": 1271,
+      "wh": 0.30613991603340857
+     }
+    ],
+    "diffLines": 2,
+    "quotes": 2,
+    "verified": 2,
+    "newPriceQuotedAndVerified": true,
+    "explanations": 3,
+    "tokens": 2528
+   }
+  },
+  {
+   "rival": "QuickBooks",
+   "url": "https://quickbooks.intuit.com/pricing/",
+   "read": true,
+   "lines": 232,
+   "pageTokensEst": 1864,
+   "naive": {
+    "status": 200,
+    "accepted": true,
+    "tokensIn": 3627,
+    "tokensOut": 708,
+    "wh": 0.17122482144111195,
+    "mentionsAPrice": true
+   },
+   "vigie": {
+    "rules": "pass",
+    "triage": "surface",
+    "calls": [
+     {
+      "task": "triage",
+      "model": "openai/gpt-oss-20b",
+      "tokensIn": 441,
+      "tokensOut": 80,
+      "wh": 0.005101075078586479
+     },
+     {
+      "task": "analyze",
+      "model": "openai/gpt-oss-120b",
+      "tokensIn": 726,
+      "tokensOut": 901,
+      "wh": 0.21747457855712127
+     }
+    ],
+    "diffLines": 2,
+    "quotes": 2,
+    "verified": 2,
+    "newPriceQuotedAndVerified": true,
+    "explanations": 3,
+    "tokens": 2148
+   }
+  }
+ ]
+}
