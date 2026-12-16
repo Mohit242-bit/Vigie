@@ -38,7 +38,7 @@ export default function Home() {
   };
   return (
     <div>
-      <H1 sub={`${profile.startupName}. Your brief: only what needs a decision. ${rej} things were filtered out (see the Decision log).`}>This week</H1>
+      <H1 sub={`${profile.startupName}. Your brief: only what needs a decision. ${rej} ${rej === 1 ? "thing was" : "things were"} filtered out (see the Decision log).`}>This week</H1>
       {activeWorkspace() === "demo" && <JudgePath />}
       <FiredTripwires limit={2} />
       <div className="mb-3 flex items-center"><h2 className="font-medium">Rivals ({changes.length})</h2><Link href="/rivals" className="ml-auto text-sm underline">Open</Link></div>

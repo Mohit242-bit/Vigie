@@ -8,9 +8,11 @@ Vigie is built so the founder keeps the decisions and the machine does the readi
 |---|---|---|---|
 | Is this rival change worth acting on? | **Founder** (Act / Keep watching / Ignore) | Verified quotes, archived before/after links, the raw diff on demand | Only the founder knows their strategy and appetite for risk |
 | Why did the rival do it? | **Founder** picks one of the explanations or writes their own | Explanations are labelled as hypotheses, and each lists the tripwires that would back or weaken it | A model can propose causes; it cannot know the rival's intent |
+| Which explanation do I lean towards before I have thought? | **Founder** | Explanations appear in a random order that stays the same for each card, and none is pre-selected: *Act on it* and *Keep watching* stay disabled until the founder picks one or writes their own. *Ignore* needs no stance and records no call | The first item in a list anchors people, and a default turns a suggestion into a decision |
 | How sure am I? | **Founder** sets 50–95% | The number is recorded and scored later (Brier score), so overconfidence becomes visible | Calibration only works if the confidence is the founder's own |
 | Am I too sure? | **Founder**, prompted | **Devil's advocate**: at 80% or more, the card first shows the two strongest competing explanations, what the founder would expect to see if one were true, and their own track record at that confidence. They can keep the number, lower it, or go back | The machine argues the other side; it never changes the number for them |
 | Did my call hold up? | **Evidence** | When a tripwire fires, the call it relates to is settled for the founder ("held up" or "a different explanation was backed") with the date and the change that triggered it. A fired tripwire supports an explanation; the card says it does not prove it | Settling by evidence, not by memory, is what makes the score honest |
+| Am I leaning on the AI too much? | **Founder**, shown their own pattern | The *How you used the AI* card (Rivals and Brief) counts calls, own explanations, how often the pick was the model's own first explanation, confidence checks kept or lowered, settled calls and how they held up, and filtered items put back. It adds at most two plain nudges, for example "your settled calls averaged 85% confidence but held up 40% of the time" | People rarely notice their own over-reliance; showing it to them is the least intrusive fix |
 | Is this event worth my hours? | **Founder** (Go / Maybe / Skip) | A monthly hour budget warns, in hours and days lost, before a "Go" overruns it | Time is the founder's to spend |
 | Is this company my customer? | **Founder** (Good fit / Not a fit) | Matches are shown as verbatim snippets; Vigie later compares what you *say* you want with what you *pick* and proposes rubric changes you can decline | The rubric is theirs to change |
 | Was a filter wrong? | **Founder** | The Decision log lists everything dropped, by rule or by AI, with a reason and a "Put back" button; overturns feed back into filtering | A silent filter is a hidden decision |
@@ -20,6 +22,14 @@ Vigie is built so the founder keeps the decisions and the machine does the readi
 2. The founder reads the evidence (verified quotes) and **chooses an explanation and a confidence**. Nothing happens on its own.
 3. At high confidence the founder is **asked to argue the other side** first.
 4. Later, **tripwires fire and settle the call**. After three settled calls the calibration meter shows how sure the founder was against how often they were right.
+
+## Why these designs: the research behind them
+- **Light cognitive forcing.** Interventions that make people engage before accepting an AI suggestion reduce over-reliance, but people like them less (Buçinca, Malaya and Gajos, CSCW 2021). So Vigie uses light ones: no default pick, a challenge only at 80% or more, and an *Ignore* that needs no stance.
+- **AI that challenges.** Sarkar argues that AI for knowledge work should provoke thought rather than obey (Communications of the ACM, 2024). Hence the devil's advocate, and tripwires that would prove each explanation wrong.
+- **Confidence in the AI versus in yourself.** In a survey of knowledge workers, more confidence in generative AI went with less critical thinking and more self-confidence with more (Lee et al., CHI 2025). The *How you used the AI* card shows founders their own pattern instead of asking them, in the abstract, to trust the model less.
+- **An LLM devil's advocate.** Chiang, Lu, Li and Yin (IUI 2024) found that an LLM arguing against the AI's recommendation can help people rely on the AI more appropriately.
+- **Calibration.** Confidence is scored with Brier scores, as in forecasting research (Tetlock and Gardner, *Superforecasting*, 2015); arguing the other side before committing borrows from Klein's pre-mortem (Harvard Business Review, 2007).
+- **What we chose not to do.** Forcing the founder to decide before seeing any explanation. The evidence for that "decide first" design is mixed, and it would cost time on every card.
 
 ## Not automated, by design
 Sending messages, posting, submitting applications, spending money, and ranking people. Drafts are labelled drafts, and the founder sends them from their own tools.

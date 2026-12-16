@@ -3,10 +3,14 @@ flowchart LR
     UI[Pages: Brief, Rivals, Replay, Opportunities, Customers, Log, Settings]
     ORCH[Scan orchestrator: rules filter, triage, analysis, tripwires]
     DB[(Dexie: profile, snapshots, changes, decisions, beliefs, tripwires, llmCalls)]
-    HUMAN{{Human checkpoint: pick an explanation, set confidence, devil's advocate above 80%}}
+    HUMAN{{Human checkpoint: explanations in random order, none pre-selected; confidence; devil's advocate above 80%}}
+    REPORT[How you used the AI: reliance report from the founder's own calls]
+    DEVICE[On-device lane, optional: the model built into Chrome, no key, no quota]
     UI --> ORCH --> DB
     ORCH --> HUMAN --> DB
     UI --> DB
+    DB --> REPORT
+    ORCH -. cloud busy, or founder chose 'first' .-> DEVICE
   end
   subgraph Server["Next.js routes (stateless)"]
     FETCH[/api/fetch: SSRF guard, robots.txt, rate limits/]

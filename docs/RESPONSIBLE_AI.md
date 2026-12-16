@@ -17,7 +17,13 @@
 - **Fair use of free AI tiers.** One key per provider, `429` and `Retry-After` obeyed, no quota multiplication, no load tests against live providers, per-visitor and global daily budgets on shared keys. Free tiers have small limits and we design around them rather than around the rules.
 - **Provider privacy.** Free model providers may log prompts, and Google's free Gemini tier may use them to improve its products, so Gemini is off by default on a public deployment. Don't put secrets in your profile. Rules-only mode sends nothing to any model. Visitors' own keys stay in their browser.
 - **Security.** No secrets in the repository (`npm run check:secrets`), keys only through environment variables or the visitor's own browser storage, strict input validation on `/api/llm`, no open prompt proxy, security headers on every response.
-- **Equal access.** Everything runs on free tiers or open-weight models. A reviewer or a founder with no budget gets the same product; a founder with a local Ollama model gets an unlimited private lane.
+- **Equal access.** Everything runs on free tiers or open-weight models. A reviewer or a founder with no budget gets the same product; a founder with Chrome's built-in model or a local Ollama model gets an unlimited private lane.
+- **Keeping data on the device.** With *On-device AI* set to *First*, page text is read by the model built into Chrome on the founder's own computer and goes to no AI provider; the cloud is asked only if that model cannot answer.
+
+## Energy and carbon: frugal by design, and measured
+- **Estimated in the product.** The *What the AI cost* card shows the electricity and CO₂e of the AI calls behind the founder's cards. The estimate follows the open **EcoLogits** method (GenAI Impact; method text under CC BY-SA 4.0), re-implemented in a few lines in `lib/footprint.ts` for open-weight models whose size is public. Energy per output token comes from the number of active parameters, plus the server's share and a data-centre PUE of 1.2. Carbon uses a world-average grid of 0.47 kg CO₂e per kWh, and manufacturing impact is allocated by time. Models whose size is not public are not estimated, and on-device answers are counted apart (they ran on the founder's computer).
+- **The numbers.** Recording the whole eight-week demo story (12 calls) took about **1.7 Wh, about 0.8 g CO₂e, once**. Every replay afterwards costs practically nothing. One deep analysis on gpt-oss-120b is about 0.35 Wh, and the 17-call evaluation run about 3.8 Wh. These are order-of-magnitude figures: Groq runs its own chips, not the reference GPUs, and real batch sizes and grids vary. The card says so.
+- **Frugal AI by the French AFNOR Spec 2314 checklist.** (1) *The need for AI is demonstrated*: rules alone show 7 of 13 material changes in our evaluation, and the funnel with free models shows 13 of 13 (`docs/EVALS.md`). (2) *The impact is quantified*: the card above. (3) *The frugality is communicated*: the card and these docs. The design keeps the AI small: a hash check before any diff, rules before any model, one cheap triage call per scan, a deep model only for what passes, cached answers, and an on-device option.
 
 ## Known limits and failure cases
 - **Pages that need JavaScript rendering cannot be read** and are reported as such, not guessed at.
@@ -26,5 +32,6 @@
 - **Event and jobs data can be stale** or incomplete; listing sites change.
 - **Rules-only mode is deliberately plain**: a standard library of explanations, badged as such.
 - **Bias.** The ranking favours well-known events and companies with public job posts; early-stage rivals with few public pages are under-observed. Events are ranked for the founder's stated location and hour budget, which can hide good events elsewhere.
+- **The on-device model is small and its quality is not measured.** The lane is tested against a simulated Prompt API, and its detection was checked in a real Chrome 156, which reported the model unavailable on our laptop. A founder who turns it on should expect plainer answers; they pass the same schema and quote checks.
 - **Calibration needs data.** The score needs at least three settled calls and is noisy below about ten.
 - **Not legal, financial or investment advice.** It reads public pages and reports changes.

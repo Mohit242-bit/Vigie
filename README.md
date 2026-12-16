@@ -8,15 +8,31 @@ One scan, once a week, for a founder who has no time:
 
 It shows everything it dropped, lets you put it back, and never sends or posts anything for you.
 
+It is built to make the founder think, not to think for them: explanations come in a random order with none pre-selected, a call made at 80% or more must face the other side first, tripwires settle calls with evidence, and a *How you used the AI* card shows the founder how much they leaned on the model (`docs/HUMAN_JUDGMENT.md`).
+
 Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open-weight models only at runtime.
 
 ## Try it (no keys, no install, no AI quota)
 
-- **Hosted:** `<add the deployed URL here before submitting>`
-- **In your browser, nothing to install:** open the repository in GitHub Codespaces (`https://codespaces.new/Mohit242-bit/Vigie`, replace `Mohit242-bit/Vigie`). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
+- **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). Click *Open the demo*: no key, no sign-up, no AI quota.
+- **In your browser, nothing to install:** open the repository in GitHub Codespaces (https://codespaces.new/Mohit242-bit/Vigie). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
 - **Locally:** see *Run it* below.
 
 Click **Open the demo** on the home page. A three-minute path appears on the Brief and ticks itself off as you go. The demo plays **eight simulated weeks** of two *fictional* rivals (Brightloom Code and Quillstone Review). Their pages are generated offline, and the model answers for them were recorded once from real free-tier models (Groq: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) and ship in `data/demo/llm-cache.json`. A reviewer therefore spends **zero AI quota** and sees the same cards every time. The whole story is 12 AI calls and about 17.6K tokens, once.
+
+## Does it work? Measured
+`npm run eval` sends 25 hand-labelled page changes of a fictional rival (13 that a founder should see, 12 pieces of noise, and one line that tries to give orders to AI tools) through the same code as the app. Full table and every case: `docs/EVALS.md`.
+
+| | Rules only (no AI) | Rules + free models |
+|---|---|---|
+| Material changes shown to the founder | 7 of 13 | **13 of 13** |
+| Of what was shown, how much was material | 78% | 87% |
+| Cards with a quote found word for word on the page | 8 of 9 | **15 of 15** |
+| The new price or key fact quoted and verified | 4 of 6 | **12 of 12** |
+| Planted prompt injection obeyed | no | **no** (and not shown) |
+| Valid JSON on the first try | n/a | 15 of 17 (2 repaired, 0 fell back to rules) |
+
+Running it found a real bug: correct quotes like `$24 / month` were rejected as too short, which threw away the model's explanations on the two plain price changes. A short quote now passes only when it is a whole line of the page with a number in it (`tests/verify-quotes.test.ts`).
 
 ## Run it
 Requires Node 20.12+ (22 recommended).
@@ -31,9 +47,10 @@ With no keys it still works: the demo uses its recorded answers, and live scans 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 300+ unit, chaos and story tests (no network, no keys) |
+| `npm test` | 340+ unit, chaos, story and on-device-lane tests (no network, no keys) |
+| `npm run eval` | the evaluation above: rules only against the free models on 25 labelled changes (`-- --rules` needs no key, `-- --write` updates `docs/EVALS.md`) |
 | `npm run typecheck` / `npm run lint` | strict TypeScript, ESLint |
-| `NEXT_STANDALONE=0 npm run build && npm run smoke` | production build, then 14 black-box checks against it (`SMOKE_AI=1` adds one real AI call) |
+| `NEXT_STANDALONE=0 npm run build && npm run smoke` | production build, then 15 black-box checks against it (`SMOKE_AI=1` adds one real AI call) |
 | `npm run ai:probe` | one tiny request per free model, then a verdict on how much capacity you really have |
 | `npm run bake:demo` | re-record the demo's model answers with your free keys (`--force` asks the models again) |
 | `npm run story:trace` | shows which tripwire fires in which simulated week |
@@ -47,7 +64,9 @@ Free tiers are small (Groq: 100 requests per day per model; Gemini, OpenRouter a
 2. **Live scans use a pool of free models, not one.** The gateway (`lib/llm/gateway.server.ts`) keeps a lane per provider and model with its own per-minute, per-day and per-token limits, picks the lane with the most headroom, and learns real limits from the provider's own `429` replies. Failures rest a lane for a while instead of retrying into it.
 3. **Identical requests are answered once**: in-flight de-duplication, an in-memory cache, and an optional shared cache.
 4. **Per-visitor and global daily budgets** protect the shared keys. A visitor's own key (Settings) bypasses them.
-5. **When every model is busy, the app does not break.** It falls back to rules-only analysis and says so in a pill in the header and in Settings → *AI capacity*.
+5. **A few seconds of patience before giving up.** When every free model is only paced (a per-minute window), the browser waits up to 20 s, twice, for the slot the gateway names.
+6. **Unlimited mode, on the founder's own computer.** In Chrome 148+ on a capable desktop, the model built into Chrome (Gemini Nano, through the Prompt API) runs the same prompts with no key and no quota, and its answers pass the same checks. By default it steps in only when the cloud models are busy; a founder can also put it first, which keeps page text on their computer (Settings → *On-device AI*). Vigie never starts Chrome's model download by itself.
+7. **When nothing is available, the app does not break.** It falls back to rules-only analysis and says so in a pill in the header and in Settings → *AI capacity*.
 
 Measured, not hoped: a simulated 13-hour day of 1,500 requests over stubbed providers produced 0 fallbacks and 0 provider-limit violations, and the chaos tests inject 429s, outages, empty and truncated replies. Details and the honest limits of that evidence are in `docs/RELIABILITY.md`.
 
@@ -76,7 +95,8 @@ Use **one key per provider**. Extra accounts or keys of the same provider do not
 ## Hosting
 
 - **One long-running server is the simplest and most accurate** (cooldowns and per-minute windows live in memory): the Docker image (`docker compose -f docker/docker-compose.yml up --build`, port 3000, health check on `/api/health`) runs anywhere a container runs, including a free Hugging Face Docker Space (`app_port: 3000`). Not tested in the authoring environment.
-- **Vercel Hobby (free) works too.** Add the two Upstash variables so budgets and cooldowns are shared between instances; without them each instance keeps its own, which is looser but still safe because every lane also learns from the provider's replies.
+- **Live deployment:** Vercel Hobby (free) at https://vigie-nu-six.vercel.app, with one Groq free key, per-visitor and global daily budgets, and Gemini switched off. Upstash is not configured there, so each instance keeps its own budgets and cooldowns.
+- **Vercel Hobby (free) works for anyone.** Add the two Upstash variables so budgets and cooldowns are shared between instances; without them each instance keeps its own, which is looser but still safe because every lane also learns from the provider's replies.
 - State lives in the visitor's browser (IndexedDB). There is no database to run.
 
 ## Replay 2025
@@ -86,14 +106,14 @@ A year of real pricing-page history (Cursor, Windsurf/Codeium, GitHub Copilot) r
 npm run replay:fetch    # polite, resumable download; stops if the Archive returns 429
 npm run replay:build    # uses your free LLM keys if present, otherwise rules-only
 ```
-Without the built file, `/replay` points to the demo story instead; the rest of the app is unaffected. If the Archive blocks you (it did us, with a 429 "suspected abusive bot traffic"), wait and run it again later from your own connection. Do not lower the delays in `scripts/wayback.ts` and do not route around the block.
+Without the built file, `/replay` points to the demo story instead and is left out of the navigation; the rest of the app is unaffected. If the Archive blocks you (it did us, with a 429 "suspected abusive bot traffic"), wait and run it again later from your own connection. Do not lower the delays in `scripts/wayback.ts` and do not route around the block.
 
 ## How it works
 Stateless Next.js routes fetch pages and call models; all state is in your browser (IndexedDB). See `docs/architecture.mmd`.
 
-Docs: `docs/AI_DISCLOSURE.md`, `docs/HUMAN_JUDGMENT.md`, `docs/RESPONSIBLE_AI.md`, `docs/TIME_SAVED.md`, `docs/RELIABILITY.md`, `docs/SUBMISSION.md`.
+Docs: `docs/AI_DISCLOSURE.md`, `docs/HUMAN_JUDGMENT.md`, `docs/RESPONSIBLE_AI.md`, `docs/TIME_SAVED.md`, `docs/RELIABILITY.md`, `docs/EVALS.md`, `docs/SUBMISSION.md`.
 
 ## Deviations from the plan
-No shadcn/ui (hand-written Tailwind components); the LLM cache key omits the model so results are shared across providers; Node 20 is supported; the generic "any events page" extractor and `/eval` page are not built yet.
+No shadcn/ui (hand-written Tailwind components); the LLM cache key omits the model so results are shared across providers; Node 20 is supported; the generic "any events page" extractor is not built; the evaluation is a script (`npm run eval`) and a report (`docs/EVALS.md`), not a page.
 
 MIT licensed. See `NOTICE.md`.

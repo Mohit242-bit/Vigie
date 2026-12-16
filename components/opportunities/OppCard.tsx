@@ -6,6 +6,9 @@ import { budgetCheck } from "@/lib/opportunities/budget";
 
 const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "");
 
+/** "2026-10" → "October 2026" */
+const monthName = (ym: string) => { const [y, m] = ym.split("-").map(Number); return y && m ? new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : ym; };
+
 export function OppCard({ o, goItems, budget, state, onDecide }: { o: Opportunity; goItems: Opportunity[]; budget: number; state?: string; onDecide: (c: "go" | "skip" | "maybe", reason?: string) => void }) {
   const [open, setOpen] = useState(false);
   const bc = budgetCheck(goItems, o, budget);
@@ -28,7 +31,7 @@ export function OppCard({ o, goItems, budget, state, onDecide }: { o: Opportunit
       </div>
       {s && <button className="mt-2 text-xs text-stone-500 underline" onClick={() => setOpen(!open)}>{open ? "Hide" : "Why this rank?"}</button>}
       {open && s && <p className="mt-1 text-xs text-stone-600">Location {Math.round(s.loc * 100)} · Fit {Math.round(s.fit * 100)} · Value {Math.round(s.value * 100)} · Urgency {Math.round(s.urgency * 100)} · Quality {Math.round(s.quality * 100)}{s.costPenalty ? ` · Time cost −${Math.round(s.costPenalty * 100)}` : ""}</p>}
-      {bc.overBudget && !state && <p className="mt-2 rounded bg-amber-50 p-2 text-xs text-amber-900">Going would put {bc.month} at {bc.total} h, {bc.over} h over your budget{bc.daysLost >= 1 ? ` (about ${bc.daysLost} working day${bc.daysLost === 1 ? "" : "s"})` : ""}. {bc.droppable.length ? `You'd want to drop: ${bc.droppable.map((d) => d.title).slice(0, 2).join(", ")}.` : ""}</p>}
+      {bc.overBudget && !state && <p className="mt-2 rounded bg-amber-50 p-2 text-xs text-amber-900">Going would put {monthName(bc.month)} at {bc.total} h, {bc.over} h over your budget{bc.daysLost >= 1 ? ` (about ${bc.daysLost} working day${bc.daysLost === 1 ? "" : "s"})` : ""}. {bc.droppable.length ? `You'd want to drop: ${bc.droppable.map((d) => d.title).slice(0, 2).join(", ")}.` : ""}</p>}
       <div className="mt-3 flex gap-2">
         {state ? <Badge tone={state === "go" ? "green" : "gray"}>You said: {state}</Badge> : <>
           <Btn variant="primary" onClick={() => onDecide("go")}>Go</Btn>

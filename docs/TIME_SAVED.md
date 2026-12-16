@@ -23,9 +23,14 @@ Assumptions: the founder already knows which rivals and pages matter; reading sp
 - **Live rival scan.** A scan of 5 real pages finished in about 20 seconds with no AI keys (rules only) and produced one verified price-change card from a real page.
 - **Spend.** The recorded demo story cost 12 AI calls and about 17.6K tokens once, and nothing afterwards (see `docs/AI_DISCLOSURE.md`). The card "What the AI cost" on the Brief compares a workspace's usage with sending every page whole to a large model.
 
+## Measured in the app, for every founder
+The Brief now measures Vigie's side of the comparison instead of estimating it. It counts **active time in Vigie**: the tab is visible and there was a click, key press or scroll in the last 90 seconds, and gaps over 15 seconds (a sleeping laptop, a throttled background tab) are not counted. It adds this up per ISO week, in this browser only, and nothing is sent anywhere (`lib/activeTime.ts`, tested in `tests/active-time.test.ts`).
+
+It compares that with the **founder's own estimate** of the manual weekly pass, asked during onboarding and editable in Settings (150 minutes by default, the low end of the table above). In the demo the card shows the time spent per simulated week; in a real workspace it shows the time saved this week. The stopwatch test below remains the stronger evidence, because the manual side is still an estimate.
+
 ## How to measure it yourself (10 minutes)
 1. Time yourself doing one manual weekly pass for 3 rivals with a stopwatch: open each page, find what changed, write it down.
-2. Time one Vigie pass **including your decisions** on every card.
+2. Time one Vigie pass **including your decisions** on every card (the *Time saved this week* card on the Brief gives you this number too).
 3. Report both, and the number of items you *disagreed with* in the Decision log.
 4. Ideally have someone who did not build it do step 2 cold, with no help, and write down where they got stuck.
 

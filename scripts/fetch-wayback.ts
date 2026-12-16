@@ -26,7 +26,7 @@ async function main() {
       } catch (e) {
         if (e instanceof WaybackBlocked) {
           console.error("\nWayback blocked this client (429). Stopping so we do not hammer their servers.\n" +
-            "Progress is cached in .cache/wayback; re-run later (or from another network). Do not lower the delays.");
+            "Progress is cached in .cache/wayback; wait (hours, or a day) and re-run later. Do not lower the delays and do not route around the block.");
           process.exit(2);
         }
         failed++; done++;
