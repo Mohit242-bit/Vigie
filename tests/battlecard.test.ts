@@ -60,3 +60,10 @@ describe("battlecard keeps plan cards, not FAQ prose", () => {
     expect(p.map((x) => `${x.plan}: ${x.price}`)).toEqual(["Growth: $49/mo"]);
   });
 });
+
+describe("battlecard skips add-on sentences", () => {
+  it("drops a long sentence that carries prices", () => {
+    const p = pricesToday(["Pricing", "Plus", "$10 per seat / month", "Basic", "Connect a custom domain to your Site and remove Notion branding for $8/month/domain paid annually, or $10/month per domain paid monthly."]);
+    expect(p.map((x) => x.plan)).toEqual(["Plus"]);
+  });
+});

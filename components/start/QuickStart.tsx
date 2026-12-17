@@ -239,6 +239,9 @@ export function QuickStart() {
                   onChange={(e) => setRivals(rivals.map((x, k) => (k === i ? e.target.value : x)))} placeholder={["e.g. linear.app", "e.g. notion.com", "optional"][i]} />
               </label>
             ))}
+            {rivals.every((r) => !r.trim()) && (
+              <p className="text-[13px] text-ink-soft">Just trying it? <button type="button" data-testid="start-example" className="underline underline-offset-4 hover:text-ink" onClick={() => { setErr(""); setRivals(["linear.app", "notion.com", ""]); }}>Use Linear and Notion</button>: both date their changelogs, so the first scan has something to show.</p>
+            )}
             {err && <p role="alert" className="text-[14px] text-coral">{err}</p>}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {known && <p className="text-[13px] text-ink-soft">For <span className="text-ink">{f.startupName}</span>. <button type="button" className="underline underline-offset-4 hover:text-ink" onClick={() => { setErr(""); setStep("you"); }}>Edit</button></p>}

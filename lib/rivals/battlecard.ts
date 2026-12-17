@@ -41,7 +41,7 @@ export function pricesToday(lines: string[], max = 6): Battlecard["prices"] {
   const out: Battlecard["prices"] = [];
   let onRequest = 0;
   for (const p of labelled.length ? labelled : pts) {
-    if (plain(p.rawLine).length > 140) continue; // prose (an FAQ answer), not a price on a plan card
+    if (plain(p.rawLine).length > 100) continue; // prose (an FAQ answer, an add-on sentence), not a price on a plan card
     const name = p.plan === "(unlabelled)" ? "Price" : p.plan.replace(BADGE, "").replace(/\s+(from|starting at|starts at|à partir de|dès)$/i, "");
     if (/\?|^(is|are|do|does|can|how|what|why|when|which|est-ce)\b/i.test(name)) continue; // a question from the FAQ
     const key = name.toLowerCase();
