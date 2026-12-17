@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { activeWorkspace } from "@/lib/db";
+import { activeWorkspace, getDB } from "@/lib/db";
 import { enterDemo, exitDemo } from "@/lib/demo";
 import { AiPill } from "@/components/ai/AiPill";
 import { Mark, Wordmark } from "@/components/brand/Mark";
@@ -39,8 +39,9 @@ function Framed({ path, children }: { path: string; children: React.ReactNode })
   useActiveTimeTracker();
   async function toggle() {
     if (ws === "live") await enterDemo(); else await exitDemo();
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload opens the other workspace's database
-    window.location.href = "/";
+    // Leaving the demo with no workspace of your own yet: the front door, where your website sets one up.
+    const next = ws === "demo" && !(await getDB("live").profile.get("me")) ? "/start" : "/";
+    window.location.href = next;
   }
   return (
     <div className="app-night min-h-screen bg-paper text-ink">
@@ -70,8 +71,9 @@ function Framed({ path, children }: { path: string; children: React.ReactNode })
         {ws === "demo" && (
           <div className="border-t border-ink/[0.06] bg-brass-soft/80 px-4 py-1.5 text-center text-[12px] text-ink">
             <span aria-hidden className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-brass-bright align-middle" />
-            <span className="md:hidden">Demo: a fictional founder. Nothing here is your data.</span>
+            <span className="md:hidden">Demo: a fictional founder.</span>
             <span className="hidden md:inline">Demo workspace: a fictional founder (CodePilot Labs). Nothing here is your data.</span>
+            <Link href="/start" className="ml-2 font-medium underline underline-offset-4 hover:text-ink" data-testid="demo-exit">Scan your own market →</Link>
           </div>
         )}
       </header>

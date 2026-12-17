@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getDB } from "@/lib/db";
 import { DEFAULT_RUBRIC } from "@/lib/demo";
+import { rubricFromProfile } from "@/lib/customers/rubricFromProfile";
 import { Btn, Card, H1 } from "@/components/ui/bits";
 import type { FounderProfile, GoalPreset } from "@/lib/types";
 
@@ -66,6 +67,7 @@ export default function Onboarding() {
     const db = getDB();
     await db.profile.put(p);
     if (!(await db.rubric.get("current"))) await db.rubric.put({ ...DEFAULT_RUBRIC, id: "current" });
+    void rubricFromProfile(db, p).catch(() => {});
     router.push("/");
   }
   const row = (label: string, el: React.ReactNode, hint?: string) => (

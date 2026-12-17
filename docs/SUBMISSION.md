@@ -50,18 +50,17 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] Afterwards: keep the app up until winners are announced (week of 11 Jan 2027); judges may ask for a live demo, so keep the hosted link and your Groq key working.
 
 ## 5. Video (under 3:00): the film frames a real run
-The rules ask for a video that shows **a complete run of the agent, including the human checkpoint**. A cartoon alone is not a run of the agent, so the submitted video mixes the two: scenes from the film (`/film`, drawn in SVG code, captions burned in) around real footage of the hosted demo. Capture the footage from the hosted site (a scripted browser recording works; no face or voice needed) and set it inside the film's cartoon browser window, so the look stays one piece. The film's own checkpoint and tripwire scenes stay on the website; in the video the real app replaces them.
+The rules ask for a video that shows **a complete run of the agent, including the human checkpoint**. Since 17 Dec the hosted site runs on real rivals in about a minute (`/start`), so the video leads with that live run; the simulated weeks show what only time can (tripwires settling calls). A cartoon alone is not a run of the agent, so the submitted video mixes the two: scenes from the film (`/film`, drawn in SVG code, captions burned in) around real footage of the hosted demo. Capture the footage from the hosted site (a scripted browser recording works; no face or voice needed) and set it inside the film's cartoon browser window, so the look stays one piece. The film's own checkpoint and tripwire scenes stay on the website; in the video the real app replaces them.
 
 | Time | Picture | Caption |
 |---|---|---|
-| 0:00–0:20 | Film, scene 1 (*The weekly scan*): tabs pile up on the founder's desk | By our estimate, two and a half hours of tabs a week. So it gets skipped. |
-| 0:20–0:35 | Film, scene 2 (*Meet Vigie*), cut to 15 s | Every week Vigie reads your rivals, your events and your possible customers, and shows only what needs a decision. |
-| 0:35–1:05 | **Real run**: *Open the demo* → on the Brief, press *Play week* three times (the radar sweeps; each week is confirmed in a toast); one dropped item; the price-rise card with both quotes marked as found on the page | It drops the noise and lists what it dropped. Every quote is checked word for word against the page. |
-| 1:05–1:45 | **Real run, the human checkpoint**: the card shows only what changed on the page; tap a **gut call** (*Act on it*); the AI's read appears; step 1, explanations shuffled, none picked, buttons locked; pick one; step 2, set 85%; step 3, *Keep watching*: the devil's advocate appears; *Lower to 70%*; the toast says the evidence changed your gut call | Your gut first, then the evidence. The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
-| 1:45–2:10 | **Real run**: weeks 4 and 5 (*Play week* again); the tripwire fires, settles the call and says whether the AI's first explanation would have held up; the *You vs. the AI* score | Evidence settles the call, not memory. Vigie keeps score: you against leaning on the AI. |
-| 2:10–2:25 | **Real run, the storm drill** (`/proof`): pick *A made-up price* (thrown out), then *Pull the plug* (the card rebuilt with 0 AI calls) | Don't trust us: try to fool it. |
-| 2:25–2:40 | Film, scene 6 (*Measured, not promised*), cut to 15 s | 13 of 13 changes that matter, caught. Free models only. |
-| 2:40–2:55 | Film, scene 7: the ship sails on, the link | Vigie does the reading. You make the calls. |
+| 0:00–0:15 | Film, scene 1 (*The weekly scan*), cut to 15 s: tabs pile up on the founder's desk | By our estimate, two and a half hours of tabs a week. So it gets skipped. |
+| 0:15–0:55 | **Live run on real rivals**: on the home page type a website (e.g. plane.so) → the profile filled in from the site → type linear.app and notion.com → *Scan my market* (pages found, then read) → *2 changes need your call* | Paste your site and your rivals. Vigie finds their pages and reads them now. |
+| 0:55–1:35 | **The human checkpoint, live**: the Linear Documents card shows only the changed lines; tap a **gut call**; the AI's read appears with both quotes marked as found on the page; explanations shuffled, none picked; pick one; 85%; the devil's advocate; *Lower to 70%*; the toast | Your gut first. The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
+| 1:35–1:50 | **Live**: the Rivals page, Linear's and Notion's cards: prices with the line each came from, recent moves, open roles; *Copy as Markdown* | Every price comes from a line on their own page. |
+| 1:50–2:15 | **The demo story**, sped up: *Play week* to week 5; a tripwire fires and settles the call; the *You vs. the AI* score | Weeks later, evidence settles the call, not memory. (Simulated weeks: real ones take a month.) |
+| 2:15–2:30 | **The storm drill** (`/proof`): *A made-up price* thrown out; *Pull the plug* rebuilds the card with 0 AI calls | Don't trust us: try to fool it. |
+| 2:30–2:50 | Film, scenes 6 and 7, cut: the numbers, the ship sails on, the link | 13 of 13 changes that matter, caught. Free models only. Vigie does the reading. You make the calls. |
 
 Still frames for the thumbnail or the project page: `/film?t=<seconds>&chrome=0`; the storyboard is `/film?board=1`.
 
@@ -75,7 +74,7 @@ Tagline; **Problem**; **What it does** (three lenses, human checkpoint first); *
 | Human judgment by design (20) | `docs/HUMAN_JUDGMENT.md` (with the research behind each choice); a one-tap gut call before the AI's read, the *You vs. the AI* score settled by tripwires; shuffled explanations with no default, devil's advocate, tripwires, calibration, the *How you used the AI* card, Decision log; the story page (`/welcome`) lets a judge try the checkpoint on a real recorded card in one minute |
 | Agent design and reliability (20) | `docs/EVALS.md` (13 of 13 material changes, 15 of 15 cards with a verified quote, injection ignored; against one big prompt, and on real pricing pages); `docs/RELIABILITY.md`; the storm drill (`/proof`), where a judge tries to fool it; 361 tests including chaos and load; smoke test against the live site; cloud → wait → on-device → rules |
 | Frugality and accessibility (15) | Free tiers only; recorded demo (0 quota); *What the AI cost* card with tokens, Wh and CO₂e (EcoLogits method); the AFNOR Spec 2314 checklist in `docs/RESPONSIBLE_AI.md`; on-device mode with no quota |
-| User experience (10) | The story page and the film, the three-minute path on the Brief, the capacity pill, plain-language states |
+| User experience (10) | The front door: type your website and your rivals', see real cards in about a minute (`/start`); the story page and the film, the three-minute path on the Brief, the capacity pill, plain-language states |
 | Documentation and responsible AI (10) | This folder, with limits stated plainly |
 
 ## 8. Team and honesty notes

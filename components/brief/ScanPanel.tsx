@@ -57,7 +57,7 @@ export function ScanPanel() {
           </h2>
           <p className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-soft">
             {demo ? (finished ? "Your calibration is on the Rivals page. Restart to play it again." : nextWeekHint(played + 1))
-              : sources ? `${sources} public ${sources === 1 ? "page" : "pages"}, read once a week. Only what changed reaches the AI.` : "Add a rival's website and Vigie finds its pricing, changelog and careers pages."}
+              : sources ? `${sources} public ${sources === 1 ? "page" : "pages"}, read once a week. Only what changed reaches the AI.` : "Paste a rival's website: Vigie finds its pricing, changelog and careers pages and shows what it shipped in the last 30 days."}
           </p>
           {demo && (
             <div className="mt-4 flex gap-1.5" aria-label={`${week} of ${DEMO_WEEKS} weeks played`}>
@@ -73,11 +73,12 @@ export function ScanPanel() {
                 {!busy && <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
               </button>
             ) : (
-              <Link href="/rivals" className="inline-flex h-12 items-center rounded-full bg-lamp px-6 text-[15px] font-semibold text-night">Add your first rival</Link>
+              <Link href="/start" className="inline-flex h-12 items-center rounded-full bg-lamp px-6 text-[15px] font-semibold text-night">Add your rivals</Link>
             )}
             {demo && !finished && played > 0 && !busy && (
               <button onClick={async () => { await restartDemoStory(); setMsg("Story restarted at week 0."); }} className="text-[13px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">Restart</button>
             )}
+            {demo && !busy && <Link href="/start" className="text-[13px] text-ink-soft underline underline-offset-4 hover:text-ink">These pages are simulated. Scan your real rivals instead</Link>}
           </div>
           <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-[13px] text-ink-soft">
             {busy ? <span className="inline-flex items-center gap-2"><span className="scan-bar inline-block h-1 w-16 overflow-hidden rounded-full bg-ink/10" />{busy}</span> : msg}

@@ -15,6 +15,8 @@ export interface SnapshotLite { lines: string[]; hash: string; at: string; viewU
 export interface MakeChangeArgs {
   source: Pick<Source, "id" | "type">; rivalId: string; prev: SnapshotLite; next: SnapshotLite;
   prevJobs?: JobPosting[]; nextJobs?: JobPosting[]; threshold?: number;
+  /** Skip price signals: a changelog rebuilt from its dated entries shifts plan labels and would report false plan changes. */
+  noPrices?: boolean;
 }
 
 /** Diff two snapshots into a Change with deterministic signals, pre-score and rule filter. Returns null when nothing changed. */
@@ -30,7 +32,7 @@ export async function makeChange(a: MakeChangeArgs): Promise<Change | null> {
     hunks = [{ before: lines.filter((l) => l.startsWith("- ")).map((l) => l.slice(2)), after: lines.filter((l) => l.startsWith("+ ")).map((l) => l.slice(2)), contextBefore: [], contextAfter: [] }];
   } else {
     if (!hunks.length) return null;
-    priceChanges = diffPrices(extractPricePoints(a.prev.lines), extractPricePoints(a.next.lines));
+    if (!a.noPrices) priceChanges = diffPrices(extractPricePoints(a.prev.lines), extractPricePoints(a.next.lines));
   }
   const planChanges = priceChanges.filter((p) => (p.kind === "added" || p.kind === "removed") && p.plan !== "(unlabelled)").map((p) => p.plan);
   const hits = keywordHits(hunks);

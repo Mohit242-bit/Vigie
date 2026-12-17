@@ -12,6 +12,7 @@ import { evaluateTripwires } from "@/lib/rivals/tripwires";
 import { buildMemory, learnThreshold } from "@/lib/engine/learn";
 import { jobHunkLines } from "@/lib/engine/jobs";
 import { DEMO_WEEKS, demoLines, demoWeekIso, isDemoUrl } from "@/lib/demoRivals";
+import { recentBaseline } from "@/lib/engine/entries";
 import type { AnalyzeOut, TriageOut } from "@/lib/llm/schemas";
 import type { Change, JobPosting, Run, Snapshot, Source } from "@/lib/types";
 
@@ -29,6 +30,15 @@ async function fetchSource(s: Source): Promise<{ lines: string[]; valid: boolean
   return { lines: r.lines, valid: r.valid, reason: r.invalidReason, finalUrl: r.finalUrl };
 }
 
+/** The entries a changelog or blog dates in the last 30 days, as one change against the page without them. Null when none are dated. */
+async function firstLookChange(s: Source, lines: string[], snap: Snapshot): Promise<Change | null> {
+  const b = recentBaseline(lines, new Date(snap.fetchedAt));
+  if (!b) return null;
+  const prev: SnapshotLite = { lines: b.prevLines, hash: await sha256Hex(b.prevLines.join("\n")), at: b.since };
+  const ch = await makeChange({ source: s, rivalId: s.rivalId, prev, next: { lines, hash: snap.hash, at: snap.fetchedAt }, noPrices: true });
+  return ch && { ...ch, basis: "dated_entries", entries: b.entries.map((e) => ({ date: e.date, title: e.title })) };
+}
+
 /** One weekly scan of all enabled rival sources. Failures are per-source and never abort the run. */
 export async function runRivalsScan(onProgress: (p: ScanProgress) => void = () => {}): Promise<Run> {
   const db = getDB();
@@ -42,6 +52,12 @@ export async function runRivalsScan(onProgress: (p: ScanProgress) => void = () =
   const icpTerms = buildIcpTerms(profile.sectorTags, profile.icpText);
   const created: Change[] = [];
   const simNow = new Map<string, string>(); // rival id → simulated "now" (demo rivals only; real rivals use the real clock)
+  // First look: one dated page per rival (its changelog, else its blog), so a first scan stays a handful of AI calls.
+  const firstLook = new Set(rivals.flatMap((r) => {
+    const mine = sources.filter((s) => s.rivalId === r.id && !isDemoUrl(s.url));
+    const pick = mine.find((s) => s.type === "changelog") ?? mine.find((s) => s.type === "blog");
+    return pick ? [pick.id] : [];
+  }));
 
   for (const s of sources) {
     onProgress({ step: `Reading ${rivalName(s.rivalId)} · ${s.type}`, detail: s.url });
@@ -61,6 +77,12 @@ export async function runRivalsScan(onProgress: (p: ScanProgress) => void = () =
       if (demo) simNow.set(s.rivalId, snap.fetchedAt);
       await db.snapshots.add(snap);
       await db.sources.update(s.id, { status: "ok", lastCheckedAt: snap.fetchedAt });
+      if (!prevSnap && firstLook.has(s.id)) {
+        // First look at a real rival: its changelog dates its own entries, so what it shipped in the last 30 days is a real change today.
+        const first = await firstLookChange(s, got.lines, snap);
+        if (first) { await db.changes.put(first); created.push(first); }
+        continue;
+      }
       if (!prevSnap || prevSnap.hash === hash) continue;
       const allChanges = await db.changes.toArray();
       const decisions = await db.decisions.toArray();

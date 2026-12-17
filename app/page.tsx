@@ -27,6 +27,7 @@ export default function Home() {
   const rivals = useLiveQuery(() => db.rivals.toArray(), [], []) ?? [];
   const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
   const rej = useLiveQuery(() => db.rejections.filter((r) => !r.overturned).count(), [], 0) ?? 0;
+  const lastRun = useLiveQuery(() => db.runs.orderBy("startedAt").last(), [], undefined);
   if (profile === undefined) return null;
   if (!profile) return <Landing />;
   const demo = activeWorkspace() === "demo";
@@ -40,12 +41,25 @@ export default function Home() {
   const need = changes.length + opps.needsYou.length;
   return (
     <div>
-      <H1 sub={`${profile.startupName}. Only what needs a decision reaches this page: ${rej} ${rej === 1 ? "thing was" : "things were"} filtered out (see the Decision log).`}>This week</H1>
+      <H1 sub={`${profile.startupName}. Only what needs a decision reaches this page.`}>This week</H1>
+      {/* The week in three numbers: what needs a call, how much was read for it, and what was dropped (each with its reason). */}
+      <div className="-mt-2 mb-6 grid grid-cols-3 gap-2 sm:gap-3" data-testid="brief-stats">
+        {([
+          [String(need), need === 1 ? "needs your call" : "need your call", "#needs-you"],
+          [String((lastRun?.counters.read ?? 0) + (opps.ranked?.length ?? 0)), lastRun ? "pages and events read" : "read so far", undefined],
+          [String(rej), "filtered out, with reasons", "/log"],
+        ] as const).map(([n, label, href]) => {
+          const body = <><span className="block font-display text-[2rem] leading-none text-ink tabular-nums sm:text-[2.4rem]">{n}</span><span className="mt-1.5 block text-[12.5px] leading-snug text-ink-soft">{label}</span></>;
+          return href
+            ? <Link key={label} href={href} className="rounded-2xl border border-ink/[0.08] px-4 py-3.5 transition-colors hover:border-ink/20">{body}</Link>
+            : <p key={label} className="rounded-2xl border border-ink/[0.08] px-4 py-3.5">{body}</p>;
+        })}
+      </div>
       <ScanPanel />
       {demo && <JudgePath />}
       <FiredTripwires limit={2} />
 
-      <div className="mb-4 mt-10 flex items-center gap-3">
+      <div id="needs-you" className="mb-4 mt-10 flex scroll-mt-20 items-center gap-3">
         <h2 className="font-display text-[1.75rem] leading-none text-ink">Needs you</h2>
         <span className="rounded-full bg-ink/[0.08] px-2.5 py-0.5 font-mono text-[12px] tabular-nums text-ink" aria-label={`${need} items`}>{need}</span>
       </div>

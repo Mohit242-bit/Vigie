@@ -67,6 +67,10 @@ export interface Change {
   rejectReason?: string;
   triage?: TriageResult;
   analysis?: Analysis;
+  /** A first scan: the entries the rival's own changelog dates in the last weeks (the page minus them is the "before"). */
+  basis?: "dated_entries";
+  /** For a first scan: the dated entries the change is made of, as the page dates and titles them. */
+  entries?: { date: string; title: string }[];
 }
 export interface Belief {
   id: string; changeId: string; hypothesisId: string | "custom"; customText?: string;

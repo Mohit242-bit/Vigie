@@ -14,9 +14,20 @@ It is built to make the founder think, not to think for them: explanations come 
 
 Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open-weight models only at runtime.
 
-## Try it (no keys, no install, no AI quota)
+## Try it on your own market (live, about a minute)
+
+Open https://vigie-nu-six.vercel.app/start (or type your website in the box on the home page):
+
+1. **Your website.** Vigie reads your homepage and fills in your profile (name, one line, sector, ideal customer) without an AI call; you check every field.
+2. **Your rivals.** Type up to three of their websites. Vigie finds their pricing, changelog, blog and careers pages and job boards by itself.
+3. **A first scan, live.** It reads those pages now. Whatever a rival's changelog dates in the last 30 days becomes a real change card: the gut call, the AI's read with every quote checked on the page, shuffled explanations, your confidence and your decision. Each rival also gets a card with its prices today (each from a line on its page), its recent moves and its open roles, which you can copy as Markdown. Events and Customers fill in from your profile.
+
+Tested on real sites on 2026-12-17: Plane against Linear and Notion gave two cards to decide in 23 seconds (Linear Documents; Notion's Custom Blocks beta and Notetaker), with prices on file for both. A changelog that dates nothing (or a rival with no changelog) gives no card on the first scan; from the second scan on, Vigie compares whole pages, so price changes and new plans show up too.
+
+## Try the demo (no keys, no install, no AI quota)
 
 - **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). A first visit opens the story page (also at `/welcome`): try the human checkpoint on a real card, then click *Open the demo*: no key, no sign-up, no AI quota.
+- **Your own market:** https://vigie-nu-six.vercel.app/start (see above).
 - **The storm drill:** https://vigie-nu-six.vercel.app/proof. Try to fool Vigie: make up a quote, pull the plug on the AI, hide an instruction in a rival's page, replay the eight-week story through the engine. It runs the app's own code in your browser, with no AI call.
 - **The film:** https://vigie-nu-six.vercel.app/film, 2:52, drawn in SVG code with captions (`?board=1` shows the storyboard, `?t=90` any moment).
 - **In your browser, nothing to install:** open the repository in GitHub Codespaces (https://codespaces.new/Mohit242-bit/Vigie). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.

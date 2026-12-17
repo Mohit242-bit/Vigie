@@ -166,14 +166,22 @@ export function Hero() {
             Every week Vigie reads your rivals&apos; pages, the events worth your hours and the companies that fit your customer.
             It brings back only what needs a decision, quotes the page word for word, and leaves every call to you.
           </p>
-          <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "440ms" }}>
-            <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full bg-lamp pl-6 pr-5 text-[15px] font-medium text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_40px_-12px_rgba(242,165,65,0.65)] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-lamp-2">
-              Open the live demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Link>
-            <a href="#try" className="inline-flex h-12 items-center rounded-full border border-white/15 bg-[rgba(8,11,15,0.42)] px-6 text-[15px] font-medium text-bone backdrop-blur-md transition-colors duration-300 hover:border-white/30 hover:bg-[rgba(14,19,24,0.6)]">
-              Try the human checkpoint
-            </a>
-          </div>
+          {/* The front door: a plain GET form, so it works before the page's scripts have loaded. */}
+          <form action="/start" method="get" className="hero-in mt-9 w-full max-w-[35rem]" style={{ animationDelay: "440ms" }} data-testid="hero-start">
+            <div className="flex flex-col gap-2 rounded-[22px] border border-white/15 bg-[rgba(8,11,15,0.58)] p-2 shadow-[0_24px_70px_-30px_rgba(242,165,65,0.45)] backdrop-blur-md transition-colors duration-300 focus-within:border-lamp/60 sm:flex-row sm:items-center sm:rounded-full sm:p-1.5">
+              <label htmlFor="hero-site" className="sr-only">Your startup&apos;s website</label>
+              <input id="hero-site" name="site" inputMode="url" autoComplete="url" spellCheck={false} placeholder="Your startup's website"
+                className="h-11 min-w-0 flex-1 bg-transparent px-4 text-[15.5px] text-bone placeholder:text-bone-3 focus:outline-none" />
+              <button type="submit" className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-lamp pl-5 pr-4 text-[15px] font-medium text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-[background-color,transform] duration-300 hover:bg-lamp-2">
+                Scan my market <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </button>
+            </div>
+            <p className="mt-3.5 text-[13px] leading-relaxed text-bone-3">
+              Free, no sign-up: what your rivals shipped and charge, read live. Or{" "}
+              <Link href="/demo" className="text-bone-2 underline decoration-white/25 underline-offset-4 hover:text-bone">play the eight-week demo</Link>{" "}
+              and <a href="#try" className="text-bone-2 underline decoration-white/25 underline-offset-4 hover:text-bone">try the human checkpoint</a>.
+            </p>
+          </form>
         </div>
         {mode === "gl" && !still && (
           <p aria-hidden className={`pointer-events-none absolute bottom-8 right-10 hidden font-mono text-[10.5px] uppercase tracking-[0.24em] transition-opacity duration-1000 [@media(hover:hover)_and_(pointer:fine)]:lg:block ${ready ? (steered ? "text-bone-3 opacity-60" : "text-bone-2 opacity-100") : "opacity-0"}`}>

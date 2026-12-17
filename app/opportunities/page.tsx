@@ -19,7 +19,7 @@ export default function Opportunities() {
   const [limit, setLimit] = useState(12);
   const list = useMemo(() => (ranked ?? []).filter((o) => (kind === "all" || o.kind === kind) && (!q || (o.title + " " + (o.organizer ?? "")).toLowerCase().includes(q.toLowerCase())) && (showDecided || !decided.has(o.id))), [ranked, kind, q, showDecided, decided]);
   if (profile === undefined) return null;
-  if (!profile) return <Empty>Set up your startup first. <Link className="underline" href="/onboarding">Open setup</Link></Empty>;
+  if (!profile) return <Empty>Set up your startup first: paste your website and Vigie fills it in. <Link className="underline" href="/start">Scan your market</Link></Empty>;
   const goItems = (ranked ?? []).filter((o) => decided.get(o.id) === "go");
   const downloadIcs = () => { const blob = new Blob([buildIcs(goItems)], { type: "text/calendar" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vigie-opportunities.ics"; a.click(); };
   return (

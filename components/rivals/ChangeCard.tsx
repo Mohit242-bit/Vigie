@@ -74,6 +74,12 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
       <Badge>{c.triage?.category ?? c.sourceType}</Badge>
       <span className="font-mono text-[11px]">{c.toAt.slice(0, 10)}</span>
       {unverified && <Badge tone="amber">Unverified: no quote could be matched to the page</Badge>}
+      {c.basis === "dated_entries" && (
+        <span className="basis-full text-[12px] leading-snug text-ink-soft" data-testid="first-look">
+          First scan: what their {c.sourceType === "blog" ? "blog" : "changelog"} dates since {new Date(c.fromAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+          {c.entries?.length ? ` (${c.entries.length} ${c.entries.length === 1 ? "entry" : "entries"}, newest ${new Date(c.entries.map((e) => e.date).sort().pop() + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" })})` : ""}. From the next scan on, Vigie compares the whole page.
+        </span>
+      )}
     </div>
   );
   const verdict = decision && (

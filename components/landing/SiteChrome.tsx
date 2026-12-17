@@ -34,7 +34,7 @@ export function SiteHeader() {
 }
 
 const COLS: { title: string; links: [string, string, boolean?][] }[] = [
-  { title: "Product", links: [["/demo", "Live demo"], ["/onboarding", "Set up your startup"], ["/film", "The illustrated film"], ["/about", "About"]] },
+  { title: "Product", links: [["/demo", "The demo (eight weeks)"], ["/start", "Scan your own market"], ["/film", "The illustrated film"], ["/about", "About"]] },
   { title: "Evidence", links: [[doc("EVALS.md"), "Evaluation", true], [doc("RELIABILITY.md"), "Reliability", true], [doc("TIME_SAVED.md"), "Time saved", true], [doc("AI_DISCLOSURE.md"), "AI disclosure", true]] },
   { title: "Judgment", links: [[doc("HUMAN_JUDGMENT.md"), "Human judgment", true], [doc("RESPONSIBLE_AI.md"), "Responsible AI", true], [`${REPO}#readme`, "README", true], [REPO, "Source code", true]] },
 ];

@@ -25,7 +25,7 @@ const must = (cond: unknown, msg: string) => { if (!cond) throw new Error(msg); 
 const checks: [string, () => Promise<void>][] = [];
 const check = (name: string, fn: () => Promise<void>) => checks.push([name, fn]);
 
-for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Replay"], ["/proof", "Storm drill"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"], ["/welcome", "One big prompt"], ["/film", "The film"], ["/demo", "Opening the demo"]] as const) {
+for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Replay"], ["/proof", "Storm drill"], ["/start", "Scan your market"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"], ["/welcome", "One big prompt"], ["/film", "The film"], ["/demo", "Opening the demo"]] as const) {
   check(`page ${path} renders`, async () => { const r = await get(path); must(r.status === 200, `HTTP ${r.status}`); must(r.text.includes(needle), `missing "${needle}"`); });
 }
 check("the link preview image is declared and served (1200×630 PNG)", async () => {
@@ -68,6 +68,13 @@ check("/api/fetch refuses private and local addresses (SSRF)", async () => {
     const r = await post("/api/fetch", JSON.stringify({ url }));
     const j = r.json as { ok?: boolean } | undefined;
     must(r.status >= 400 || j?.ok === false, `${url} was not refused`);
+  }
+});
+check("/api/site and /api/discover refuse local addresses (SSRF)", async () => {
+  for (const [path, domain] of [["/api/site", "localhost"], ["/api/site", "127.0.0.1.nip.io"], ["/api/discover", "localhost"], ["/api/discover", "127.0.0.1.nip.io"]]) {
+    const r = await post(path, JSON.stringify({ domain }));
+    const j = r.json as { ok?: boolean; found?: unknown[] } | undefined;
+    must(r.status >= 400 || j?.ok === false || (Array.isArray(j?.found) && j.found.length === 0), `${path} ${domain} was not refused`);
   }
 });
 if (withAi) {

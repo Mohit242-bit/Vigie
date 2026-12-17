@@ -12,13 +12,15 @@ import { decideChange, type CallMeta } from "@/lib/rivals/decide";
 import { ChangeCard } from "@/components/rivals/ChangeCard";
 import { FiredTripwires } from "@/components/rivals/FiredTripwires";
 import { ThinkingReport } from "@/components/rivals/ThinkingReport";
-import { Badge, Btn, Card, Empty, H1 } from "@/components/ui/bits";
+import { RivalCard } from "@/components/rivals/RivalCard";
+import { buildBattlecard } from "@/lib/rivals/battlecard";
+import { Btn, Card, Empty, H1 } from "@/components/ui/bits";
 import { CapacityNotice } from "@/components/ai/CapacityNotice";
 import { callToast } from "@/components/ui/toast";
 import { cleanDomain } from "@/lib/api";
 import { restartDemoStory } from "@/lib/demo";
 import { DEMO_WEEKS } from "@/lib/demoRivals";
-import type { Belief, Source } from "@/lib/types";
+import type { Belief, Snapshot, Source } from "@/lib/types";
 
 interface Found { type: Source["type"]; url: string }
 interface Disc { domain: string; found: Found[]; ats: { kind: "greenhouse" | "lever" | "ashby"; slug: string; count: number }[]; skipped: { url: string; reason: string }[] }
@@ -32,6 +34,16 @@ export default function Rivals() {
   const decisions = useLiveQuery(() => db.decisions.where("lens").equals("rivals").toArray(), [], []) ?? [];
   const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
   const tripwires = useLiveQuery(() => db.tripwires.toArray(), [], []) ?? [];
+  // The latest reading of each pricing page and job board, for the rival cards.
+  const latest = useLiveQuery(async () => {
+    const ids = (await db.sources.toArray()).filter((s) => s.type === "pricing" || (s.type === "jobs" && s.ats)).map((s) => s.id);
+    const m = new Map<string, Snapshot>();
+    for (const s of ids.length ? await db.snapshots.where("sourceId").anyOf(ids).toArray() : []) {
+      const cur = m.get(s.sourceId);
+      if (s.valid && (!cur || cur.fetchedAt < s.fetchedAt)) m.set(s.sourceId, s);
+    }
+    return m;
+  }, [], new Map<string, Snapshot>()) ?? new Map<string, Snapshot>();
   const ws = useSyncExternalStore(() => () => {}, activeWorkspace, () => "live" as const);
   const scansDone = useLiveQuery(() => db.snapshots.where("sourceId").equals("src_demo_bl_pricing").count(), [], 0) ?? 0;
   const [domain, setDomain] = useState("");
@@ -40,7 +52,7 @@ export default function Rivals() {
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState("");
   if (profile === undefined) return null;
-  if (!profile) return <Empty>Set up your startup first. <Link className="underline" href="/onboarding">Open setup</Link></Empty>;
+  if (!profile) return <Empty>Set up your startup first: paste your website and Vigie fills it in. <Link className="underline" href="/start">Scan your market</Link></Empty>;
 
   async function discover() {
     const d = cleanDomain(domain);
@@ -60,7 +72,7 @@ export default function Rivals() {
     for (const f of disc.found) if (pick.has(f.url)) await db.sources.add({ id: newId("src"), rivalId: id, type: f.type, url: f.url, engine: "builtin", enabled: true, status: "ok" });
     for (const a of disc.ats) if (pick.has(`ats:${a.kind}:${a.slug}`)) await db.sources.add({ id: newId("src"), rivalId: id, type: "jobs", url: `https://${disc.domain}/careers`, engine: "builtin", ats: { kind: a.kind, slug: a.slug }, enabled: true, status: "ok" });
     setDisc(null); setDomain("");
-    setMsg("Added. The first scan only records a baseline; changes show up from the second scan on.");
+    setMsg("Added. Run the scan: what its changelog dates in the last 30 days shows up now, and price changes from the next scan on.");
   }
   async function scan() {
     setBusy("Scanning…"); setMsg("");
@@ -112,7 +124,14 @@ export default function Rivals() {
           </div>
         )}
       </Card>
-      {rivals.length > 0 && <div className="mb-4 flex flex-wrap gap-2">{rivals.map((r) => <Badge key={r.id}>{r.name} · {sources.filter((s) => s.rivalId === r.id).length} sources{sources.some((s) => s.rivalId === r.id && s.status !== "ok") ? " ⚠" : ""}</Badge>)}</div>}
+      {rivals.length > 0 && (
+        <section aria-label="Your rivals" className="mb-8">
+          <h2 className="mb-3 font-medium">Your rivals</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {rivals.map((r) => <RivalCard key={r.id} b={buildBattlecard({ rival: r, sources, latest, changes, decisions, beliefs: beliefs as Belief[], tripwires })} />)}
+          </div>
+        </section>
+      )}
       <FiredTripwires />
       <div className="mb-2 flex items-center gap-3"><h2 className="font-medium">Needs you ({open.length})</h2><Btn variant="ghost" onClick={resolveAll}>Update outcomes</Btn></div>
       <div className="space-y-3">

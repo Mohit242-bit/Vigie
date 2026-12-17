@@ -29,7 +29,7 @@ export default function Customers() {
   const lifts = useMemo(() => revealedPreferences(scored, new Map([...decided].filter(([, c]) => c === "accept" || c === "reject").map(([k, v]) => [k, v as "accept" | "reject"])), (a) => vocabAttributes(a.text)), [scored, decided]);
   const sugg = useMemo(() => (rubric ? suggestRubricChanges(lifts, rubric as Rubric) : []), [lifts, rubric]);
   if (profile === undefined) return null;
-  if (!profile) return <Empty>Set up your startup first. <Link className="underline" href="/onboarding">Open setup</Link></Empty>;
+  if (!profile) return <Empty>Set up your startup first: paste your website and Vigie fills it in. <Link className="underline" href="/start">Scan your market</Link></Empty>;
   async function decide(a: Account, choice: "accept" | "reject") {
     await db.accounts.put({ ...a, status: "decided", opener: openers[a.id] ?? a.opener });
     await saveDecision({ lens: "customers", itemId: a.id, choice });

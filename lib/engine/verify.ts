@@ -7,6 +7,9 @@ export function normForMatch(s: string): string {
     .replace(/[–—]/g, "-")
     .replace(/⏎/g, " ")
     .replace(/\s+/g, " ")
+    // Page text keeps the gaps between inline tags ("Documents , a simple way", "( beta )"); a model writes "Documents, a simple way".
+    .replace(/ ([,.;:!?)\]])/g, "$1")
+    .replace(/([(\[]) /g, "$1")
     .replace(/^[\s.,;:!?"'()\[\]-]+|[\s.,;:!?"'()\[\]-]+$/g, "")
     .trim();
 }

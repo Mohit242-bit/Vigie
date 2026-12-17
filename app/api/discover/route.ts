@@ -14,6 +14,11 @@ const PATHS: { path: string; type: SourceType }[] = [
   { path: "/changelog", type: "changelog" }, { path: "/releases", type: "changelog" }, { path: "/release-notes", type: "changelog" },
   { path: "/blog", type: "blog" }, { path: "/careers", type: "jobs" }, { path: "/jobs", type: "jobs" }, { path: "/", type: "homepage" },
 ];
+// Tried only when the English paths found nothing of that type: French sites ("/tarifs", "/nouveautes") and localised paths.
+const FALLBACK: { path: string; type: SourceType }[] = [
+  { path: "/tarifs", type: "pricing" }, { path: "/fr/tarifs", type: "pricing" }, { path: "/en/pricing", type: "pricing" }, { path: "/fr/pricing", type: "pricing" },
+  { path: "/nouveautes", type: "changelog" }, { path: "/fr/nouveautes", type: "changelog" }, { path: "/updates", type: "changelog" }, { path: "/whats-new", type: "changelog" },
+];
 const ATS = [
   { kind: "greenhouse", re: /(?:boards|job-boards)\.greenhouse\.io\/(?:embed\/job_board\?for=)?([a-z0-9-]+)/i },
   { kind: "lever", re: /jobs\.lever\.co\/([a-z0-9-]+)/i },
@@ -33,19 +38,26 @@ export async function POST(req: Request) {
   const atsHits = new Map<string, { kind: (typeof ATS)[number]["kind"]; slug: string }>();
   const seenFinal = new Set<string>();
 
-  for (const { path, type } of PATHS) {
-    const url = `https://${domain}${path}`;
-    const r = await safeFetch(url, { maxBytes: 1_500_000, timeoutMs: 12_000 });
-    if (!r.ok) { skipped.push({ url, reason: r.error ?? `http_${r.status}` }); continue; }
-    for (const a of ATS) for (const m of r.body.matchAll(new RegExp(a.re, "gi"))) atsHits.set(`${a.kind}:${m[1].toLowerCase()}`, { kind: a.kind, slug: m[1] });
-    const finalKey = r.finalUrl.replace(/\/$/, "");
-    if (seenFinal.has(finalKey)) { skipped.push({ url, reason: "redirects to a page already found" }); continue; }
-    const lines = extractLines(r.body, r.contentType);
-    const q = checkQuality(lines, type === "jobs" ? "custom" : type);
-    if (!q.valid) { skipped.push({ url, reason: q.reason ?? "invalid" }); continue; }
-    seenFinal.add(finalKey);
-    found.push({ type, url: r.finalUrl, lines: lines.length });
-  }
+  // The usual paths at once (a slow site cannot run past the time limit one path after another), then the fallbacks for what is missing.
+  const probe = (list: { path: string; type: SourceType }[]) =>
+    Promise.all(list.map(async ({ path, type }) => ({ type, url: `https://${domain}${path}`, fallback: FALLBACK.some((f) => f.path === path), r: await safeFetch(`https://${domain}${path}`, { maxBytes: 1_500_000, timeoutMs: 12_000 }) })));
+  const take = (results: Awaited<ReturnType<typeof probe>>) => {
+    for (const { type, url, fallback, r } of results) {
+      if (fallback && found.some((f) => f.type === type)) continue;
+      if (!r.ok) { skipped.push({ url, reason: r.error ?? `http_${r.status}` }); continue; }
+      for (const a of ATS) for (const m of r.body.matchAll(new RegExp(a.re, "gi"))) atsHits.set(`${a.kind}:${m[1].toLowerCase()}`, { kind: a.kind, slug: m[1] });
+      const finalKey = r.finalUrl.replace(/\/$/, "");
+      if (seenFinal.has(finalKey)) { skipped.push({ url, reason: "redirects to a page already found" }); continue; }
+      const lines = extractLines(r.body, r.contentType);
+      const q = checkQuality(lines, type === "jobs" ? "custom" : type);
+      if (!q.valid) { skipped.push({ url, reason: q.reason ?? "invalid" }); continue; }
+      seenFinal.add(finalKey);
+      found.push({ type, url: r.finalUrl, lines: lines.length });
+    }
+  };
+  take(await probe(PATHS));
+  const missing = FALLBACK.filter((f) => !found.some((x) => x.type === f.type));
+  if (missing.length) take(await probe(missing));
 
   // Verify each ATS candidate actually returns JSON jobs.
   const ats: { kind: string; slug: string; count: number }[] = [];

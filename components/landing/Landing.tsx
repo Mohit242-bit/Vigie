@@ -93,9 +93,9 @@ export function Landing() {
             <div className="mt-14 sm:mt-20"><ProductStage /></div>
             <div className="mt-10 flex flex-col items-center gap-3 sm:mt-14">
               <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full bg-lamp pl-6 pr-5 text-[15px] font-medium text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_40px_-12px_rgba(242,165,65,0.65)] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-lamp-2">
-                Open the live demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                Play the eight-week demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-bone-3">No sign-up · runs in your browser · three minutes</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-bone-3">No sign-up · runs in your browser · three minutes · or <Link href="/start" className="text-bone-2 underline decoration-white/25 underline-offset-4 hover:text-bone">scan your own market</Link></p>
             </div>
           </Wrap>
         </section>
@@ -274,8 +274,9 @@ export function Landing() {
           <h2 className="font-display mt-6 text-[clamp(3rem,7vw,6.4rem)] leading-[0.95] tracking-[-0.025em] text-bone">See it work in <em className="italic">three minutes.</em></h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full bg-lamp pl-6 pr-5 text-[15px] font-medium text-night shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_40px_-12px_rgba(242,165,65,0.65)] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-lamp-2">
-              Open the live demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              Play the eight-week demo <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
+            <Link href="/start" className="inline-flex h-12 items-center rounded-full border border-white/15 bg-white/[0.03] px-6 text-[15px] font-medium text-bone transition-colors duration-300 hover:border-white/30">Scan your own market</Link>
             <a href={REPO} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-white/15 bg-white/[0.03] px-6 text-[15px] font-medium text-bone backdrop-blur-md transition-colors hover:border-white/30">Read the code</a>
           </div>
         </Closing>
