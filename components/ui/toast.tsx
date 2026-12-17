@@ -9,12 +9,17 @@ export function toast(text: string) {
   window.dispatchEvent(new CustomEvent("vigie:toast", { detail: { text } }));
 }
 
-/** Shared wording for a logged call, so every page confirms the same way. */
-export function callToast(choice: "act" | "watch" | "ignore", confidence: number) {
+type Choice = "act" | "watch" | "ignore";
+const SAID: Record<Choice, string> = { act: "act on it", watch: "keep watching", ignore: "ignore it" };
+
+/** Shared wording for a logged call, so every page confirms the same way. `gut` is the call made before the AI's read was shown. */
+export function callToast(choice: Choice, confidence: number, gut?: Choice) {
   const pct = Math.round(confidence * 100);
-  if (choice === "act") return toast(`Logged: act on it, ${pct}% sure. A tripwire will show whether you were right.`);
-  if (choice === "watch") return toast(`Logged: keep watching, ${pct}% sure.`);
-  return toast("Ignored. It stays in the Decision log if you change your mind.");
+  const changed = gut && gut !== choice ? ` Your gut said ${SAID[gut]}: the evidence changed your mind.` : "";
+  const same = gut === choice ? ", same as your gut" : "";
+  if (choice === "act") return toast(`Logged: act on it, ${pct}% sure${same}.${changed || " A tripwire will show whether you were right."}`);
+  if (choice === "watch") return toast(`Logged: keep watching, ${pct}% sure${same}.${changed}`);
+  return toast(`Ignored${same}.${changed || " It stays in the Decision log if you change your mind."}`);
 }
 
 export function Toaster() {

@@ -18,19 +18,22 @@ export function FiredTripwires({ limit }: { limit?: number }) {
   const rivals = useLiveQuery(() => db.rivals.toArray(), [], []) ?? [];
   if (!tws.length) return null;
   const byId = new Map(changes.map((c) => [c.id, c]));
+  const backed = new Set(tws.map((t) => t.hypothesisId));
   const rows = [...tws].sort((a, b) => (b.firedAt ?? "").localeCompare(a.firedAt ?? "")).slice(0, limit ?? tws.length).map((t) => {
     const h = hyps.find((x) => x.id === t.hypothesisId);
     const origin = h ? byId.get(h.changeId) : undefined;
     const by = t.firedByChangeId ? byId.get(t.firedByChangeId) : undefined;
     const belief = origin ? beliefs.find((b) => b.changeId === origin.id) : undefined;
     const picked = belief && belief.hypothesisId !== "custom" ? hyps.find((x) => x.id === belief.hypothesisId) : undefined;
-    return { t, h, origin, by, belief, picked, rival: rivals.find((r) => r.id === t.rivalId)?.name ?? "Rival" };
+    // The explanation the model listed first (cards shuffle them): would leaning on the AI have held up here?
+    const first = origin?.analysis?.hypotheses[0]?.source === "ai" ? origin.analysis.hypotheses[0] : undefined;
+    return { t, h, origin, by, belief, picked, first, rival: rivals.find((r) => r.id === t.rivalId)?.name ?? "Rival" };
   });
   return (
     <Card className="mb-4 border-emerald-300 bg-emerald-50 text-sm" data-testid="fired-tripwires" role="region" aria-label="Tripwires that fired">
       <h2 className="font-medium">Tripwire{rows.length > 1 ? "s" : ""} fired ({tws.length})</h2>
       <ul className="mt-2 space-y-3">
-        {rows.map(({ t, h, origin, by, belief, picked, rival }) => (
+        {rows.map(({ t, h, origin, by, belief, picked, first, rival }) => (
           <li key={t.id}>
             <p><b>{rival}</b>: “{t.description}” <Badge tone="green">{(t.firedAt ?? "").slice(0, 10)}</Badge></p>
             <p className="mt-0.5 text-stone-700">
@@ -43,6 +46,11 @@ export function FiredTripwires({ limit }: { limit?: number }) {
                 Your call then: <b>“{picked.label}”</b> at {Math.round(belief.confidence * 100)}% →{" "}
                 {belief.outcome === 1 ? <b className="text-emerald-800">it held up</b> : belief.outcome === 0 ? <b className="text-amber-800">a different explanation was backed</b> : "not settled yet"}
                 {belief.outcome === 1 && h && picked.id !== h.id ? " (a tripwire for your pick fired too)" : ""}.
+                {first && belief.outcome != null && (first.id === picked.id
+                  ? " You picked the AI's first explanation."
+                  : <> The AI&apos;s first explanation, “{first.label}”, {backed.has(first.id)
+                      ? <b className="text-emerald-800">would have held up{belief.outcome === 1 ? " too" : ""}</b>
+                      : <b className="text-amber-800">would have missed{belief.outcome === 0 ? " too" : ""}</b>}.</>)}
               </p>
             )}
             {belief && !picked && belief.hypothesisId === "custom" && <p className="mt-0.5 text-stone-800">Your call then was your own take{belief.customText ? `: “${belief.customText}”` : ""}. Decide for yourself whether this backs it.</p>}

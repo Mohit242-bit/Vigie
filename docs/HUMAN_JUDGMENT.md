@@ -19,9 +19,10 @@ Vigie is built so the founder keeps the decisions and the machine does the readi
 
 ## The human checkpoints, in the order a reviewer meets them
 1. A change reaches the founder only after rules and a cheap model have dropped the noise, and **every drop is listed**.
-2. The founder reads the evidence (verified quotes) and **chooses an explanation and a confidence**. Nothing happens on its own.
-3. At high confidence the founder is **asked to argue the other side** first.
-4. Later, **tripwires fire and settle the call**. After three settled calls the calibration meter shows how sure the founder was against how often they were right.
+2. Before any AI wording, the founder sees what changed on the page (the changed lines and price signals, straight from the diff) and makes a **one-tap gut call**: act, watch or ignore. The AI's summary and explanations stay hidden until then; *Skip* is always offered.
+3. The founder reads the evidence (verified quotes) and **chooses an explanation and a confidence**. The decide step reminds them of their gut call, and the confirmation says whether the evidence changed their mind. Nothing happens on its own.
+4. At high confidence the founder is **asked to argue the other side** first.
+5. Later, **tripwires fire and settle the call**. After three settled calls the calibration meter shows how sure the founder was against how often they were right, and the **You vs. the AI** score compares the founder's settled picks with what always taking the model's first explanation would have scored. Cards shuffle the explanations, so the founder never knows which one that is; each fired tripwire also says whether it would have held up.
 
 ## Why these designs: the research behind them
 - **Light cognitive forcing.** Interventions that make people engage before accepting an AI suggestion reduce over-reliance, but people like them less (Buçinca, Malaya and Gajos, CSCW 2021). So Vigie uses light ones: no default pick, a challenge only at 80% or more, and an *Ignore* that needs no stance.
@@ -29,7 +30,9 @@ Vigie is built so the founder keeps the decisions and the machine does the readi
 - **Confidence in the AI versus in yourself.** In a survey of knowledge workers, more confidence in generative AI went with less critical thinking and more self-confidence with more (Lee et al., CHI 2025). The *How you used the AI* card shows founders their own pattern instead of asking them, in the abstract, to trust the model less.
 - **An LLM devil's advocate.** Chiang, Lu, Li and Yin (IUI 2024) found that an LLM arguing against the AI's recommendation can help people rely on the AI more appropriately.
 - **Calibration.** Confidence is scored with Brier scores, as in forecasting research (Tetlock and Gardner, *Superforecasting*, 2015); arguing the other side before committing borrows from Klein's pre-mortem (Harvard Business Review, 2007).
-- **What we chose not to do.** Forcing the founder to decide before seeing any explanation. The evidence for that "decide first" design is mixed, and it would cost time on every card.
+- **Decide first, lightly.** Among the cognitive-forcing designs Buçinca et al. tested is "update": decide, then see the AI, then revise. It cut over-reliance, and people liked it less. So the gut call is the lightest version we could make: one tap, skippable, with the page's own facts in view. The *How you used the AI* card counts how often reading the evidence changed it.
+- **Outcomes, not opinions.** The *You vs. the AI* score is settled only by tripwires (what the rival did next), never by asking the founder whether the AI was right. It measures the cost or benefit of leaning on the model's first explanation in the founder's own history.
+- **What we chose not to do.** Forcing a written explanation before any is shown. It would cost minutes on every card, and the evidence that it pays off is mixed.
 
 ## Not automated, by design
 Sending messages, posting, submitting applications, spending money, and ranking people. Drafts are labelled drafts, and the founder sends them from their own tools.

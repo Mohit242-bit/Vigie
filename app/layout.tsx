@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: "Vigie: the lookout spots, you steer", template: "%s · Vigie" },
   description: DESCRIPTION,
   applicationName: "Vigie",
+  appleWebApp: { capable: true, title: "Vigie", statusBarStyle: "black-translucent" },
   openGraph: { type: "website", siteName: "Vigie", title: "Vigie: the lookout spots, you steer", description: DESCRIPTION, url: "/" },
   twitter: { card: "summary_large_image", title: "Vigie: the lookout spots, you steer", description: DESCRIPTION },
 };

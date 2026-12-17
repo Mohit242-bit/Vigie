@@ -2,7 +2,7 @@
 // The design follows research on over-reliance: people lean on whatever the AI lists first (so cards shuffle the explanations),
 // forcing a moment of reflection helps (the confidence check at 80%+), and feedback on outcomes is what improves judgement over
 // time (tripwires settle calls; the Brier score shows calibration). See docs/HUMAN_JUDGMENT.md for the sources.
-import type { Belief, Rejection } from "@/lib/types";
+import type { Belief, Decision, Rejection } from "@/lib/types";
 import { brier } from "./calibration";
 
 export interface ThinkingReport {
@@ -23,11 +23,17 @@ export interface ThinkingReport {
   overconfidencePts: number | null;
   /** Filtered items the founder put back from the Decision log. */
   putBack: number;
+  /** Rival cards decided, how many had a gut call made before the AI's read was shown, and how many of those the evidence changed. */
+  rivalDecisions: number;
+  gut: number;
+  gutChanged: number;
   /** Plain-language suggestions, most important first (at most two). */
   nudges: string[];
 }
 
-export function thinkingReport(beliefs: Belief[], rejections: Pick<Rejection, "overturned">[]): ThinkingReport {
+export function thinkingReport(beliefs: Belief[], rejections: Pick<Rejection, "overturned">[], decisions: Pick<Decision, "lens" | "choice" | "gut">[] = []): ThinkingReport {
+  const rivalCalls = decisions.filter((d) => d.lens === "rivals" && (d.choice === "act" || d.choice === "watch" || d.choice === "ignore"));
+  const withGut = rivalCalls.filter((d) => d.gut);
   const ranked = beliefs.filter((b) => b.hypothesisId !== "custom" && b.modelRank != null);
   const settledCalls = beliefs.filter((b) => b.outcome === 0 || b.outcome === 1);
   const held = settledCalls.filter((b) => b.outcome === 1).length;
@@ -47,6 +53,9 @@ export function thinkingReport(beliefs: Belief[], rejections: Pick<Rejection, "o
     brier: br?.score ?? null,
     overconfidencePts,
     putBack: rejections.filter((x) => x.overturned).length,
+    rivalDecisions: rivalCalls.length,
+    gut: withGut.length,
+    gutChanged: withGut.filter((d) => d.gut !== d.choice).length,
     nudges: [],
   };
   const n: string[] = [];
@@ -60,6 +69,8 @@ export function thinkingReport(beliefs: Belief[], rejections: Pick<Rejection, "o
     n.push("You have not written your own explanation yet. The AI's list is a starting point, not every possibility.");
   if (r.challenged >= 2 && r.lowered === 0)
     n.push("The confidence check has not changed a call yet. That is fine when the quotes are clear; check them before keeping a high number.");
+  if (r.rivalDecisions >= 4 && r.gut === 0)
+    n.push("Make the gut call before you read the AI's take: it is how you will see whether the AI is changing your mind.");
   if (r.calls >= 3 && r.putBack === 0)
     n.push("Open the Decision log once: the filter may have dropped something you care about, and putting it back teaches it.");
   r.nudges = n.slice(0, 2);

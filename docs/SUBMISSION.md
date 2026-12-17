@@ -35,7 +35,7 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] Teammate: registered on Devpost for this challenge, **added in Manage Team**, eligible (student, 18+, not on another team), and agrees to be listed. Agree on how a prize would be split.
 - [ ] Groq key on the **Free plan**; `.env.local` locally, the host's environment settings in production. Optional second provider (OpenRouter `:free` key or GitHub Models token) for redundancy. Gemini only after you understand Google's recent notice.
 - [ ] `npm run ai:probe` shows your lanes; `npm run bake:demo` has been run (the cache in the repo is already baked from real Groq answers; re-run only after changing a prompt or the story).
-- [x] `npm test && npm run typecheck && npm run lint` pass (352 tests in 33 files, 2026-12-16); `NEXT_STANDALONE=0 npm run build` passes; `npm run eval` results are in `docs/EVALS.md`.
+- [x] `npm test && npm run typecheck && npm run lint` pass (361 tests in 35 files, 2026-12-17); `NEXT_STANDALONE=0 npm run build` passes; `npm run eval` results are in `docs/EVALS.md`.
 - [x] Public repository https://github.com/Mohit242-bit/Vigie (MIT), `npm run check:secrets` passes, no `.env*` tracked, CI green.
 - [x] README links, the deployed URL and the user agent in `.env.example` point at the real repository and site.
 - [x] Deployed on Vercel Hobby: https://vigie-nu-six.vercel.app (Groq free key, Gemini off, daily budgets set); `npm run smoke` passes against it with one real AI call.
@@ -57,9 +57,10 @@ The rules ask for a video that shows **a complete run of the agent, including th
 | 0:00–0:20 | Film, scene 1 (*The weekly scan*): tabs pile up on the founder's desk | By our estimate, two and a half hours of tabs a week. So it gets skipped. |
 | 0:20–0:35 | Film, scene 2 (*Meet Vigie*), cut to 15 s | Every week Vigie reads your rivals, your events and your possible customers, and shows only what needs a decision. |
 | 0:35–1:05 | **Real run**: *Open the demo* → on the Brief, press *Play week* three times (the radar sweeps; each week is confirmed in a toast); one dropped item; the price-rise card with both quotes marked as found on the page | It drops the noise and lists what it dropped. Every quote is checked word for word against the page. |
-| 1:05–1:45 | **Real run, the human checkpoint**: step 1, explanations shuffled, none picked, buttons locked; pick one; step 2, set 85%; step 3, *Act on it*: the devil's advocate appears; *Lower to 70%*; the *Logged* toast | The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
-| 1:45–2:10 | **Real run**: weeks 4 and 5 (*Play week* again); the tripwire fires and settles the call; the *How you used the AI* card | Evidence settles the call, not memory. |
-| 2:10–2:40 | Film, scene 6 (*Measured, not promised*), cut to 30 s | 13 of 13 changes that matter, caught. On 4 of 16 real pricing pages one big prompt is refused outright. Free models only. |
+| 1:05–1:45 | **Real run, the human checkpoint**: the card shows only what changed on the page; tap a **gut call** (*Act on it*); the AI's read appears; step 1, explanations shuffled, none picked, buttons locked; pick one; step 2, set 85%; step 3, *Keep watching*: the devil's advocate appears; *Lower to 70%*; the toast says the evidence changed your gut call | Your gut first, then the evidence. The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
+| 1:45–2:10 | **Real run**: weeks 4 and 5 (*Play week* again); the tripwire fires, settles the call and says whether the AI's first explanation would have held up; the *You vs. the AI* score | Evidence settles the call, not memory. Vigie keeps score: you against leaning on the AI. |
+| 2:10–2:25 | **Real run, the storm drill** (`/proof`): pick *A made-up price* (thrown out), then *Pull the plug* (the card rebuilt with 0 AI calls) | Don't trust us: try to fool it. |
+| 2:25–2:40 | Film, scene 6 (*Measured, not promised*), cut to 15 s | 13 of 13 changes that matter, caught. Free models only. |
 | 2:40–2:55 | Film, scene 7: the ship sails on, the link | Vigie does the reading. You make the calls. |
 
 Still frames for the thumbnail or the project page: `/film?t=<seconds>&chrome=0`; the storyboard is `/film?board=1`.
@@ -71,8 +72,8 @@ Tagline; **Problem**; **What it does** (three lenses, human checkpoint first); *
 | Criterion (weight) | Evidence |
 |---|---|
 | Business value and time saved (25) | `docs/TIME_SAVED.md`; the *Time saved* card measures active time against the founder's own estimate; the hour-budget warning |
-| Human judgment by design (20) | `docs/HUMAN_JUDGMENT.md` (with the research behind each choice); shuffled explanations with no default, devil's advocate, tripwires, calibration, the *How you used the AI* card, Decision log; the story page (`/welcome`) lets a judge try the checkpoint on a real recorded card in one minute |
-| Agent design and reliability (20) | `docs/EVALS.md` (13 of 13 material changes, 15 of 15 cards with a verified quote, injection ignored; against one big prompt, and on real pricing pages); `docs/RELIABILITY.md`; 352 tests including chaos and load; smoke test against the live site; cloud → wait → on-device → rules |
+| Human judgment by design (20) | `docs/HUMAN_JUDGMENT.md` (with the research behind each choice); a one-tap gut call before the AI's read, the *You vs. the AI* score settled by tripwires; shuffled explanations with no default, devil's advocate, tripwires, calibration, the *How you used the AI* card, Decision log; the story page (`/welcome`) lets a judge try the checkpoint on a real recorded card in one minute |
+| Agent design and reliability (20) | `docs/EVALS.md` (13 of 13 material changes, 15 of 15 cards with a verified quote, injection ignored; against one big prompt, and on real pricing pages); `docs/RELIABILITY.md`; the storm drill (`/proof`), where a judge tries to fool it; 361 tests including chaos and load; smoke test against the live site; cloud → wait → on-device → rules |
 | Frugality and accessibility (15) | Free tiers only; recorded demo (0 quota); *What the AI cost* card with tokens, Wh and CO₂e (EcoLogits method); the AFNOR Spec 2314 checklist in `docs/RESPONSIBLE_AI.md`; on-device mode with no quota |
 | User experience (10) | The story page and the film, the three-minute path on the Brief, the capacity pill, plain-language states |
 | Documentation and responsible AI (10) | This folder, with limits stated plainly |

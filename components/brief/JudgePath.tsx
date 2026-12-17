@@ -15,7 +15,7 @@ export function JudgePath() {
   const { scans, decided, fired, settled, putBack } = useLiveQuery(() => judgePathProgress(db), [], NO_PROGRESS) ?? NO_PROGRESS;
   const steps: { done: boolean; text: React.ReactNode }[] = [
     { done: scans >= 1, text: <>Press <b>Play week</b> above. Each press plays one simulated week ({Math.min(scans, DEMO_WEEKS)} of {DEMO_WEEKS} played).</> },
-    { done: decided >= 1, text: <>Decide on a card: pick why you think the rival did it, and how sure you are. Above 80% it asks you to argue the other side first.</> },
+    { done: decided >= 1, text: <>Decide on a card: make your <b>gut call</b> first (the AI&apos;s read stays hidden until you do), then pick why you think the rival did it, and how sure you are. Above 80% it asks you to argue the other side first.</> },
     { done: fired >= 1, text: <>Keep playing. By week 5 a <b>tripwire fires</b> and settles the call you made earlier.</> },
     { done: settled >= 3, text: <>After three settled calls the <b>calibration meter</b> on <Link className="underline underline-offset-4" href="/rivals">Rivals</Link> shows how sure you were against how often you were right.</> },
     { done: putBack >= 1, text: <>Open the <Link className="underline underline-offset-4" href="/log">Decision log</Link> and <b>put back</b> something the filter dropped. Nothing is hidden for good.</> },
@@ -44,7 +44,8 @@ export function JudgePath() {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-ink-soft">The rivals here are fictional and the pages are simulated, so this needs no network and uses no AI quota: the models&apos; answers were recorded once. <Link className="underline underline-offset-4" href="/settings">Settings</Link> shows which free models are live right now.</p>
+        <p className="mt-3 text-xs text-ink-soft">Want to test the guardrails instead? <Link className="underline underline-offset-4" href="/proof">Try to fool Vigie</Link> in the storm drill.</p>
+        <p className="mt-2 text-xs text-ink-soft">The rivals here are fictional and the pages are simulated, so this needs no network and uses no AI quota: the models&apos; answers were recorded once. <Link className="underline underline-offset-4" href="/settings">Settings</Link> shows which free models are live right now.</p>
       </details>
     </Card>
   );

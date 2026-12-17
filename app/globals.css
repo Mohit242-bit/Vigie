@@ -207,6 +207,9 @@ body {
 .app-night ::placeholder { color: #6f6c66; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 .toast-in { animation: toast-in 0.35s var(--ease-out-soft) both; }
+/* A rival card's AI read, shown once the founder has made their gut call. */
+@keyframes reveal-in { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.reveal-in { animation: reveal-in 0.5s var(--ease-out-soft) both; }
 /* The Brief's lookout radar and the scan progress bar. */
 .radar-sweep { background: conic-gradient(from 0deg, rgba(242,165,65,0.42), rgba(242,165,65,0) 75deg, transparent 360deg); -webkit-mask: radial-gradient(circle, #000 69%, transparent 70%); mask: radial-gradient(circle, #000 69%, transparent 70%); animation: radar 7s linear infinite; }
 .radar-fast { animation-duration: 1.15s; }

@@ -147,7 +147,9 @@ export function buildAnalysis(c: Change, out: AnalyzeOut, model: string, icpTerm
   const verifiedQuoteCount = evidence.filter((e) => e.verified).length;
   const key = libraryKey(c.triage?.category ?? categoryHint(c), c.signals.priceChanges);
   type Spec = { label: string; explanation: string; tripwires: Parameters<typeof validateTripwire>[0][]; source: "ai" | "library" };
-  let specs: Spec[] = verifiedQuoteCount > 0 ? out.hypotheses.map((h) => ({ ...h, source: "ai" as const })) : [];
+  // The rules fallback answers from the same library, so its explanations are labelled as such, never as the model's.
+  const origin = model === "rules" ? ("library" as const) : ("ai" as const);
+  let specs: Spec[] = verifiedQuoteCount > 0 ? out.hypotheses.map((h) => ({ ...h, source: origin })) : [];
   const lib = libraryHypotheses(key, icpTerms);
   for (const l of lib) {
     if (specs.length >= 2 && verifiedQuoteCount > 0) break;

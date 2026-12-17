@@ -8,8 +8,15 @@ import { buildChallenge } from "@/lib/rivals/challenge";
 import { shuffledOrder } from "@/lib/rivals/order";
 
 /** How the call was made, for the founder's own "How you used the AI" report. */
-export interface CallMeta { modelRank?: number; shownRank?: number; challenge?: "kept" | "lowered" }
+export interface CallMeta { modelRank?: number; shownRank?: number; challenge?: "kept" | "lowered"; gut?: Choice }
 type Choice = "act" | "watch" | "ignore";
+const CHOICES: [Choice, string][] = [["act", "Act on it"], ["watch", "Keep watching"], ["ignore", "Ignore"]];
+const SAID: Record<Choice, string> = { act: "act on it", watch: "keep watching", ignore: "ignore it" };
+
+/** The lines that changed, straight from the two snapshots: what the founder sees before any AI wording. */
+function changedLines(c: Change): { sign: "+" | "−"; text: string }[] {
+  return c.hunks.flatMap((h) => [...h.before.map((text) => ({ sign: "−" as const, text })), ...h.after.map((text) => ({ sign: "+" as const, text }))]);
+}
 
 export interface ChangeCardProps {
   change: Change; rivalName: string;
@@ -20,6 +27,8 @@ export interface ChangeCardProps {
   hypothesisState?: (h: Hypothesis) => string;
   /** The founder's earlier calls: used to show how they did at this confidence before they lock in a high one. */
   pastCalls?: Belief[];
+  /** Decided cards: the gut call the founder made before the AI's read was shown. */
+  gut?: Choice;
 }
 
 const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
@@ -28,7 +37,7 @@ const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
   </p>
 );
 
-export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, hypothesisState, pastCalls }: ChangeCardProps) {
+export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, hypothesisState, pastCalls, gut }: ChangeCardProps) {
   const a = c.analysis;
   // No explanation is pre-selected: the founder has to choose one (or write their own) before acting on it.
   const [hyp, setHyp] = useState<string>(belief?.hypothesisId ?? "");
@@ -36,6 +45,8 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
   const [custom, setCustom] = useState("");
   const [showDiff, setShowDiff] = useState(false);
   const [asked, setAsked] = useState<Choice | null>(null);
+  // Gut first: on a live card the AI's wording stays hidden until the founder has made a quick call of their own (or skipped it).
+  const [gutPick, setGutPick] = useState<Choice | "skip" | null>(null);
   const order = useMemo(() => (a ? shuffledOrder(a.hypotheses.length, c.id) : []), [a, c.id]);
   const shown = order.map((i) => a!.hypotheses[i]);
   const unverified = !!a && a.verifiedQuoteCount === 0;
@@ -44,12 +55,14 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
   const live = !!onDecide && !decision;
 
   function meta(extra?: Pick<CallMeta, "challenge">): CallMeta {
-    const modelRank = a?.hypotheses.findIndex((h) => h.id === hyp) ?? -1;
-    return modelRank >= 0 ? { modelRank, shownRank: order.indexOf(modelRank), ...extra } : { ...extra };
+    // Only a model-written explanation has a place in "the model's order"; the rules library's do not.
+    const modelRank = a?.hypotheses.findIndex((h) => h.id === hyp && h.source === "ai") ?? -1;
+    const g = gutPick && gutPick !== "skip" ? { gut: gutPick } : {};
+    return modelRank >= 0 ? { modelRank, shownRank: order.indexOf(modelRank), ...extra, ...g } : { ...extra, ...g };
   }
   // A high-confidence call is checked against the best competing explanation first. Lower confidence goes straight through.
   function submit(choice: Choice) {
-    if (choice === "ignore" && !picked) return onDecide?.("ignore", "", conf / 100);
+    if (choice === "ignore" && !picked) return onDecide?.("ignore", "", conf / 100, undefined, meta());
     if (!picked) return;
     if (buildChallenge(a, hyp, conf / 100, pastCalls ?? [])) setAsked(choice);
     else onDecide?.(choice, hyp, conf / 100, custom, meta());
@@ -65,7 +78,7 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
   );
   const verdict = decision && (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-soft">
-      <span>You chose: <b className="text-ink">{decision}</b>{belief ? ` · ${Math.round(belief.confidence * 100)}% sure` : ""}</span>
+      <span>{gut ? <>Gut: <b className="text-ink">{gut}</b> · </> : null}You chose: <b className="text-ink">{decision}</b>{belief ? ` · ${Math.round(belief.confidence * 100)}% sure` : ""}</span>
       {belief?.outcome != null && <Badge tone={belief.outcome ? "green" : "red"}>outcome: {belief.outcome ? "your pick held up" : "a different explanation fired"}</Badge>}
     </p>
   );
@@ -131,12 +144,42 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
     );
   }
 
+  if (live && a && gutPick === null) {
+    const lines = changedLines(c);
+    return (
+      <Card>
+        {head}
+        <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">What changed on the page</p>
+        {signalsText(c) && <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{signalsText(c)}</p>}
+        <ul className="mt-2 space-y-1 rounded-xl bg-ink/[0.04] p-3 font-mono text-[12px] leading-relaxed" aria-label="Changed lines">
+          {lines.slice(0, 6).map((l, i) => (
+            <li key={i} className={`flex gap-2 ${l.sign === "+" ? "text-ink" : "text-ink-soft line-through decoration-ink/30"}`}>
+              <span aria-label={l.sign === "+" ? "added" : "removed"} className={`shrink-0 no-underline ${l.sign === "+" ? "text-kelp" : "text-coral"}`}>{l.sign}</span>
+              <span className="min-w-0 break-words">{l.text}</span>
+            </li>
+          ))}
+          {lines.length > 6 && <li className="text-ink-soft">…and {lines.length - 6} more line{lines.length - 6 > 1 ? "s" : ""} in the raw diff.</li>}
+        </ul>
+        <div className="mt-4 rounded-2xl border border-brass-bright/35 bg-brass-soft/40 p-4" role="group" aria-label="Your gut call" data-testid="gut-call">
+          <p className="text-[14px] font-medium text-ink">Your gut first: what would you do?</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">The AI&apos;s read stays hidden until you answer, so it can&apos;t steer you. Later you&apos;ll see whether it changed your mind.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {CHOICES.map(([k, label]) => <Btn key={k} className="!px-5 !py-2" onClick={() => setGutPick(k)}>{label}</Btn>)}
+          </div>
+          <button className="mt-3 text-xs text-ink-soft underline underline-offset-4 hover:text-ink" onClick={() => setGutPick("skip")}>Skip, show me the AI&apos;s read</button>
+        </div>
+      </Card>
+    );
+  }
+
   return (
     <Card>
       {head}
+      <div className={gutPick ? "reveal-in" : undefined}>
       <p className="mt-2 text-[15px] leading-relaxed text-ink">{a?.summary ?? signalsText(c)}</p>
       {proof}
       {a && <div className="mt-5">{options}</div>}
+      </div>
       {onDecide && (
         <div className="mt-5 space-y-4">
           <div>
@@ -148,6 +191,7 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
           </div>
           <div>
             <Step n={3}>Decide</Step>
+            {gutPick && gutPick !== "skip" && <p className="mt-1 pl-[34px] text-xs text-ink-soft" data-testid="gut-reminder">Your gut said <b className="text-ink">{SAID[gutPick]}</b>. Change it if the evidence changed your mind.</p>}
             {challenge && asked ? (
               <div className="mt-2 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm" role="group" aria-label="Check your confidence" data-testid="devils-advocate">
                 <p className="font-medium">You are {conf}% sure. What would make you wrong?</p>

@@ -17,6 +17,7 @@ Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open
 ## Try it (no keys, no install, no AI quota)
 
 - **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). A first visit opens the story page (also at `/welcome`): try the human checkpoint on a real card, then click *Open the demo*: no key, no sign-up, no AI quota.
+- **The storm drill:** https://vigie-nu-six.vercel.app/proof. Try to fool Vigie: make up a quote, pull the plug on the AI, hide an instruction in a rival's page, replay the eight-week story through the engine. It runs the app's own code in your browser, with no AI call.
 - **The film:** https://vigie-nu-six.vercel.app/film, 2:52, drawn in SVG code with captions (`?board=1` shows the storyboard, `?t=90` any moment).
 - **In your browser, nothing to install:** open the repository in GitHub Codespaces (https://codespaces.new/Mohit242-bit/Vigie). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
 - **Locally:** see *Run it* below.

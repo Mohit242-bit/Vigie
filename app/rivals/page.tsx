@@ -68,7 +68,7 @@ export default function Rivals() {
     catch (e) { setMsg(e instanceof Error ? e.message : "Scan failed"); }
     setBusy("");
   }
-  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) => { void decideChange(db, changeId, choice, hid, conf, custom, meta).then(() => callToast(choice, conf)); };
+  const decide = (changeId: string, choice: "act" | "watch" | "ignore", hid: string, conf: number, custom?: string, meta?: CallMeta) => { void decideChange(db, changeId, choice, hid, conf, custom, meta).then(() => callToast(choice, conf, meta?.gut)); };
   // settle calls whose competing explanation has since been backed by a fired tripwire
   async function resolveAll() { await resolveBeliefs(db); }
   const nameOf = (id: string) => rivals.find((r) => r.id === id)?.name ?? "Rival";
@@ -121,7 +121,7 @@ export default function Rivals() {
       </div>
       {done.length > 0 && <>
         <h2 className="mb-2 mt-6 font-medium">Decided</h2>
-        <div className="space-y-3">{done.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} decision={decisions.find((d) => d.itemId === c.id)?.choice} belief={beliefs.find((x) => x.changeId === c.id)} hypothesisState={(h) => { const t = tripwires.filter((x) => x.hypothesisId === h.id); return t.some((x) => x.status === "fired") ? "tripwire fired" : t.every((x) => x.status === "expired") ? "expired" : "still open"; }} />)}</div>
+        <div className="space-y-3">{done.map((c) => <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} decision={decisions.find((d) => d.itemId === c.id)?.choice} gut={decisions.find((d) => d.itemId === c.id)?.gut} belief={beliefs.find((x) => x.changeId === c.id)} hypothesisState={(h) => { const t = tripwires.filter((x) => x.hypothesisId === h.id); return t.some((x) => x.status === "fired") ? "tripwire fired" : t.every((x) => x.status === "expired") ? "expired" : "still open"; }} />)}</div>
       </>}
       <Card className="mt-6">
         <h2 className="font-medium">Your calibration</h2>

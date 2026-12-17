@@ -39,7 +39,8 @@ Each row is a test that injects the failure with stubbed providers. They are in 
 
 ## 3. Evidence
 
-- **352 automated tests in 33 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
+- **361 automated tests in 35 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
+- **Test it yourself: the storm drill.** `/proof` runs the app's own quote check (type a made-up quote), the rules fallback (the week-2 card built with zero AI calls), the injection filter (the evaluation's planted attack, or your own) and an eight-week replay of the demo story through the change engine (9 checks), in the reviewer's browser with no AI call and no network. `tests/proof.test.ts` keeps each drill's claim true.
 - **Evaluation against labelled cases.** `npm run eval`: on 25 hand-labelled changes the funnel with free models showed 13 of 13 material changes (rules alone: 7 of 13), kept 10 of 12 pieces of noise away, verified a quote on 15 of 15 cards, quoted the key fact in 12 of 12, and neither showed nor obeyed a planted prompt injection. 15 of 17 model answers were valid JSON on the first try, 2 after one repair. Details: `docs/EVALS.md`.
 - **Load.** A simulated 13-hour day of 1,500 requests over stubbed providers produced no fallback and **no provider-limit violation**; Groq alone survives a burst of concurrent users by degrading to rules, never by erroring or exceeding 10 requests a minute (`describe("load: stays inside the real free-tier limits")`).
 - **Real provider, today.** `npm run ai:probe` with a free Groq key on 2026-12-16: 3 of 3 lanes answered (0.2–0.6 s). The demo's 12 recorded answers came from those three models.

@@ -51,8 +51,8 @@ const GUARDS: { h: string; b: string; icon: ReactNode }[] = [
 
 const CRITERIA: { w: number; name: string; look: ReactNode }[] = [
   { w: 25, name: "Business value and time saved", look: <>The <i>Time saved</i> card on the Brief measures your active time against your own estimate · <Ext href={doc("TIME_SAVED.md")}>TIME_SAVED.md</Ext></> },
-  { w: 20, name: "Human judgment by design", look: <>The checkpoint above · tripwires, calibration and <i>How you used the AI</i> in the demo · <Ext href={doc("HUMAN_JUDGMENT.md")}>HUMAN_JUDGMENT.md</Ext></> },
-  { w: 20, name: "Agent design and reliability", look: <><Ext href={doc("EVALS.md")}>EVALS.md</Ext> · <Ext href={doc("RELIABILITY.md")}>RELIABILITY.md</Ext> · chaos and load tests in CI · the finding above</> },
+  { w: 20, name: "Human judgment by design", look: <>The checkpoint above · in the demo, a gut call before the AI&apos;s read, tripwires, calibration and a <i>You vs. the AI</i> score settled by what rivals did next · <Ext href={doc("HUMAN_JUDGMENT.md")}>HUMAN_JUDGMENT.md</Ext></> },
+  { w: 20, name: "Agent design and reliability", look: <>The <Link className="text-bone underline decoration-white/25 underline-offset-[5px] hover:decoration-lamp" href="/proof">storm drill</Link>: try to fool it yourself · <Ext href={doc("EVALS.md")}>EVALS.md</Ext> · <Ext href={doc("RELIABILITY.md")}>RELIABILITY.md</Ext> · chaos and load tests in CI</> },
   { w: 15, name: "Frugality and accessibility", look: <>Free tiers only · the <i>What the AI cost</i> card (tokens, Wh, CO₂e) · <Ext href={doc("RESPONSIBLE_AI.md")}>RESPONSIBLE_AI.md</Ext></> },
   { w: 10, name: "User experience", look: <>The three-minute path in the <Link className="text-bone underline decoration-white/25 underline-offset-[5px] hover:decoration-lamp" href="/demo">demo</Link> · this page</> },
   { w: 10, name: "Documentation and responsible AI", look: <>The <Ext href={`${REPO}#readme`}>README</Ext> and the <Ext href={`${REPO}/tree/main/docs`}>docs</Ext>, limits stated plainly</> },
@@ -246,6 +246,10 @@ export function Landing() {
                 </div>
               ))}
             </div>
+            <p className="reveal mt-10 text-center text-[15px] text-bone-2">
+              Don&apos;t take our word for it.{" "}
+              <Link href="/proof" className="group inline-flex items-center gap-1.5 font-medium text-bone underline decoration-white/25 underline-offset-[5px] transition-colors hover:decoration-lamp">Try to fool it in the storm drill <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" /></Link>
+            </p>
           </Wrap>
         </section>
 

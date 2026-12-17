@@ -112,6 +112,8 @@ export interface Account {
 export interface Decision {
   id: string; lens: Lens | "tripwire" | "icp" | "budget"; itemId: string;
   choice: string; reason?: string; confidence?: number; createdAt: string;
+  /** Rival cards: the founder's gut call (act / watch / ignore), made before the AI's read was shown. Undefined when skipped. */
+  gut?: "act" | "watch" | "ignore";
 }
 export interface Rejection { id: string; lens: Lens; itemId: string; by: "rule" | "ai"; reason: string; createdAt: string; overturned: boolean; overturnReason?: string }
 export interface LLMCall { id: string; task: string; provider: string; model: string; tokensIn: number; tokensOut: number; latencyMs: number; cached: boolean; ok: boolean; error?: string; createdAt: string; runId?: string }

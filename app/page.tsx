@@ -55,7 +55,7 @@ export default function Home() {
       <div className="space-y-3">
         {changes.map((c) => (
           <ChangeCard key={c.id} change={c} rivalName={nameOf(c.rivalId)} pastCalls={beliefs}
-            onDecide={(ch, hid, conf, custom, meta) => { void decideChange(db, c.id, ch, hid, conf, custom, meta).then(() => callToast(ch, conf)); }} />
+            onDecide={(ch, hid, conf, custom, meta) => { void decideChange(db, c.id, ch, hid, conf, custom, meta).then(() => callToast(ch, conf, meta?.gut)); }} />
         ))}
         {opps.loading && <p className="text-sm text-ink-soft">Looking for events…</p>}
         {shownOpps.map((o) => (

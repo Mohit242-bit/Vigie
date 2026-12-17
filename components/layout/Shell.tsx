@@ -82,6 +82,7 @@ function Framed({ path, children }: { path: string; children: React.ReactNode })
           <p className="max-w-xl">Vigie never sends or posts anything for you. Explanations are hypotheses, not facts. Your data stays in this browser.</p>
           <nav aria-label="More" className="ml-auto flex flex-wrap gap-x-4 gap-y-1">
             <Link className="underline-offset-4 hover:text-ink hover:underline md:hidden" href="/about">About</Link>
+            <Link className="underline-offset-4 hover:text-ink hover:underline" href="/proof">Storm drill</Link>
             <Link className="underline-offset-4 hover:text-ink hover:underline" href="/welcome">The story</Link>
             <Link className="underline-offset-4 hover:text-ink hover:underline" href="/film">The film</Link>
             <a className="underline-offset-4 hover:text-ink hover:underline" href={`${REPO}/blob/main/docs/EVALS.md`} target="_blank" rel="noopener noreferrer">Evaluation</a>
