@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { activeWorkspace, getDB } from "@/lib/db";
@@ -13,6 +14,7 @@ import { ThinkingReport } from "@/components/rivals/ThinkingReport";
 import { JudgePath } from "@/components/brief/JudgePath";
 import { ScanPanel } from "@/components/brief/ScanPanel";
 import { TimeSavedCard } from "@/components/brief/TimeSavedCard";
+import { MarketToday } from "@/components/brief/MarketToday";
 import { Btn, Empty, H1 } from "@/components/ui/bits";
 import { callToast } from "@/components/ui/toast";
 import { Landing } from "@/components/landing/Landing";
@@ -28,6 +30,8 @@ export default function Home() {
   const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
   const rej = useLiveQuery(() => db.rejections.filter((r) => !r.overturned).count(), [], 0) ?? 0;
   const lastRun = useLiveQuery(() => db.runs.orderBy("startedAt").last(), [], undefined);
+  // Set by the start page after a founder's first scan ("?first=23": seconds it took).
+  const [first] = useState(() => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("first")));
   if (profile === undefined) return null;
   if (!profile) return <Landing />;
   const demo = activeWorkspace() === "demo";
@@ -55,7 +59,8 @@ export default function Home() {
             : <p key={label} className="rounded-2xl border border-ink/[0.08] px-4 py-3.5">{body}</p>;
         })}
       </div>
-      <ScanPanel />
+      {/* The demo plays its weeks from here. A founder's own market opens on results; the weekly scan sits below the calls. */}
+      {demo ? <ScanPanel /> : <MarketToday profile={profile} ranked={opps.ranked} first={first} />}
       {demo && <JudgePath />}
       <FiredTripwires limit={2} />
 
@@ -81,7 +86,9 @@ export default function Home() {
         <Link href="/opportunities" className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">See all {opps.needsYou.length} events <span aria-hidden>→</span></Link>
       )}
 
-      <Link href="/customers" className="group mt-8 flex items-center gap-4 rounded-2xl border border-ink/[0.08] bg-white p-5 transition-colors hover:border-ink/20">
+      {!demo && <div className="mt-10"><ScanPanel /></div>}
+
+      {demo && <Link href="/customers" className="group mt-8 flex items-center gap-4 rounded-2xl border border-ink/[0.08] bg-white p-5 transition-colors hover:border-ink/20">
         <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-harbor-soft text-harbor">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="9.5" cy="9" r="3.2" /><path d="M3.8 19.2c.7-3 2.9-4.7 5.7-4.7s5 1.7 5.7 4.7M15.8 6a3 3 0 0 1 0 5.8M17.6 14.6c1.5.6 2.5 2.1 2.8 4.3" /></svg>
         </span>
@@ -90,7 +97,7 @@ export default function Home() {
           <span className="block text-[13.5px] leading-snug text-ink-soft">Companies hiring right now whose posts match your ideal customer, each with the matching sentence.</span>
         </span>
         <span aria-hidden className="text-ink-soft transition-transform group-hover:translate-x-0.5">→</span>
-      </Link>
+      </Link>}
 
       <TimeSavedCard profile={profile} demo={demo} />
       <ThinkingReport compact />

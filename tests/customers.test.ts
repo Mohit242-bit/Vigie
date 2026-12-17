@@ -73,6 +73,13 @@ describe("scoring", () => {
     expect(pickAccounts(list, new Set()).map((x) => x.id)).toEqual(["a", "b"]);
     expect(pickAccounts(list, new Set(["a"])).map((x) => x.id)).toEqual(["b"]);
   });
+  it("two signals fit even below 40% of a long checklist", () => {
+    const long = { ...rubric, attributes: [...rubric.attributes, ...["a1", "a2", "a3", "a4"].map((k) => ({ key: k, label: k, keywords: [`zz${k}`], weight: 5, kind: "positive" as const }))] };
+    const two = scoreAccount(acc("e", "fintech team on github"), long);
+    expect(two.score).toBeLessThan(0.4);
+    expect(pickAccounts([two], new Set()).map((x) => x.id)).toEqual(["e"]);
+    expect(pickAccounts([scoreAccount(acc("f", "fintech only"), long)], new Set())).toEqual([]);
+  });
 });
 
 describe("revealed preferences", () => {

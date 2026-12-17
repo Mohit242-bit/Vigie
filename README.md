@@ -18,11 +18,13 @@ Built for the *AI Agents for Founders Challenge, HETIC 2026*. Free-tier and open
 
 Open https://vigie-nu-six.vercel.app/start (or type your website in the box on the home page):
 
-1. **Your website.** Vigie reads your homepage and fills in your profile (name, one line, sector, ideal customer) without an AI call; you check every field.
-2. **Your rivals.** Type up to three of their websites. Vigie finds their pricing, changelog, blog and careers pages and job boards by itself.
-3. **A first scan, live.** It reads those pages now. Whatever a rival's changelog dates in the last 30 days becomes a real change card: the gut call, the AI's read with every quote checked on the page, shuffled explanations, your confidence and your decision. Each rival also gets a card with its prices today (each from a line on its page), its recent moves and its open roles, which you can copy as Markdown. Events and Customers fill in from your profile.
+1. **Your website.** Vigie reads your homepage and fills in your profile (name, one line, sector, ideal customer) without an AI call, and your city from your connection; you check every field.
+2. **Your rivals, suggested.** While you check, the AI names your likely rivals and Vigie checks each website: it must answer, not be parked, and name that company in its own title. The top three fill the boxes; change any. Vigie then finds their pricing, changelog, blog and careers pages and job boards by itself.
+3. **Your market today.** About 20 seconds later the Brief opens on three numbers and what is behind them: what your rivals shipped in the last 30 days (with their prices and open roles), events for you near your city in the next 30 days (places to pitch first), and companies hiring now that fit your customer. Below them, each rival move is a card to decide: the gut call, the AI's read with every quote checked on the page, shuffled explanations, your confidence and your decision. Each rival also gets a card with its prices today (each from a line on its page), which you can copy as Markdown.
 
-Tested on real sites on 2026-12-17: Plane against Linear and Notion gave two cards to decide in 23 seconds (Linear Documents; Notion's Custom Blocks beta and Notetaker), with prices on file for both. A changelog that dates nothing (or a rival with no changelog) gives no card on the first scan; from the second scan on, Vigie compares whole pages, so price changes and new plans show up too.
+From then on Vigie re-reads all of it once a week and brings back only what changed: price changes, new plans, new roles, settled calls.
+
+Tested on real sites on 2026-12-17: for Plane the AI suggested ClickUp, Notion and Asana (and Monday.com and OpenProject), all checked; the Brief opened 32 seconds after the website box with 4 rival moves, 2 events near Paris (a founders' afterwork, an AI x Finance hackathon) and 3 companies hiring that fit. For Pennylane the model knew Dougs and Tiime but not their domains (it said `.io`); Vigie found them on `.fr` and refused `koban.com`, a security company of the same name. A changelog that dates nothing (or a rival with no changelog) gives no card on the first scan; from the second scan on, Vigie compares whole pages.
 
 ## Try the demo (no keys, no install, no AI quota)
 

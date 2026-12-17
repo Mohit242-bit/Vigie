@@ -70,6 +70,17 @@ check("/api/fetch refuses private and local addresses (SSRF)", async () => {
     must(r.status >= 400 || j?.ok === false, `${url} was not refused`);
   }
 });
+check("/api/check-sites keeps no local address (SSRF)", async () => {
+  const r = await post("/api/check-sites", JSON.stringify({ sites: [{ name: "Local", website: "localhost" }, { name: "Nip", website: "127.0.0.1.nip.io" }, { name: "Meta", website: "169.254.169.254" }] }));
+  const j = r.json as { ok?: boolean; sites?: { ok: boolean }[] } | undefined;
+  must(r.status >= 400 || (j?.ok === true && (j.sites ?? []).every((s) => !s.ok)), "a local address came back as a rival");
+});
+check("/api/geo/here answers without storing anything", async () => {
+  const r = await fetch(`${base}/api/geo/here`);
+  must(r.ok, `HTTP ${r.status}`);
+  const j = (await r.json()) as { ok: boolean; city: string };
+  must(typeof j.ok === "boolean" && typeof j.city === "string", "unexpected shape");
+});
 check("/api/site and /api/discover refuse local addresses (SSRF)", async () => {
   for (const [path, domain] of [["/api/site", "localhost"], ["/api/site", "127.0.0.1.nip.io"], ["/api/discover", "localhost"], ["/api/discover", "127.0.0.1.nip.io"]]) {
     const r = await post(path, JSON.stringify({ domain }));

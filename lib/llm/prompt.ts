@@ -8,8 +8,9 @@ import * as icpRubric from "./prompts/icpRubric";
 import * as accountExtract from "./prompts/accountExtract";
 import * as opener from "./prompts/opener";
 import * as oppExtract from "./prompts/oppExtract";
+import * as rivalSuggest from "./prompts/rivalSuggest";
 
-export const PROMPTS = { triage, analyze, icpRubric, accountExtract, opener, oppExtract } as const;
+export const PROMPTS = { triage, analyze, icpRubric, accountExtract, opener, oppExtract, rivalSuggest } as const;
 export interface ChatMsg { role: "system" | "user" | "assistant"; content: string }
 
 export function buildMessages(task: Task, input: unknown): [ChatMsg, ChatMsg] {

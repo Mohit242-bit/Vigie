@@ -29,7 +29,7 @@ function locScore(o: Opportunity, p: FounderProfile, d?: number): number {
   return o.mode === "hybrid" ? Math.max(s, online) : s;
 }
 
-function themeOverlap(o: Opportunity, p: FounderProfile): number {
+export function themeOverlap(o: Opportunity, p: Pick<FounderProfile, "sectorTags">): number {
   if (!p.sectorTags.length) return 0;
   const hay = norm(`${o.themes.join(" | ")} | ${o.title}`);
   const expanded = presets.expandedTags as Record<string, string[]>;

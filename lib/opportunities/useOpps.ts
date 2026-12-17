@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { getDB } from "@/lib/db";
 import { rankOpportunities, pickNeedsYou } from "./rank";
 import { estimateHours } from "./budget";
+import { lumaSlugFor } from "./nearby";
 import type { FounderProfile, Opportunity } from "@/lib/types";
 import { saveDecision, addRejection } from "@/lib/store";
 
@@ -14,8 +15,9 @@ export function useOpportunities(profile: FounderProfile | null | undefined) {
   useEffect(() => {
     if (!profile) return;
     let off = false;
-    const city = profile.home.city.toLowerCase().replace(/\s+/g, "-");
-    fetch(`/api/opportunities?lumaCity=${encodeURIComponent(city)}`).then((r) => r.json()).then((j) => {
+    // The nearest Luma city page (Pune reads Mumbai's); with none near, the other listings only.
+    const slug = lumaSlugFor(profile.home);
+    fetch(`/api/opportunities?${slug ? `lumaCity=${encodeURIComponent(slug)}` : "connectors=devpost,devfolio,unstop"}`).then((r) => r.json()).then((j) => {
       if (off) return;
       setRaw(j.items ?? []); setWarnings(j.warnings ?? []);
     }).catch((e) => !off && setError(String(e)));

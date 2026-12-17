@@ -33,6 +33,7 @@ export function mapLuma(html: string): Opportunity[] {
 export async function fetchLuma(citySlug: string): Promise<Opportunity[]> {
   if (!/^[a-z-]{2,30}$/.test(citySlug)) return [];
   const r = await safeFetch(`https://luma.com/${citySlug}`, { maxBytes: 3_000_000 });
+  if (r.status === 404) return []; // no page for this city: no events, not an outage (an outage falls back to saved events)
   if (!r.ok) throw new Error(r.error ?? `HTTP ${r.status}`);
   if (new URL(r.finalUrl).pathname.startsWith("/discover")) return []; // no city page
   return mapLuma(r.body);

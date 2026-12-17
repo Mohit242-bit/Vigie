@@ -38,6 +38,11 @@ export function scoreAccount(a: Account, rubric: Rubric): Account {
 
 export const scoreAll = (accounts: Account[], rubric: Rubric) => accounts.map((a) => scoreAccount(a, rubric));
 export const NEEDS_YOU_MIN = 0.4;
+/**
+ * A company fits when its post matches two of the checklist's signals, or 40% of its weight. One post rarely shows more than
+ * two or three signals, so with a long checklist the 40% alone would leave almost nobody (measured on 209 posts, Dec 2026).
+ */
+export const fits = (a: Account) => !a.disqualifiedBy && (a.score >= NEEDS_YOU_MIN || a.matches.length >= 2);
 export function pickAccounts(scored: Account[], decided: Set<string>, max = 5): Account[] {
-  return scored.filter((a) => !a.disqualifiedBy && a.score >= NEEDS_YOU_MIN && !decided.has(a.id)).sort((x, y) => y.score - x.score || x.id.localeCompare(y.id)).slice(0, max);
+  return scored.filter((a) => fits(a) && !decided.has(a.id)).sort((x, y) => y.score - x.score || x.id.localeCompare(y.id)).slice(0, max);
 }

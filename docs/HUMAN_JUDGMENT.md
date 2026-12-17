@@ -6,6 +6,7 @@ Vigie is built so the founder keeps the decisions and the machine does the readi
 
 | Decision | Who decides | How the product supports it | Why it stays human |
 |---|---|---|---|
+| Who are my rivals? | **Founder** | The AI suggests up to six from the founder's profile; each website is checked and shown with what it shares with their product; the top three fill the boxes and the founder changes any before the scan | The founder knows who they lose deals to; a model only knows who is famous |
 | Is this rival change worth acting on? | **Founder** (Act / Keep watching / Ignore) | Verified quotes, archived before/after links, the raw diff on demand | Only the founder knows their strategy and appetite for risk |
 | Why did the rival do it? | **Founder** picks one of the explanations or writes their own | Explanations are labelled as hypotheses, and each lists the tripwires that would back or weaken it | A model can propose causes; it cannot know the rival's intent |
 | Which explanation do I lean towards before I have thought? | **Founder** | Explanations appear in a random order that stays the same for each card, and none is pre-selected: *Act on it* and *Keep watching* stay disabled until the founder picks one or writes their own. *Ignore* needs no stance and records no call | The first item in a list anchors people, and a default turns a suggestion into a decision |

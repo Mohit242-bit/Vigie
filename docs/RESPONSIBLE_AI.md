@@ -3,13 +3,14 @@
 ## Data used
 - **Public web pages** of companies the founder names (pricing, changelog, blog, careers), public job boards, public event listings, and the public monthly Hacker News hiring thread. Only company-level data is kept.
 - **The founder's own homepage**, when they paste its address on `/start`: Vigie's server reads that one public page to guess their name, one line, sector and customer (no AI call), returns the guess and keeps nothing. The founder checks every field before it is saved.
+- **The founder's approximate city**: our host (Vercel) adds it to each request from the IP address. Vigie shows it in the city field as a first guess for ranking events; the founder can change it, and only their browser keeps it.
 - **The founder's own profile**, typed or checked by them, stored in their browser (IndexedDB). Three fields (startup name, one-liner, ideal-customer text) are sent to a model provider with each analysis; nothing else about them is.
 - **The demo workspace is fictional**: two invented companies on reserved `.example` domains, simulated pages, a made-up founder. No real person or company is in it.
 - No third-party personal data: emails, phone numbers, @handles and named contacts are stripped from job posts before storage, and the authors of posts are never read.
 
 ## Risks and what we did about them
 
-- **Hallucinated evidence.** Quotes are string-matched against the page text; failures are shown as "not found on page". If no quote verifies, the model's explanations are discarded in favour of a standard library and the card is badged "Unverified". Models never produce URLs.
+- **Hallucinated evidence.** Quotes are string-matched against the page text; failures are shown as "not found on page". If no quote verifies, the model's explanations are discarded in favour of a standard library and the card is badged "Unverified". Models never produce links. One task names websites, suggesting rivals: it gives bare domains, and Vigie keeps one only if the site answers, is not parked, and names that company in its own title; a domain Vigie guessed instead (dougs.fr for the model's dougs.io) must also be in the same trade. The founder sees each one and can change it before anything is read.
 - **Over-trusting explanations.** The interface says "hypotheses, not facts"; each hypothesis carries disconfirming tripwires; at high confidence the card makes the founder argue the other side; the founder's own calibration is tracked.
 - **Silent filtering.** Triage fails *open* (anything the model skips is shown), and every drop is logged and reversible.
 - **Prompt injection from web pages.** Page text is wrapped as untrusted data, wrapper tags are stripped, and lines that read like instructions to an AI are withheld from the model. A page can still be wrong or misleading; the founder sees the original text and diff, not only the model's reading.
@@ -34,6 +35,7 @@
 - **Rules-only mode is deliberately plain**: a standard library of explanations, badged as such.
 - **Bias.** The ranking favours well-known events and companies with public job posts; early-stage rivals with few public pages are under-observed. Events are ranked for the founder's stated location and hour budget, which can hide good events elsewhere.
 - **The on-device model is small and its quality is not measured.** The lane is tested against a simulated Prompt API, and its detection was checked in a real Chrome 156, which reported the model unavailable on our laptop. A founder who turns it on should expect plainer answers; they pass the same schema and quote checks.
+- **Rival suggestions come from the model's own knowledge**, not a web search: they favour known companies, can miss a new or local rival, and can be out of date. Each website is checked before it is shown, and the founder changes any before the scan.
 - **Calibration needs data.** The score needs at least three settled calls and is noisy below about ten.
 - **A first scan sees only what a rival dates.** With no earlier reading, the first scan's change is what a rival's changelog (or blog) dates in the last 30 days. A rival that does not date its entries, or has no changelog, shows no change until the second scan; a price change made before the first scan is never shown as a change, only as the price on file.
 - **Not legal, financial or investment advice.** It reads public pages and reports changes.

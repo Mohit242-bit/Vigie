@@ -8,7 +8,7 @@ export const maxDuration = 60;
 
 const Provider = z.enum(PROVIDERS as [string, ...string[]]);
 const Body = z.object({
-  task: z.enum(["triage", "analyze", "icpRubric", "accountExtract", "opener", "oppExtract"]),
+  task: z.enum(["triage", "analyze", "icpRubric", "accountExtract", "opener", "oppExtract", "rivalSuggest"]),
   tier: z.enum(["cheap", "deep"]),
   input: z.unknown(),
   providerOrder: z.array(Provider).max(6).optional(),

@@ -7,7 +7,7 @@ export const CATEGORIES = ["pricing", "packaging", "feature", "positioning", "hi
 export const TRIPWIRE_TYPES = ["price_change", "plan_change", "job_signal", "keyword", "page_revert", "manual"] as const;
 export const OPP_KINDS = ["hackathon", "pitch_competition", "demo_day", "accelerator", "grant", "conference", "meetup", "competition", "other"] as const;
 
-export type Task = "triage" | "analyze" | "icpRubric" | "accountExtract" | "opener" | "oppExtract";
+export type Task = "triage" | "analyze" | "icpRubric" | "accountExtract" | "opener" | "oppExtract" | "rivalSuggest";
 export type Tier = "cheap" | "deep";
 
 // ---------- inputs ----------
@@ -34,13 +34,21 @@ export const AccountExtractInput = z.object({
 });
 export const OpenerInput = z.object({ oneLiner: z.string(), company: z.string(), evidence: z.array(z.string()).min(1).max(5) });
 export const OppExtractInput = z.object({ host: z.string(), fetchedAt: z.string(), today: z.string(), text: z.string() });
+export const RivalSuggestInput = z.object({
+  startupName: z.string().max(120), domain: z.string().max(200), oneLiner: z.string().max(400),
+  productDescription: z.string().max(600), sectorTags: z.array(z.string().max(40)).max(8), icpText: z.string().max(400),
+});
 
 export const INPUT_SCHEMAS = {
   triage: TriageInput, analyze: AnalyzeInput, icpRubric: IcpRubricInput,
-  accountExtract: AccountExtractInput, opener: OpenerInput, oppExtract: OppExtractInput,
+  accountExtract: AccountExtractInput, opener: OpenerInput, oppExtract: OppExtractInput, rivalSuggest: RivalSuggestInput,
 } as const;
 
 // ---------- outputs ----------
+/** Rivals named by the model. Every website is checked live (lib/start/rivalMatch.ts) before the founder sees it. */
+export const RivalSuggestOutput = z.object({
+  rivals: z.array(z.object({ name: cap(60), website: cap(200), overlap: cap(160) })).max(8),
+});
 export const TriageOutput = z.object({
   results: z.array(z.object({
     id: z.string().regex(/^C\d+$/),
@@ -100,7 +108,7 @@ export const OppExtractOutput = z.object({
 
 export const OUTPUT_SCHEMAS = {
   triage: TriageOutput, analyze: AnalyzeOutput, icpRubric: IcpRubricOutput,
-  accountExtract: AccountExtractOutput, opener: OpenerOutput, oppExtract: OppExtractOutput,
+  accountExtract: AccountExtractOutput, opener: OpenerOutput, oppExtract: OppExtractOutput, rivalSuggest: RivalSuggestOutput,
 } as const;
 
 export type TriageIn = z.infer<typeof TriageInput>;
@@ -115,4 +123,6 @@ export type IcpRubricOut = z.infer<typeof IcpRubricOutput>;
 export type AccountExtractOut = z.infer<typeof AccountExtractOutput>;
 export type OpenerOut = z.infer<typeof OpenerOutput>;
 export type OppExtractOut = z.infer<typeof OppExtractOutput>;
+export type RivalSuggestIn = z.infer<typeof RivalSuggestInput>;
+export type RivalSuggestOut = z.infer<typeof RivalSuggestOutput>;
 export type TripwireSpecT = z.infer<typeof TripwireSpec>;

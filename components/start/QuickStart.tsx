@@ -1,28 +1,45 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { activeWorkspace, getDB, setWorkspace } from "@/lib/db";
 import { DEFAULT_RUBRIC } from "@/lib/demo";
 import { newId } from "@/lib/ids";
 import { cleanDomain } from "@/lib/api";
 import { runRivalsScan } from "@/lib/run/scan";
-import { extractPricePoints } from "@/lib/engine/prices";
 import { rubricFromProfile } from "@/lib/customers/rubricFromProfile";
+import { callLLM } from "@/lib/llm/client";
+import type { RivalSuggestOut } from "@/lib/llm/schemas";
 import { Btn, Card } from "@/components/ui/bits";
 import type { FounderProfile, SourceType } from "@/lib/types";
 
-type Step = "site" | "you" | "rivals" | "scan" | "done";
+type Step = "site" | "you" | "rivals" | "scan";
 interface Disc { ok: boolean; domain: string; found: { type: SourceType; url: string }[]; ats: { kind: "greenhouse" | "lever" | "ashby"; slug: string; count: number }[]; error?: string }
 interface Row { domain: string; state: "finding" | "found" | "none" | "error" | "known"; pages?: string }
-interface RivalResult { name: string; pages: number; entries: { date: string; title: string }[]; prices: number; pricing: boolean }
-interface Result { seconds: number; read: number; need: number; filtered: number; rivals: RivalResult[] }
+interface Sugg { name: string; domain: string; overlap: string; title: string }
+interface IpGeo { city: string; region: string; countryCode: string; lat?: number; lon?: number }
+interface YouFields { startupName: string; oneLiner: string; productDescription: string; tags: string; icp: string }
 
 const STEPS = ["You", "Your rivals", "First scan"] as const;
 const field = "w-full rounded-xl border border-ink/[0.13] bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-soft/70 focus:border-brass-bright/60 focus:outline-none";
-const nameFromDomain = (d: string) => { const l = d.replace(/^www\./, "").split(".")[0]; return l.charAt(0).toUpperCase() + l.slice(1); };
+/** "app.ipaidthat.io" → "Ipaidthat", "acme.co.uk" → "Acme": the registered name, not a subdomain. */
+const nameFromDomain = (d: string) => {
+  const p = d.replace(/^www\./, "").split(".");
+  const l = p.length > 2 ? p[p.length - (/^(co|com|org|net|gov|ac)$/.test(p[p.length - 2]) ? 3 : 2)] : p[0];
+  return l.charAt(0).toUpperCase() + l.slice(1);
+};
 const ERR: Record<string, string> = { blocked_robots: "the site asks robots not to read it", private_address: "that address is not public", timeout: "it took too long to answer", too_large: "the page is too large" };
 const why = (e?: string) => (e && ERR[e]) ?? (e?.startsWith("http_") ? `it answered ${e.slice(5)}` : "it could not be read");
-const shortDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+/** Domain endings to try when a suggested rival's domain fails: the founder's own country ending, French if they write French. */
+function tldHints(domain: string, countryCode: string | undefined, text: string): string[] {
+  const out: string[] = [];
+  const tld = domain.split(".").pop() ?? "";
+  if (/^[a-z]{2}$/.test(tld) && !["io", "ai", "co", "so", "me", "tv", "gg", "ly", "sh", "to"].includes(tld)) out.push(tld);
+  if ((text.match(/\b(pour|les|des|votre|vos|avec|une|du|et)\b/gi)?.length ?? 0) >= 2) out.push("fr");
+  if (countryCode && /^[A-Z]{2}$/.test(countryCode)) out.push(countryCode === "GB" ? "co.uk" : countryCode.toLowerCase());
+  return [...new Set(out)].slice(0, 3);
+}
 
 /** The city in the browser's time zone ("Europe/Paris" → "Paris"): a first guess the founder can change. */
 function cityFromTimeZone(): string {
@@ -41,6 +58,7 @@ const Big = ({ children, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement>) 
 
 /** The front door for a real founder: your site, your rivals, then a first scan that already shows something real. */
 export function QuickStart() {
+  const router = useRouter();
   const [step, setStep] = useState<Step>("site");
   const [site, setSite] = useState("");
   const [f, setF] = useState({ startupName: "", oneLiner: "", productDescription: "", tags: "", icp: "", city: "", online: true });
@@ -49,8 +67,12 @@ export function QuickStart() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [err, setErr] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
   const [known, setKnown] = useState(false);
+  const [sugg, setSugg] = useState<Sugg[] | null>(null);
+  const [suggesting, setSuggesting] = useState(false);
+  const suggestKey = useRef("");
+  const ipGeo = useRef<IpGeo | null>(null);
+  const [cityFrom, setCityFrom] = useState<"tz" | "ip">("tz");
 
   useEffect(() => {
     // A real scan belongs in the founder's own workspace, never in the demo's.
@@ -60,10 +82,59 @@ export function QuickStart() {
       if (p) {
         setF({ startupName: p.startupName, oneLiner: p.oneLiner, productDescription: p.productDescription, tags: p.sectorTags.join(", "), icp: p.icpText, city: p.home.city, online: p.acceptOnline });
         setKnown(true);
-      } else setF((x) => ({ ...x, city: cityFromTimeZone() }));
-      if (q) { setSite(q); void readSite(q); } else if (p) setStep("rivals");
+        if (p.website) setSite(p.website);
+      } else {
+        const tz = cityFromTimeZone();
+        setF((x) => ({ ...x, city: tz }));
+        // A closer first guess from the connection (our host adds the city to each request); the founder can change it.
+        void fetch("/api/geo/here").then((r) => r.json()).then((g: IpGeo & { ok: boolean }) => {
+          if (!g.ok || !g.city) return;
+          ipGeo.current = g;
+          setF((x) => (x.city === tz ? { ...x, city: g.city } : x));
+          setCityFrom("ip");
+        }).catch(() => {});
+      }
+      if (q) { setSite(q); void readSite(q); }
+      else if (p) {
+        setStep("rivals");
+        void suggestRivals({ startupName: p.startupName, oneLiner: p.oneLiner, productDescription: p.productDescription, tags: p.sectorTags.join(", "), icp: p.icpText }, p.website ?? "");
+      }
     });
+    // Once, on arrival: the saved profile and ?site= decide where the founder starts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /**
+   * Asks the AI who the startup competes with, then has every website checked (it must answer and name that company)
+   * before anything is shown. Fills the empty rival boxes; the founder changes any before the scan.
+   */
+  async function suggestRivals(y: YouFields, domain: string) {
+    const key = JSON.stringify([y.startupName.trim(), y.oneLiner.trim(), y.tags.trim()]);
+    if (!y.startupName.trim() || !y.oneLiner.trim() || suggestKey.current === key) return;
+    suggestKey.current = key;
+    setSuggesting(true);
+    try {
+      const r = await callLLM<RivalSuggestOut>("rivalSuggest", "deep", {
+        startupName: y.startupName.trim().slice(0, 120), domain: domain.slice(0, 200), oneLiner: y.oneLiner.trim().slice(0, 400),
+        productDescription: (y.productDescription || y.oneLiner).trim().slice(0, 600),
+        sectorTags: y.tags.split(",").map((t) => t.trim().toLowerCase().slice(0, 40)).filter(Boolean).slice(0, 8),
+        icpText: (y.icp || y.oneLiner).trim().slice(0, 400),
+      });
+      if (suggestKey.current !== key) return;
+      const named = r.usedRules ? [] : r.data.rivals.filter((x) => x.name.trim() && x.website.trim()).slice(0, 6);
+      if (!named.length) { setSugg([]); return; }
+      const j = await (await fetch("/api/check-sites", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ own: domain || undefined, tlds: tldHints(domain, ipGeo.current?.countryCode, `${y.oneLiner} ${y.productDescription}`), context: `${y.oneLiner} ${y.tags}`.slice(0, 600), sites: named }),
+      })).json();
+      if (suggestKey.current !== key) return;
+      const tracked = new Set((await getDB().rivals.toArray()).map((x) => x.domain));
+      const ok: Sugg[] = ((j.sites ?? []) as (Sugg & { ok: boolean })[]).filter((s) => s.ok && !tracked.has(s.domain)).map(({ name, domain: d, overlap, title }) => ({ name, domain: d, overlap, title }));
+      setSugg(ok);
+      setRivals((cur) => (cur.every((x) => !x.trim()) && ok.length ? [0, 1, 2].map((i) => ok[i]?.domain ?? "") : cur));
+    } catch { if (suggestKey.current === key) setSugg([]); }
+    finally { if (suggestKey.current === key) setSuggesting(false); }
+  }
 
   async function readSite(raw: string) {
     const d = cleanDomain(raw);
@@ -71,8 +142,11 @@ export function QuickStart() {
     setErr(""); setBusy(true);
     try {
       const j = await (await fetch("/api/site", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ domain: d }) })).json();
-      if (j.ok) setF((x) => ({ ...x, startupName: j.profile.startupName, oneLiner: j.profile.oneLiner, productDescription: j.profile.productDescription, tags: j.profile.sectorTags.join(", "), icp: j.profile.icpText }));
-      else { setF((x) => ({ ...x, startupName: nameFromDomain(d), oneLiner: "", productDescription: "", icp: "" })); setErr(`Couldn't read ${d}: ${why(j.error)}. Fill in the rest below.`); }
+      if (j.ok) {
+        setF((x) => ({ ...x, startupName: j.profile.startupName, oneLiner: j.profile.oneLiner, productDescription: j.profile.productDescription, tags: j.profile.sectorTags.join(", "), icp: j.profile.icpText }));
+        // Who they compete with, worked out while they check their profile.
+        void suggestRivals({ startupName: j.profile.startupName, oneLiner: j.profile.oneLiner, productDescription: j.profile.productDescription, tags: j.profile.sectorTags.join(", "), icp: j.profile.icpText }, d);
+      } else { setF((x) => ({ ...x, startupName: nameFromDomain(d), oneLiner: "", productDescription: "", icp: "" })); setErr(`Couldn't read ${d}: ${why(j.error)}. Fill in the rest below.`); }
     } catch { setErr("Network error. Fill it in below instead."); }
     setBusy(false); setStep("you");
   }
@@ -82,7 +156,11 @@ export function QuickStart() {
     if (!f.city.trim()) return setErr("Add your home city: Vigie uses it to rank in-person events.");
     setErr(""); setBusy(true);
     try {
-      const j = await (await fetch(`/api/geo/resolve?q=${encodeURIComponent(f.city.trim())}`)).json();
+      const g = ipGeo.current;
+      const fromIp = g && g.lat != null && g.lon != null && g.city.toLowerCase() === f.city.trim().toLowerCase();
+      const j = fromIp
+        ? { ok: true, confidence: "city", city: g.city, state: g.region, countryCode: g.countryCode, lat: g.lat, lon: g.lon }
+        : await (await fetch(`/api/geo/resolve?q=${encodeURIComponent(f.city.trim())}`)).json();
       if (!(j.ok && j.confidence === "city" && j.lat != null)) { setErr(`Couldn't place "${f.city}". Try the nearest big city.`); return; }
       const db = getDB();
       const prev = await db.profile.get("me");
@@ -93,11 +171,13 @@ export function QuickStart() {
         home: { city: j.city, state: j.state ?? "", countryCode: j.countryCode, lat: j.lat, lon: j.lon },
         goalPreset: prev?.goalPreset ?? "find_customers", acceptOnline: f.online, monthlyEventHours: prev?.monthlyEventHours ?? 12,
         icpText: (f.icp || f.oneLiner).trim(), manualMinutesPerWeek: prev?.manualMinutesPerWeek ?? 150,
+        website: cleanDomain(site) ?? prev?.website,
       };
       await db.profile.put(p);
       if (!(await db.rubric.get("current"))) await db.rubric.put({ ...DEFAULT_RUBRIC, id: "current" });
       // The Customers checklist from the founder's own words, built while they type their rivals.
       void rubricFromProfile(db, p).catch(() => {});
+      void suggestRivals({ startupName: p.startupName, oneLiner: p.oneLiner, productDescription: p.productDescription, tags: f.tags, icp: f.icp }, p.website ?? "");
       setKnown(true); setStep("rivals");
     } catch { setErr("Network error. Try again."); }
     finally { setBusy(false); }
@@ -127,7 +207,7 @@ export function QuickStart() {
     for (const j of found) {
       if (!j || (!j.found.length && !j.ats.length)) continue;
       const id = newId("rv");
-      await db.rivals.add({ id, name: nameFromDomain(j.domain), domain: j.domain });
+      await db.rivals.add({ id, name: sugg?.find((x) => x.domain === j.domain)?.name ?? nameFromDomain(j.domain), domain: j.domain });
       for (const p of j.found) await db.sources.add({ id: newId("src"), rivalId: id, type: p.type, url: p.url, engine: "builtin", enabled: true, status: "ok" });
       for (const a of j.ats) await db.sources.add({ id: newId("src"), rivalId: id, type: "jobs", url: `https://${j.domain}/careers`, engine: "builtin", ats: { kind: a.kind, slug: a.slug }, enabled: true, status: "ok" });
     }
@@ -136,24 +216,10 @@ export function QuickStart() {
       return setErr("Vigie couldn't read a page on those sites. Try another rival, or the site's own domain (not a link shortener).");
     }
     try {
-      const run = await runRivalsScan((p) => setStatus(`${p.step}${p.detail ? " · " + p.detail.replace(/^https?:\/\//, "") : ""}`));
-      const all = await db.rivals.toArray();
-      const sources = await db.sources.toArray();
-      const changes = await db.changes.toArray();
-      const out: RivalResult[] = [];
-      for (const r of all.filter((x) => domains.includes(x.domain))) {
-        const mine = sources.filter((s) => s.rivalId === r.id);
-        const pricing = mine.find((s) => s.type === "pricing");
-        const snap = pricing ? (await db.snapshots.where("sourceId").equals(pricing.id).sortBy("fetchedAt")).pop() : undefined;
-        out.push({
-          name: r.name, pages: mine.length, pricing: !!pricing,
-          entries: changes.filter((c) => c.rivalId === r.id && c.basis === "dated_entries").flatMap((c) => c.entries ?? []),
-          prices: snap ? extractPricePoints(snap.lines).filter((p) => p.amount > 0).length : 0,
-        });
-      }
-      const filtered = changes.filter((c) => c.status === "rule_rejected" || c.status === "ai_rejected").length;
-      setResult({ seconds: Math.round((Date.now() - t0) / 1000), read: run.counters.read, need: run.counters.needYou, filtered, rivals: out });
-      setStep("done");
+      await runRivalsScan((p) => setStatus(`${p.step}${p.detail ? " · " + p.detail.replace(/^https?:\/\//, "") : ""}`));
+      // Straight to the results: the Brief opens on the market today, then what needs a call.
+      router.push(`/?first=${Math.round((Date.now() - t0) / 1000)}`);
+      return;
     } catch (e) {
       setStep("rivals"); setErr(e instanceof Error ? e.message : "The scan failed. Try again in a minute.");
     }
@@ -196,8 +262,8 @@ export function QuickStart() {
           </div>
           <ul className="mt-8 grid gap-3 text-[13.5px] leading-relaxed text-ink-soft sm:grid-cols-3">
             <li className="rounded-2xl border border-ink/[0.08] p-4"><span className="mb-1 block font-medium text-ink">1. Your profile</span>Read from your homepage, with no AI call. You check every field.</li>
-            <li className="rounded-2xl border border-ink/[0.08] p-4"><span className="mb-1 block font-medium text-ink">2. Your rivals</span>Vigie finds their pricing, changelog and careers pages by itself.</li>
-            <li className="rounded-2xl border border-ink/[0.08] p-4"><span className="mb-1 block font-medium text-ink">3. A first scan</span>What they shipped in the last 30 days, for you to call. Prices on file.</li>
+            <li className="rounded-2xl border border-ink/[0.08] p-4"><span className="mb-1 block font-medium text-ink">2. Your rivals</span>Suggested by the AI, each website checked. Vigie finds their pricing, changelog and careers pages.</li>
+            <li className="rounded-2xl border border-ink/[0.08] p-4"><span className="mb-1 block font-medium text-ink">3. Your market today</span>What rivals shipped this month and charge, events near you, companies hiring that fit.</li>
           </ul>
         </form>
       )}
@@ -213,7 +279,7 @@ export function QuickStart() {
             <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">What it does, for whom</span><textarea rows={2} className={field} value={f.oneLiner} onChange={(e) => setF({ ...f, oneLiner: e.target.value })} placeholder="e.g. AI code review for small engineering teams" /></label>
             <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Your ideal customer</span><input className={field} value={f.icp} onChange={(e) => setF({ ...f, icp: e.target.value })} placeholder="e.g. Seed-stage software teams of 5 to 50 engineers" /><span className="mt-1.5 block text-[12.5px] text-ink-soft">Customers uses it to find companies hiring for the problem you solve. Leave it empty to use the line above.</span></label>
             <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Home city</span><input className={field} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} placeholder="e.g. Paris" /><span className="mt-1.5 block text-[12.5px] text-ink-soft">Guessed from your time zone. For distances to in-person events.</span></label>
+              <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Home city</span><input className={field} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} placeholder="e.g. Paris" /><span className="mt-1.5 block text-[12.5px] text-ink-soft">{cityFrom === "ip" ? "Guessed from your connection" : "Guessed from your time zone"}. For events near you, like places to pitch.</span></label>
               <label className="mb-7 flex items-center gap-2.5 text-[14px] text-ink"><input type="checkbox" className="h-4 w-4" checked={f.online} onChange={(e) => setF({ ...f, online: e.target.checked })} /> Online events too</label>
             </div>
             {err && <p role="alert" className="text-[14px] text-coral">{err}</p>}
@@ -230,16 +296,37 @@ export function QuickStart() {
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void scanMarket(); }} data-testid="start-rivals">
             <div>
               <p className="text-[16px] font-medium text-ink">Who do you compete with?</p>
-              <p className="mt-1 text-[14px] text-ink-soft">Up to three websites. Vigie looks for their pricing, changelog and careers pages and reads them now.</p>
+              <p className="mt-1 text-[14px] text-ink-soft">
+                {sugg?.length ? "Suggested by the AI from your site, and each website checked: it answers and names that company. Change any." : "Up to three websites. Vigie looks for their pricing, changelog and careers pages and reads them now."}
+              </p>
             </div>
-            {rivals.map((r, i) => (
-              <label key={i} className="flex items-center gap-3">
-                <span className="w-5 shrink-0 text-right font-mono text-[12px] text-ink-soft">{i + 1}</span>
-                <input className={field} value={r} inputMode="url" spellCheck={false} autoFocus={i === 0} aria-label={`Rival ${i + 1} website`}
-                  onChange={(e) => setRivals(rivals.map((x, k) => (k === i ? e.target.value : x)))} placeholder={["e.g. linear.app", "e.g. notion.com", "optional"][i]} />
-              </label>
-            ))}
-            {rivals.every((r) => !r.trim()) && (
+            {suggesting && rivals.every((r) => !r.trim()) && (
+              <p className="flex items-center gap-2.5 text-[13.5px] text-ink-soft" data-testid="start-suggesting"><span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-brass-bright" />Finding {f.startupName ? `${f.startupName}'s` : "your"} rivals and checking their websites…</p>
+            )}
+            {rivals.map((r, i) => {
+              const s = sugg?.find((x) => x.domain === cleanDomain(r));
+              return (
+                <div key={i} className="flex items-start gap-3">
+                  <span className="w-5 shrink-0 pt-3 text-right font-mono text-[12px] text-ink-soft">{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <input className={field} value={r} inputMode="url" spellCheck={false} autoFocus={i === 0 && !sugg?.length} aria-label={`Rival ${i + 1} website`}
+                      onChange={(e) => setRivals(rivals.map((x, k) => (k === i ? e.target.value : x)))} placeholder={["e.g. linear.app", "e.g. notion.com", "optional"][i]} />
+                    {s && <p className="mt-1 px-1 text-[12.5px] leading-snug text-ink-soft" title={s.title ? `Their site: ${s.title}` : undefined}><span className="text-ink">{s.name}</span> · {s.overlap}</p>}
+                  </div>
+                </div>
+              );
+            })}
+            {(() => {
+              const spare = (sugg ?? []).filter((x) => !rivals.some((r) => cleanDomain(r) === x.domain)).slice(0, 3);
+              if (!spare.length) return null;
+              const put = (d: string) => { const i = rivals.findIndex((r) => !r.trim()); setRivals(rivals.map((x, k) => (k === (i >= 0 ? i : rivals.length - 1) ? d : x))); };
+              return (
+                <p className="flex flex-wrap items-center gap-2 pl-8 text-[13px] text-ink-soft">Also suggested:
+                  {spare.map((x) => <button key={x.domain} type="button" onClick={() => put(x.domain)} className="rounded-full border border-ink/[0.14] px-2.5 py-1 text-ink transition-colors hover:border-ink/30" title={x.overlap}>+ {x.name}</button>)}
+                </p>
+              );
+            })()}
+            {!suggesting && rivals.every((r) => !r.trim()) && (
               <p className="text-[13px] text-ink-soft">Just trying it? <button type="button" data-testid="start-example" className="underline underline-offset-4 hover:text-ink" onClick={() => { setErr(""); setRivals(["linear.app", "notion.com", ""]); }}>Use Linear and Notion</button>: both date their changelogs, so the first scan has something to show.</p>
             )}
             {err && <p role="alert" className="text-[14px] text-coral">{err}</p>}
@@ -267,39 +354,10 @@ export function QuickStart() {
             ))}
           </ul>
           <p className="mt-4 min-h-[1.25rem] text-[13px] text-ink-soft"><span className="scan-bar mr-2 inline-block h-1 w-16 overflow-hidden rounded-full bg-ink/10 align-middle" />{status}</p>
-          <p className="mt-2 text-[12.5px] text-ink-soft">Real pages, read now: this takes 20 to 60 seconds. Only what changed reaches the AI.</p>
+          <p className="mt-2 text-[12.5px] text-ink-soft">Real pages, read now: this takes 20 to 60 seconds. Your brief opens when it is done, with events near you and companies that fit.</p>
         </Card>
       )}
 
-      {step === "done" && result && (
-        <div data-testid="start-done">
-          <Card className="border-kelp/30">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-kelp">First scan done · {result.seconds} s</p>
-            <p className="font-display mt-2 text-[2rem] leading-tight text-ink">
-              {result.need > 0 ? `${result.need} ${result.need === 1 ? "change needs" : "changes need"} your call.` : "Nothing needs your call yet."}
-            </p>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-ink-soft">
-              Read {result.read} live {result.read === 1 ? "page" : "pages"}.{result.filtered > 0 ? ` ${result.filtered} ${result.filtered === 1 ? "change was" : "changes were"} filtered out, each with its reason in the Decision log.` : ""}
-            </p>
-            <ul className="mt-5 divide-y divide-ink/[0.07] border-y border-ink/[0.07]">
-              {result.rivals.map((r) => (
-                <li key={r.name} className="py-3.5">
-                  <p className="text-[15px] font-medium text-ink">{r.name} <span className="font-mono text-[12px] font-normal text-ink-soft">· {r.pages} {r.pages === 1 ? "page" : "pages"} watched</span></p>
-                  <p className="mt-1 text-[13.5px] leading-relaxed text-ink-soft">
-                    {r.entries.length ? <>Shipped lately: {r.entries.slice(0, 3).map((e) => `${e.title || "an update"} (${shortDate(e.date)})`).join(" · ")}{r.entries.length > 3 ? ` and ${r.entries.length - 3} more` : ""}.</> : "No dated changelog entries in the last 30 days."}
-                    {" "}{r.pricing ? (r.prices ? `${r.prices} prices on file from its pricing page.` : "Its pricing page shows no readable prices.") : "No pricing page found."}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link href="/" className="group inline-flex h-12 items-center gap-2 rounded-full bg-lamp px-6 text-[15px] font-semibold text-night">Open my brief <Arrow /></Link>
-              <Link href="/rivals" className="text-[14px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">See each rival</Link>
-            </div>
-          </Card>
-          <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">From next week, Vigie compares each whole page with this scan, so price changes and new plans show up too. Events and Customers are already filled in from your profile.</p>
-        </div>
-      )}
     </div>
   );
 }

@@ -18,6 +18,8 @@ export interface FounderProfile {
   icpText: string;
   /** The founder's own estimate of the weekly manual work Vigie replaces (rivals, events, leads), in minutes. */
   manualMinutesPerWeek?: number;
+  /** Their own website, when they gave it on the start page. */
+  website?: string;
 }
 export type GoalPreset = "raise_money" | "find_customers" | "learn_network" | "build_credibility";
 

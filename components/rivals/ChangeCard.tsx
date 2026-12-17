@@ -76,8 +76,8 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
       {unverified && <Badge tone="amber">Unverified: no quote could be matched to the page</Badge>}
       {c.basis === "dated_entries" && (
         <span className="basis-full text-[12px] leading-snug text-ink-soft" data-testid="first-look">
-          First scan: what their {c.sourceType === "blog" ? "blog" : "changelog"} dates since {new Date(c.fromAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-          {c.entries?.length ? ` (${c.entries.length} ${c.entries.length === 1 ? "entry" : "entries"}, newest ${new Date(c.entries.map((e) => e.date).sort().pop() + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" })})` : ""}. From the next scan on, Vigie compares the whole page.
+          Shipped in the last 30 days, from their {c.sourceType === "blog" ? "blog" : "changelog"}
+          {c.entries?.length ? ` (${c.entries.length} ${c.entries.length === 1 ? "entry" : "entries"}, newest ${new Date(c.entries.map((e) => e.date).sort().pop() + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" })})` : ""}.
         </span>
       )}
     </div>
