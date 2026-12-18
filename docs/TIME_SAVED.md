@@ -23,6 +23,18 @@ Assumptions: the founder already knows which rivals and pages matter; reading sp
 - **Live rival scan.** A scan of 5 real pages finished in about 20 seconds with no AI keys (rules only) and produced one verified price-change card from a real page.
 - **Spend.** The recorded demo story cost 12 AI calls and about 17.6K tokens once, and nothing afterwards (see `docs/AI_DISCLOSURE.md`). The card "What the AI cost" on the Brief compares a workspace's usage with sending every page whole to a large model.
 
+## What reading the pages alone would take (computed, 18 Dec 2026)
+
+This is **not a stopwatch run**; it is arithmetic on real pages we already measured. On 16 Dec 2026 `npm run pages:measure` fetched 16 real public pricing pages (`data/evals/page-sizes.json`). The median page is 13,417 characters of text. At about 5.7 characters per English word (our conversion) that is roughly **2,350 words** a page.
+
+| Pages read | Words | Pure reading time at 238 words a minute (a commonly cited average for silent reading of non-fiction) |
+|---|---|---|
+| 1 page | ~2,350 | about 10 min |
+| 12 pages (3 rivals, 4 pages each) | ~28,000 | about **2 h** |
+| 15 pages (5 rivals, 3 pages each) | ~35,000 | about **2.5 h** |
+
+What it shows: reading every word of 12 to 15 such pages takes about as long as our whole 2.5 to 3 hour manual estimate, before any comparing or note-taking. A founder who really does the pass in 36 to 60 minutes is therefore skimming, and would miss changes. What it does not show: how long Vigie takes a human end to end, how long a particular founder takes, or that every page is as long as a pricing page (changelogs and careers pages may be shorter). The honest claim stays "estimate, with a computed reading-time lower bound for a full read". Vigie's own side is measured: a first scan took 17, 24 and 76 seconds on real sites on 18 Dec, an unchanged page costs nothing, and the in-app card measures the founder's active time.
+
 ## Measured in the app, for every founder
 The Brief now measures Vigie's side of the comparison instead of estimating it. It counts **active time in Vigie**: the tab is visible and there was a click, key press or scroll in the last 90 seconds, and gaps over 15 seconds (a sleeping laptop, a throttled background tab) are not counted. It adds this up per ISO week, in this browser only, and nothing is sent anywhere (`lib/activeTime.ts`, tested in `tests/active-time.test.ts`).
 
