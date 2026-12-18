@@ -31,6 +31,7 @@ Tested on real sites on 2026-12-17: for Plane the AI suggested ClickUp, Notion a
 - **Hosted:** https://vigie-nu-six.vercel.app (Vercel Hobby, free plan). A first visit opens the story page (also at `/welcome`): try the human checkpoint on a real card, then click *Open the demo*: no key, no sign-up, no AI quota.
 - **Your own market:** https://vigie-nu-six.vercel.app/start (see above).
 - **The storm drill:** https://vigie-nu-six.vercel.app/proof. Try to fool Vigie: make up a quote, pull the plug on the AI, hide an instruction in a rival's page, replay the eight-week story through the engine. It runs the app's own code in your browser, with no AI call.
+- **Demo video (2:54):** https://youtu.be/SAxTrnu3V3Q: the drawn pitch, then a live run on a real startup including the human checkpoint.
 - **The film:** https://vigie-nu-six.vercel.app/film, 2:52, drawn in SVG code with captions (`?board=1` shows the storyboard, `?t=90` any moment).
 - **In your browser, nothing to install:** open the repository in GitHub Codespaces (https://codespaces.new/Mohit242-bit/Vigie). It uses the free monthly allowance of your own GitHub account; `npm run dev` starts by itself and port 3000 opens.
 - **Locally:** see *Run it* below.

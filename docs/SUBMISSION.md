@@ -50,6 +50,8 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] Afterwards: keep the app up until winners are announced (week of 11 Jan 2027); judges may ask for a live demo, so keep the hosted link and your Groq key working.
 
 ## 5. Video (2:54): a drawn pitch, then a real run
+Published: https://youtu.be/SAxTrnu3V3Q (public, 2:54, checked logged out on 18 Dec).
+
 The rules ask for a video of 3 minutes at most that shows **a complete run of the agent, including the human checkpoint**. The video has three parts: the problem and the product, drawn in code; then the real product, live; then the address.
 
 | Time | Picture | What it covers |
