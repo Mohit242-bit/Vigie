@@ -35,7 +35,7 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] Teammate: registered on Devpost for this challenge, **added in Manage Team**, eligible (student, 18+, not on another team), and agrees to be listed. Agree on how a prize would be split.
 - [ ] Groq key on the **Free plan**; `.env.local` locally, the host's environment settings in production. Optional second provider (OpenRouter `:free` key or GitHub Models token) for redundancy. Gemini only after you understand Google's recent notice.
 - [ ] `npm run ai:probe` shows your lanes; `npm run bake:demo` has been run (the cache in the repo is already baked from real Groq answers; re-run only after changing a prompt or the story).
-- [x] `npm test && npm run typecheck && npm run lint` pass (361 tests in 35 files, 2026-12-17); `NEXT_STANDALONE=0 npm run build` passes; `npm run eval` results are in `docs/EVALS.md`.
+- [x] `npm test && npm run typecheck && npm run lint` pass (408 tests in 43 files, 2026-12-18); `NEXT_STANDALONE=0 npm run build` passes; `npm run eval` results are in `docs/EVALS.md`.
 - [x] Public repository https://github.com/Mohit242-bit/Vigie (MIT), `npm run check:secrets` passes, no `.env*` tracked, CI green.
 - [x] README links, the deployed URL and the user agent in `.env.example` point at the real repository and site.
 - [x] Deployed on Vercel Hobby: https://vigie-nu-six.vercel.app (Groq free key, Gemini off, daily budgets set); `npm run smoke` passes against it with one real AI call.
@@ -44,23 +44,22 @@ Only the **runtime models** are restricted. A host, a domain and monitoring are 
 - [ ] Optional: in Chrome 148+ on a capable desktop, Settings → *On-device AI* → download the model, choose *First*, run a scan, and note what you see (our laptop reports the model unavailable, so the lane has not answered on real hardware yet).
 - [ ] Optional: `replay:fetch` and `replay:build` from your own connection **only if** the Internet Archive accepts it later. Never route around its block. Without it `/replay` points to the demo story.
 - [ ] Stopwatch test (10 minutes, ideally your teammate cold) and add the numbers to `docs/TIME_SAVED.md`.
-- [ ] Make the video (section 5: film scenes plus real footage of the demo), upload to YouTube or Vimeo (unlisted is fine), test the link while logged out.
+- [ ] Upload the video (section 5) to YouTube or Vimeo (unlisted is fine) and test the link while logged out.
 - [ ] Fill the Devpost page (section 6), paste the repo and demo links, add the architecture image, press **Submit** **by 19:30 IST on 18 Dec**.
 - [ ] After judging: rotate the Groq key in the Groq console and update it in Vercel's environment settings.
 - [ ] Afterwards: keep the app up until winners are announced (week of 11 Jan 2027); judges may ask for a live demo, so keep the hosted link and your Groq key working.
 
-## 5. Video (under 3:00): the film frames a real run
-The rules ask for a video that shows **a complete run of the agent, including the human checkpoint**. Since 17 Dec the hosted site runs on real rivals in about a minute (`/start`), so the video leads with that live run; the simulated weeks show what only time can (tripwires settling calls). A cartoon alone is not a run of the agent, so the submitted video mixes the two: scenes from the film (`/film`, drawn in SVG code, captions burned in) around real footage of the hosted demo. Capture the footage from the hosted site (a scripted browser recording works; no face or voice needed) and set it inside the film's cartoon browser window, so the look stays one piece. The film's own checkpoint and tripwire scenes stay on the website; in the video the real app replaces them.
+## 5. Video (2:54): a drawn pitch, then a real run
+The rules ask for a video of 3 minutes at most that shows **a complete run of the agent, including the human checkpoint**. The video has three parts: the problem and the product, drawn in code; then the real product, live; then the address.
 
-| Time | Picture | Caption |
+| Time | Picture | What it covers |
 |---|---|---|
-| 0:00–0:15 | Film, scene 1 (*The weekly scan*), cut to 15 s: tabs pile up on the founder's desk | By our estimate, two and a half hours of tabs a week. So it gets skipped. |
-| 0:15–0:55 | **Live run on real rivals**: on the home page type a website (e.g. plane.so) → the profile filled in from the site, the city from the connection → the AI's suggested rivals, each website checked (ClickUp, Notion, Asana) → *Scan my market* → the Brief opens on **Your market today**: rival moves this month, events near you, companies hiring that fit | Paste your site. Vigie finds your rivals, reads their pages now, and shows your market today. |
-| 0:55–1:35 | **The human checkpoint, live**: the Linear Documents card shows only the changed lines; tap a **gut call**; the AI's read appears with both quotes marked as found on the page; explanations shuffled, none picked; pick one; 85%; the devil's advocate; *Lower to 70%*; the toast | Your gut first. The model proposes; you decide. At 80% or more, Vigie argues the other side first. |
-| 1:35–1:50 | **Live**: the Rivals page, Linear's and Notion's cards: prices with the line each came from, recent moves, open roles; *Copy as Markdown* | Every price comes from a line on their own page. |
-| 1:50–2:15 | **The demo story**, sped up: *Play week* to week 5; a tripwire fires and settles the call; the *You vs. the AI* score | Weeks later, evidence settles the call, not memory. (Simulated weeks: real ones take a month.) |
-| 2:15–2:30 | **The storm drill** (`/proof`): *A made-up price* thrown out; *Pull the plug* rebuilds the card with 0 AI calls | Don't trust us: try to fool it. |
-| 2:30–2:50 | Film, scenes 6 and 7, cut: the numbers, the ship sails on, the link | 13 of 13 changes that matter, caught. Free models only. Vigie does the reading. You make the calls. |
+| 0:00–0:03 | The home page, exactly as a visitor first sees it | Every Monday, a founder should know three things |
+| 0:03–1:54 | **The pitch, drawn in SVG code** (`/film/pitch`; any frame: `/film/pitch?t=<seconds>`): the founder's pile of tabs and the price rise that sails past; what AI tools hand you today (a confident verdict, a quote nobody checked); Vigie and its three lenses; the first look (website → profile → AI-suggested rivals, each site opened, a made-up one dropped → *Your market today*); the weekly funnel (plain code, a small free model, a bigger free model, every quote checked); the human checkpoint (shuffled explanations, how sure you are, the other side at 85%, the logged call); tripwires; the evaluation numbers; free models and the fallbacks; data that stays in the browser | The problem, then what Vigie does about each part of it, and which AI does what |
+| 1:54–2:50 | **Live run on the hosted site**, recorded by a scripted browser: plane.so → the profile read from its homepage, the city set to Paris → ClickUp, Notion and Asana suggested and each site checked → the scan (waiting sped up; a clock on screen shows real time) → *Your market today* 41 seconds after the start → a ClickUp card: the gut call, the explanations with their quotes found on the page, one picked, 75%, *Keep watching*, logged | The real thing: a complete run, including the human checkpoint |
+| 2:50–2:54 | The film's closing card, with the address | Vigie. The lookout spots. You steer. |
+
+The voice-over is synthetic: Kokoro (open weights, Apache-2.0), voice `af_heart`, run locally; no real person's voice is used or imitated. Captions are burned in. The music is synthesised in code (a few sine chords), with no samples. Only waiting is sped up, and the clock always shows real time.
 
 Still frames for the thumbnail or the project page: `/film?t=<seconds>&chrome=0`; the storyboard is `/film?board=1`.
 
@@ -72,7 +71,7 @@ Tagline; **Problem**; **What it does** (three lenses, human checkpoint first); *
 |---|---|
 | Business value and time saved (25) | `docs/TIME_SAVED.md`; the *Time saved* card measures active time against the founder's own estimate; the hour-budget warning |
 | Human judgment by design (20) | `docs/HUMAN_JUDGMENT.md` (with the research behind each choice); a one-tap gut call before the AI's read, the *You vs. the AI* score settled by tripwires; shuffled explanations with no default, devil's advocate, tripwires, calibration, the *How you used the AI* card, Decision log; the story page (`/welcome`) lets a judge try the checkpoint on a real recorded card in one minute |
-| Agent design and reliability (20) | `docs/EVALS.md` (13 of 13 material changes, 15 of 15 cards with a verified quote, injection ignored; against one big prompt, and on real pricing pages); `docs/RELIABILITY.md`; the storm drill (`/proof`), where a judge tries to fool it; 361 tests including chaos and load; smoke test against the live site; cloud → wait → on-device → rules |
+| Agent design and reliability (20) | `docs/EVALS.md` (13 of 13 material changes, 15 of 15 cards with a verified quote, injection ignored; against one big prompt, and on real pricing pages); `docs/RELIABILITY.md`; the storm drill (`/proof`), where a judge tries to fool it; 408 tests including chaos and load; smoke test against the live site; cloud → wait → on-device → rules |
 | Frugality and accessibility (15) | Free tiers only; recorded demo (0 quota); *What the AI cost* card with tokens, Wh and CO₂e (EcoLogits method); the AFNOR Spec 2314 checklist in `docs/RESPONSIBLE_AI.md`; on-device mode with no quota |
 | User experience (10) | The front door: type your website and your rivals', see real cards in about a minute (`/start`); the story page and the film, the three-minute path on the Brief, the capacity pill, plain-language states |
 | Documentation and responsible AI (10) | This folder, with limits stated plainly |

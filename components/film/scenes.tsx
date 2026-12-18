@@ -12,7 +12,7 @@ export interface Scene { id: string; title: string; dur: number; captions: Capti
 const W = 1920, H = 1080;
 
 /** A chapter label in the corner of each scene. */
-function Chapter({ t, title }: { t: number; title: string }) {
+export function Chapter({ t, title }: { t: number; title: string }) {
   return (
     <g opacity={fade(t, 0.4)} transform="translate(70 92)">
       <text fontSize={34} fontWeight={600} fill={C.inkSoft} style={SERIF}>{title}</text>
@@ -20,7 +20,7 @@ function Chapter({ t, title }: { t: number; title: string }) {
   );
 }
 
-function Paper({ grid = true }: { grid?: boolean }) {
+export function Paper({ grid = true }: { grid?: boolean }) {
   return (
     <g>
       <rect x={0} y={0} width={W} height={H} fill={C.paper} />
@@ -31,7 +31,7 @@ function Paper({ grid = true }: { grid?: boolean }) {
 }
 
 /** Text that types itself on (hand-written notes). */
-function typed(text: string, t: number, t0: number, cps = 24) {
+export function typed(text: string, t: number, t0: number, cps = 24) {
   const n = Math.max(0, Math.floor((t - t0) * cps));
   return text.slice(0, n);
 }

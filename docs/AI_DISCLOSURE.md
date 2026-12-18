@@ -3,6 +3,8 @@
 ## Built with AI assistance (build time only)
 Vigie's code, tests and documentation, the story page and the film (drawn in SVG code) were written with **Claude Code** (Anthropic's Claude models: Opus 5.5 and Sonnet 5.5), working from a human-approved plan. The builder used a paid Claude subscription for this. That is allowed for building and must be declared; it is **not** part of the running product and nothing at runtime depends on it. A human directed the work, ran the checks and reviews every claim in the submission.
 
+The demo video's voice-over is synthetic: **Kokoro** (open-weight text to speech, Apache-2.0), voice `af_heart`, run on the builder's machine; its script was drafted with Claude Code and checked by the builder. No real person's voice is used or imitated. The video's music is synthesised in code.
+
 *If you also used GitHub Copilot or another assistant while building, add it here.*
 
 ## AI inside the product (runtime): free tiers and open-weight models only
