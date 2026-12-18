@@ -60,7 +60,7 @@ export function ScanPanel() {
               : sources ? `${sources} public ${sources === 1 ? "page" : "pages"}, read once a week. Only what changed reaches the AI.` : "Paste a rival's website: Vigie finds its pricing, changelog and careers pages and shows what it shipped in the last 30 days."}
           </p>
           {demo && (
-            <div className="mt-4 flex gap-1.5" aria-label={`${week} of ${DEMO_WEEKS} weeks played`}>
+            <div className="mt-4 flex gap-1.5" role="img" aria-label={`${week} of ${DEMO_WEEKS} weeks played`}>
               {Array.from({ length: DEMO_WEEKS }, (_, i) => (
                 <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i < week ? "bg-brass-bright" : i === week && !finished ? "bg-brass-bright/35" : "bg-ink/[0.1]"}`} />
               ))}

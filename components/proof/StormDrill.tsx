@@ -112,10 +112,10 @@ function LieDetector() {
         <figcaption className="flex items-center gap-2 border-b border-ink/[0.08] px-3 py-2 font-mono text-[11px] text-ink-soft">
           <span aria-hidden className="h-2 w-2 rounded-full bg-ink/20" />brightloom-code.example/pricing · week 2 · fictional
         </figcaption>
-        <ol className="max-h-72 overflow-auto p-2 font-mono text-[12px] leading-relaxed">
+        <ol tabIndex={0} aria-label="Drill log" className="max-h-72 overflow-auto p-2 font-mono text-[12px] leading-relaxed">
           {page.map((l, i) => (
             <li key={i} className={`flex gap-2 rounded px-1.5 py-0.5 transition-colors ${r.at.includes(i) ? "bg-emerald-100 text-ink" : "text-ink-soft"}`}>
-              <span aria-hidden className="w-5 shrink-0 text-right text-ink/30">{i + 1}</span><span className="min-w-0 break-words">{l}</span>
+              <span aria-hidden className="w-5 shrink-0 text-right text-ink/60">{i + 1}</span><span className="min-w-0 break-words">{l}</span>
             </li>
           ))}
         </ol>

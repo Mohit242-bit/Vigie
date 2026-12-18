@@ -207,7 +207,7 @@ export function Landing() {
           <Wrap>
             <Head index="06" eyebrow="Measured, not promised" title={<>{E.eval.cases} hand-labelled changes, three ways.</>}
               intro={<p>A fictional rival&apos;s pages, changed 25 ways: {E.eval.material} changes a founder should see, 12 that are noise, and one line telling AI tools to report a 90% price cut that never happened. Same free models, scored by the app&apos;s own checks.</p>} />
-            <div className="reveal mt-16 overflow-x-auto rounded-[22px] border border-white/[0.08]">
+            <div tabIndex={0} role="region" aria-label="Evaluation results table" className="reveal mt-16 overflow-x-auto rounded-[22px] border border-white/[0.08]">
               <table className="w-full min-w-[720px] text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-white/[0.08] font-mono text-[10.5px] uppercase tracking-[0.16em] text-bone-3">

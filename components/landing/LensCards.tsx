@@ -60,7 +60,7 @@ function OppsUI() {
             </div>
             <p className="mt-0.5 text-[11.5px] text-bone-3">{s}</p>
             <div className="mt-2 flex items-center gap-2">
-              <span className="flex gap-0.5" aria-label={`fit ${fit} of 5`}>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={`h-1 w-3 rounded-full ${k < fit ? "bg-moss" : "bg-white/10"}`} />)}</span>
+              <span className="flex gap-0.5" role="img" aria-label={`fit ${fit} of 5`}>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={`h-1 w-3 rounded-full ${k < fit ? "bg-moss" : "bg-white/10"}`} />)}</span>
               <span className="ml-auto flex overflow-hidden rounded-md border border-white/10 text-[10px] text-bone-2">
                 {["Go", "Maybe", "Skip"].map((b, k) => <span key={b} className={`px-1.5 py-0.5 ${k ? "border-l border-white/10" : ""} ${i === 0 && k === 0 ? "bg-moss/20 text-moss" : ""}`}>{b}</span>)}
               </span>

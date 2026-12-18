@@ -52,7 +52,7 @@ export default function Rivals() {
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState("");
   if (profile === undefined) return null;
-  if (!profile) return <Empty>Set up your startup first: paste your website and Vigie fills it in. <Link className="underline" href="/start">Scan your market</Link></Empty>;
+  if (!profile) return <><h1 className="sr-only">Rivals</h1><Empty>Set up your startup first: paste your website and Vigie fills it in. <Link className="underline" href="/start">Scan your market</Link></Empty></>;
 
   async function discover() {
     const d = cleanDomain(domain);

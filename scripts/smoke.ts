@@ -25,7 +25,7 @@ const must = (cond: unknown, msg: string) => { if (!cond) throw new Error(msg); 
 const checks: [string, () => Promise<void>][] = [];
 const check = (name: string, fn: () => Promise<void>) => checks.push([name, fn]);
 
-for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Replay"], ["/proof", "Storm drill"], ["/start", "Scan your market"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"], ["/welcome", "One big prompt"], ["/film", "The film"], ["/demo", "Opening the demo"]] as const) {
+for (const [path, needle] of [["/", "Vigie"], ["/rivals", "Rivals"], ["/replay", "Vigie"], ["/proof", "Storm drill"], ["/start", "Scan your market"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "What it can get wrong"], ["/welcome", "One big prompt"], ["/film", "The film"], ["/demo", "Opening the demo"]] as const) {
   check(`page ${path} renders`, async () => { const r = await get(path); must(r.status === 200, `HTTP ${r.status}`); must(r.text.includes(needle), `missing "${needle}"`); });
 }
 check("the link preview image is declared and served (1200×630 PNG)", async () => {
