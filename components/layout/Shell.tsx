@@ -10,7 +10,7 @@ import { Toaster } from "@/components/ui/toast";
 import { useActiveTimeTracker } from "@/lib/useActiveTime";
 import { useProfile } from "@/lib/useProfile";
 
-const NAV = [["/", "Brief"], ["/rivals", "Rivals"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "About"]] as const;
+const NAV = [["/welcome", "Home"], ["/", "Brief"], ["/rivals", "Rivals"], ["/opportunities", "Opportunities"], ["/customers", "Customers"], ["/log", "Decision log"], ["/settings", "Settings"], ["/about", "About"]] as const;
 const REPO = "https://github.com/Mohit242-bit/Vigie";
 
 /** The phone tab bar: the five places a founder goes each week, one thumb away. */
@@ -52,9 +52,9 @@ function Framed({ path, children }: { path: string; children: React.ReactNode })
           <nav aria-label="Main" className="-mx-1 hidden gap-0.5 text-[13.5px] md:flex">
             {NAV.map(([href, label]) => (
               <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
-                className={path === href
+                className={`${href === "/welcome" ? "hidden lg:block " : ""}${path === href
                   ? "rounded-full bg-ink/[0.08] px-3 py-1.5 font-medium text-ink"
-                  : "rounded-full px-3 py-1.5 text-ink-soft transition-colors duration-200 hover:bg-ink/[0.05] hover:text-ink"}>{label}</Link>
+                  : "rounded-full px-3 py-1.5 text-ink-soft transition-colors duration-200 hover:bg-ink/[0.05] hover:text-ink"}`}>{label}</Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
@@ -85,7 +85,7 @@ function Framed({ path, children }: { path: string; children: React.ReactNode })
           <nav aria-label="More" className="ml-auto flex flex-wrap gap-x-4 gap-y-1">
             <Link className="underline-offset-4 hover:text-ink hover:underline md:hidden" href="/about">About</Link>
             <Link className="underline-offset-4 hover:text-ink hover:underline" href="/proof">Storm drill</Link>
-            <Link className="underline-offset-4 hover:text-ink hover:underline" href="/welcome">The story</Link>
+            <Link className="underline-offset-4 hover:text-ink hover:underline" href="/welcome">Home (the story)</Link>
             <Link className="underline-offset-4 hover:text-ink hover:underline" href="/film">The film</Link>
             <a className="underline-offset-4 hover:text-ink hover:underline" href={`${REPO}/blob/main/docs/EVALS.md`} target="_blank" rel="noopener noreferrer">Evaluation</a>
             <a className="underline-offset-4 hover:text-ink hover:underline" href={REPO} target="_blank" rel="noopener noreferrer">Source code</a>
