@@ -43,6 +43,13 @@ export const NEEDS_YOU_MIN = 0.4;
  * two or three signals, so with a long checklist the 40% alone would leave almost nobody (measured on 209 posts, Dec 2026).
  */
 export const fits = (a: Account) => !a.disqualifiedBy && (a.score >= NEEDS_YOU_MIN || a.matches.length >= 2);
+/**
+ * When nothing fits, the closest companies that matched exactly one signal, labelled as weak matches by the page.
+ * Never promoted to a fit: they exist so an empty list is not mistaken for a broken lens.
+ */
+export function weakAccounts(scored: Account[], decided: Set<string>, max = 3): Account[] {
+  return scored.filter((a) => !fits(a) && !a.disqualifiedBy && a.matches.length === 1 && !decided.has(a.id)).sort((x, y) => y.score - x.score || x.id.localeCompare(y.id)).slice(0, max);
+}
 export function pickAccounts(scored: Account[], decided: Set<string>, max = 5): Account[] {
   return scored.filter((a) => fits(a) && !decided.has(a.id)).sort((x, y) => y.score - x.score || x.id.localeCompare(y.id)).slice(0, max);
 }

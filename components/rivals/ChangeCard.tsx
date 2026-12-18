@@ -8,7 +8,7 @@ import { buildChallenge } from "@/lib/rivals/challenge";
 import { shuffledOrder } from "@/lib/rivals/order";
 
 /** How the call was made, for the founder's own "How you used the AI" report. */
-export interface CallMeta { modelRank?: number; shownRank?: number; challenge?: "kept" | "lowered"; gut?: Choice }
+export interface CallMeta { modelRank?: number; shownRank?: number; challenge?: "kept" | "lowered"; gut?: Choice; premortem?: string }
 type Choice = "act" | "watch" | "ignore";
 const CHOICES: [Choice, string][] = [["act", "Act on it"], ["watch", "Keep watching"], ["ignore", "Ignore"]];
 const SAID: Record<Choice, string> = { act: "act on it", watch: "keep watching", ignore: "ignore it" };
@@ -46,6 +46,7 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
   const [showDiff, setShowDiff] = useState(false);
   const [asked, setAsked] = useState<Choice | null>(null);
   // Gut first: on a live card the AI's wording stays hidden until the founder has made a quick call of their own (or skipped it).
+  const [pre, setPre] = useState("");
   const [gutPick, setGutPick] = useState<Choice | "skip" | null>(null);
   const order = useMemo(() => (a ? shuffledOrder(a.hypotheses.length, c.id) : []), [a, c.id]);
   const shown = order.map((i) => a!.hypotheses[i]);
@@ -58,7 +59,8 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
     // Only a model-written explanation has a place in "the model's order"; the rules library's do not.
     const modelRank = a?.hypotheses.findIndex((h) => h.id === hyp && h.source === "ai") ?? -1;
     const g = gutPick && gutPick !== "skip" ? { gut: gutPick } : {};
-    return modelRank >= 0 ? { modelRank, shownRank: order.indexOf(modelRank), ...extra, ...g } : { ...extra, ...g };
+    const pm = extra?.challenge && pre.trim() ? { premortem: pre.trim().slice(0, 300) } : {};
+    return modelRank >= 0 ? { modelRank, shownRank: order.indexOf(modelRank), ...extra, ...g, ...pm } : { ...extra, ...g, ...pm };
   }
   // A high-confidence call is checked against the best competing explanation first. Lower confidence goes straight through.
   function submit(choice: Choice) {
@@ -85,6 +87,7 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
   const verdict = decision && (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-soft">
       <span>{gut ? <>Gut: <b className="text-ink">{gut}</b> · </> : null}You chose: <b className="text-ink">{decision}</b>{belief ? ` · ${Math.round(belief.confidence * 100)}% sure` : ""}</span>
+      {belief?.premortem && <span className="basis-full">You wrote in the pre-mortem: “{belief.premortem}”</span>}
       {belief?.outcome != null && <Badge tone={belief.outcome ? "green" : "red"}>outcome: {belief.outcome ? "your pick held up" : "a different explanation fired"}</Badge>}
     </p>
   );
@@ -205,6 +208,9 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
                   <p key={alt.label} className="text-stone-800"><b>{alt.label}.</b> {alt.explanation}{alt.watch.length ? <span className="block text-xs text-stone-600">You would see it if: {alt.watch.join("; ")}.</span> : null}</p>
                 ))}
                 <p className="text-xs text-stone-700">{challenge.history ? `Your settled calls at ${challenge.history.range} were backed ${Math.round(challenge.history.hitRate * 100)}% of the time (${challenge.history.n} so far).` : "You have no settled calls at this confidence yet, so there is no track record to lean on."}</p>
+                <label className="block text-xs text-stone-700">Pre-mortem, optional. Imagine it is three months from now and acting on this was a mistake. What most likely happened?
+                  <input value={pre} maxLength={300} onChange={(e) => setPre(e.target.value)} className="mt-1 w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-sm text-stone-900" />
+                </label>
                 <div className="flex flex-wrap gap-2">
                   <Btn variant="primary" onClick={() => onDecide?.(asked, hyp, conf / 100, custom, meta({ challenge: "kept" }))}>Keep {conf}%</Btn>
                   <Btn onClick={() => { const lower = Math.round(challenge.lowerTo * 100); setConf(lower); onDecide?.(asked, hyp, lower / 100, custom, meta({ challenge: "lowered" })); }}>Lower to {Math.round(challenge.lowerTo * 100)}%</Btn>

@@ -6,7 +6,7 @@ import { resolveBeliefs } from "./resolve";
 
 /** How the call was made (see components/rivals/ChangeCard): where the pick sat in the model's order and on screen, and what the
  *  founder did when the confidence check challenged it. Feeds the "How you used the AI" report; never leaves the browser. */
-export type CallMeta = Pick<Belief, "modelRank" | "shownRank" | "challenge"> & { gut?: "act" | "watch" | "ignore" };
+export type CallMeta = Pick<Belief, "modelRank" | "shownRank" | "challenge" | "premortem"> & { gut?: "act" | "watch" | "ignore" };
 
 /**
  * The founder's checkpoint on a rival change: record the decision, record the call (which explanation, how sure) and settle it right
@@ -22,6 +22,7 @@ export async function decideChange(db: VigieDB, changeId: string, choice: "act" 
     ...(meta?.modelRank != null ? { modelRank: meta.modelRank } : {}),
     ...(meta?.shownRank != null ? { shownRank: meta.shownRank } : {}),
     ...(meta?.challenge ? { challenge: meta.challenge } : {}),
+    ...(meta?.premortem ? { premortem: meta.premortem } : {}),
   });
   await resolveBeliefs(db);
 }

@@ -84,6 +84,8 @@ export interface Belief {
   shownRank?: number;
   /** The confidence check at 80% and above: what the founder did when shown the case against their pick. */
   challenge?: "kept" | "lowered";
+  /** The pre-mortem line written at the confidence check: how this call most likely went wrong. Optional, never sent anywhere. */
+  premortem?: string;
 }
 
 // ---- opportunities ----
@@ -120,6 +122,8 @@ export interface Decision {
   choice: string; reason?: string; confidence?: number; createdAt: string;
   /** Rival cards: the founder's gut call (act / watch / ignore), made before the AI's read was shown. Undefined when skipped. */
   gut?: "act" | "watch" | "ignore";
+  /** Judgment receipts: the hash of the previous receipt and of this one (see lib/rivals/receipts.ts). Absent on older decisions. */
+  prev?: string; hash?: string;
 }
 export interface Rejection { id: string; lens: Lens; itemId: string; by: "rule" | "ai"; reason: string; createdAt: string; overturned: boolean; overturnReason?: string }
 export interface LLMCall { id: string; task: string; provider: string; model: string; tokensIn: number; tokensOut: number; latencyMs: number; cached: boolean; ok: boolean; error?: string; createdAt: string; runId?: string }

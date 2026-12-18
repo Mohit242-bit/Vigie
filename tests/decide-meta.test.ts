@@ -27,9 +27,9 @@ describe("decision metadata", () => {
     const db = getDB();
     const c = open[0];
     expect(c?.analysis?.hypotheses.length).toBeGreaterThan(1);
-    await decideChange(db, c.id, "act", c.analysis!.hypotheses[1].id, 0.7, undefined, { modelRank: 1, shownRank: 0, challenge: "lowered" });
+    await decideChange(db, c.id, "act", c.analysis!.hypotheses[1].id, 0.7, undefined, { modelRank: 1, shownRank: 0, challenge: "lowered", premortem: "We misread a promo as a price rise" });
     const b = await db.beliefs.where("changeId").equals(c.id).first();
-    expect(b).toMatchObject({ modelRank: 1, shownRank: 0, challenge: "lowered", confidence: 0.7 });
+    expect(b).toMatchObject({ modelRank: 1, shownRank: 0, challenge: "lowered", confidence: 0.7, premortem: "We misread a promo as a price rise" });
   });
   it("records an ignore without a pick as a decision with no call", async () => {
     const db = getDB();

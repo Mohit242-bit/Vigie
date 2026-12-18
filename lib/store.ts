@@ -3,11 +3,25 @@
 import { getDB } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import type { Decision, Lens, Rejection } from "@/lib/types";
+import { sealDecision } from "@/lib/rivals/receipts";
 
+let sealing: Promise<unknown> = Promise.resolve();
+
+/** Saves a decision and links it into the receipt chain. Sealing never blocks a decision: if hashing fails it is saved without one. */
 export async function saveDecision(d: Omit<Decision, "id" | "createdAt">): Promise<Decision> {
+  const db = getDB();
   const full: Decision = { ...d, id: newId("dec"), createdAt: new Date().toISOString() };
-  await getDB().decisions.add(full);
-  return full;
+  const job = sealing.then(async () => {
+    let out = full;
+    try {
+      const last = await db.decisions.orderBy("createdAt").reverse().filter((x) => !!x.hash).first();
+      out = await sealDecision(full, last?.hash ?? "");
+    } catch { out = full; }
+    await db.decisions.add(out);
+    return out;
+  });
+  sealing = job.catch(() => undefined);
+  return job;
 }
 
 export async function addRejection(lens: Lens, itemId: string, by: Rejection["by"], reason: string): Promise<void> {

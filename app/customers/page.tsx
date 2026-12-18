@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { getDB } from "@/lib/db";
 import { useProfile } from "@/lib/useProfile";
-import { scoreAll, pickAccounts } from "@/lib/customers/score";
+import { scoreAll, pickAccounts, weakAccounts } from "@/lib/customers/score";
 import { revealedPreferences, vocabAttributes, suggestRubricChanges, applySuggestion } from "@/lib/customers/revealed";
 import { draftOpener } from "@/lib/customers/openers";
 import { saveDecision, addRejection } from "@/lib/store";
@@ -26,6 +26,7 @@ export default function Customers() {
   const decided = useMemo(() => new Map(decisions.map((d) => [d.itemId, d.choice])), [decisions]);
   const scored = useMemo(() => (raw && rubric ? scoreAll(raw, rubric) : []), [raw, rubric]);
   const needs = useMemo(() => pickAccounts(scored, new Set(decided.keys())), [scored, decided]);
+  const weak = useMemo(() => (needs.length ? [] : weakAccounts(scored, new Set(decided.keys()))), [scored, decided, needs]);
   const lifts = useMemo(() => revealedPreferences(scored, new Map([...decided].filter(([, c]) => c === "accept" || c === "reject").map(([k, v]) => [k, v as "accept" | "reject"])), (a) => vocabAttributes(a.text)), [scored, decided]);
   const sugg = useMemo(() => (rubric ? suggestRubricChanges(lifts, rubric as Rubric) : []), [lifts, rubric]);
   if (profile === undefined) return null;
@@ -53,6 +54,14 @@ export default function Customers() {
           </Card>
         ))}
         {raw && !needs.length && <Empty>No strong matches left. Loosen the rubric below, or come back next month.</Empty>}
+        {weak.length > 0 && <p className="text-xs text-stone-500">Closest companies, each matching one signal only (weak matches):</p>}
+        {weak.map((a) => (
+          <Card key={a.id}>
+            <div className="flex items-start gap-2"><a className="flex-1 font-medium hover:underline" href={a.postUrl} target="_blank" rel="noopener noreferrer">{a.company}</a><Badge tone="amber">Weak match: one signal</Badge></div>
+            <div className="mt-2 space-y-1">{a.matches.map((m) => <p key={m.attributeKey} className="text-xs text-stone-700"><Badge tone="green">{rubric?.attributes.find((x) => x.key === m.attributeKey)?.label ?? m.attributeKey}</Badge> “{m.snippet}”</p>)}</div>
+            <div className="mt-3 flex gap-2"><Btn onClick={() => decide(a, "accept")}>Good fit</Btn><Btn onClick={() => decide(a, "reject")}>Not a fit</Btn></div>
+          </Card>
+        ))}
       </div>
       <Card className="mt-6">
         <h2 className="font-medium">What you say you want vs what you pick</h2>
