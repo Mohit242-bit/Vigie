@@ -41,7 +41,7 @@ export type GatewayResult =
   | { ok: true; data: unknown; meta: GatewayMeta }
   | { ok: false; error: "budget_exhausted" | "all_providers_failed" | "invalid_input"; fallback: "rules"; detail?: string; retryAfterSec?: number };
 
-const MAX_TOKENS: Record<Task, number> = { triage: 1200, analyze: 1400, icpRubric: 900, accountExtract: 1500, opener: 300, oppExtract: 2000, rivalSuggest: 800 };
+const MAX_TOKENS: Record<Task, number> = { triage: 1200, analyze: 1400, icpRubric: 900, accountExtract: 1500, opener: 300, oppExtract: 2000, rivalSuggest: 800, siteKnown: 400 };
 const TOTAL_MS = 50_000;
 const PER_ATTEMPT_MS: Record<Tier, number> = { cheap: 22_000, deep: 35_000 };
 const MAX_LANE_TRIES = 6;

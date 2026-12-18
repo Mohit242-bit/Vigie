@@ -1,5 +1,5 @@
 // Rules-only fallbacks (roadmap §5.7.6): every task must produce schema-valid output with zero AI.
-import type { Task, TriageIn, TriageOut, AnalyzeIn, AnalyzeOut, IcpRubricIn, IcpRubricOut, AccountExtractIn, AccountExtractOut, OpenerIn, OpenerOut, OppExtractOut, RivalSuggestOut } from "./schemas";
+import type { Task, TriageIn, TriageOut, AnalyzeIn, AnalyzeOut, IcpRubricIn, IcpRubricOut, AccountExtractIn, AccountExtractOut, OpenerIn, OpenerOut, OppExtractOut, RivalSuggestOut, SiteKnownOut } from "./schemas";
 import { libraryHypotheses } from "@/lib/rivals/hypothesisLibrary";
 
 export function rulesTriage(i: TriageIn): TriageOut {
@@ -71,6 +71,11 @@ export function rulesRivalSuggest(): RivalSuggestOut {
   return { rivals: [] };
 }
 
+/** Rules know nothing about a company they cannot read: the founder fills in the profile. */
+export function rulesSiteKnown(): SiteKnownOut {
+  return { known: false };
+}
+
 export function rulesFor(task: Task, input: unknown): unknown {
   switch (task) {
     case "triage": return rulesTriage(input as TriageIn);
@@ -80,5 +85,6 @@ export function rulesFor(task: Task, input: unknown): unknown {
     case "opener": return rulesOpener(input as OpenerIn);
     case "oppExtract": return rulesOppExtract();
     case "rivalSuggest": return rulesRivalSuggest();
+    case "siteKnown": return rulesSiteKnown();
   }
 }

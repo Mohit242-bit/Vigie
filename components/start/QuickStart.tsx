@@ -10,7 +10,7 @@ import { runRivalsScan } from "@/lib/run/scan";
 import { rubricFromProfile } from "@/lib/customers/rubricFromProfile";
 import { oppsUrl } from "@/lib/opportunities/useOpps";
 import { callLLM } from "@/lib/llm/client";
-import type { RivalSuggestOut } from "@/lib/llm/schemas";
+import type { RivalSuggestOut, SiteKnownOut } from "@/lib/llm/schemas";
 import { Btn, Card } from "@/components/ui/bits";
 import type { FounderProfile, SourceType } from "@/lib/types";
 
@@ -68,6 +68,8 @@ export function QuickStart() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [err, setErr] = useState("");
+  // Set when the founder's site turned Vigie away and the AI filled in the profile from what it knows: said plainly above the fields.
+  const [note, setNote] = useState("");
   const [known, setKnown] = useState(false);
   const [sugg, setSugg] = useState<Sugg[] | null>(null);
   const [suggesting, setSuggesting] = useState(false);
@@ -140,14 +142,26 @@ export function QuickStart() {
   async function readSite(raw: string) {
     const d = cleanDomain(raw);
     if (!d) return setErr("That doesn't look like a website. Try yourstartup.com");
-    setErr(""); setBusy(true);
+    setErr(""); setNote(""); setBusy(true);
     try {
       const j = await (await fetch("/api/site", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ domain: d }) })).json();
       if (j.ok) {
         setF((x) => ({ ...x, startupName: j.profile.startupName, oneLiner: j.profile.oneLiner, productDescription: j.profile.productDescription, tags: j.profile.sectorTags.join(", "), icp: j.profile.icpText }));
         // Who they compete with, worked out while they check their profile.
         void suggestRivals({ startupName: j.profile.startupName, oneLiner: j.profile.oneLiner, productDescription: j.profile.productDescription, tags: j.profile.sectorTags.join(", "), icp: j.profile.icpText }, d);
-      } else { setF((x) => ({ ...x, startupName: nameFromDomain(d), oneLiner: "", productDescription: "", icp: "" })); setErr(`Couldn't read ${d}: ${why(j.error)}. Fill in the rest below.`); }
+      } else {
+        setF((x) => ({ ...x, startupName: nameFromDomain(d), oneLiner: "", productDescription: "", icp: "" }));
+        // A site that turns automated readers away (Cloudflare's "Just a moment…" answers 403): Vigie does not get around it.
+        // It asks what the AI already knows about the company, says so, and the founder checks every field.
+        const k = await callLLM<SiteKnownOut>("siteKnown", "deep", { domain: d }).catch(() => null);
+        const kd = k && !k.usedRules ? k.data : null;
+        if (kd?.known && kd.oneLiner) {
+          const y = { startupName: kd.startupName || nameFromDomain(d), oneLiner: kd.oneLiner, productDescription: kd.oneLiner, tags: (kd.sectorTags ?? []).join(", "), icp: kd.icpText ?? "" };
+          setF((x) => ({ ...x, ...y }));
+          setNote(`${d} turns automated readers away (${why(j.error)}), so the AI filled this in from what it knows about the company. Check every field.`);
+          void suggestRivals(y, d);
+        } else setErr(`Couldn't read ${d}: ${why(j.error)}. Fill in the rest below.`);
+      }
     } catch { setErr("Network error. Fill it in below instead."); }
     setBusy(false); setStep("you");
   }
@@ -275,7 +289,7 @@ export function QuickStart() {
       {step === "you" && (
         <Card>
           <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); void saveYou(); }} data-testid="start-you">
-            <p className="text-[14px] text-ink-soft">{f.startupName ? <>Here is what your site says. <span className="text-ink">Fix anything that is off.</span></> : "Tell Vigie about your startup."}</p>
+            <p className="text-[14px] text-ink-soft">{f.startupName ? <>{note ? "Here is what the AI knows about it." : "Here is what your site says."} <span className="text-ink">Fix anything that is off.</span></> : "Tell Vigie about your startup."}</p>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Startup name</span><input className={field} value={f.startupName} onChange={(e) => setF({ ...f, startupName: e.target.value })} placeholder="e.g. CodePilot Labs" /></label>
               <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Sector tags</span><input className={field} value={f.tags} onChange={(e) => setF({ ...f, tags: e.target.value })} placeholder="ai, devtools, saas" /></label>
@@ -286,9 +300,10 @@ export function QuickStart() {
               <label className="block"><span className="mb-1.5 block text-[14px] font-medium text-ink">Home city</span><input className={field} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} placeholder="e.g. Paris" /><span className="mt-1.5 block text-[12.5px] text-ink-soft">{cityFrom === "ip" ? "Guessed from your connection" : "Guessed from your time zone"}. For events near you, like places to pitch.</span></label>
               <label className="mb-7 flex items-center gap-2.5 text-[14px] text-ink"><input type="checkbox" className="h-4 w-4" checked={f.online} onChange={(e) => setF({ ...f, online: e.target.checked })} /> Online events too</label>
             </div>
+            {note && !err && <p className="text-[14px] text-brass-bright" data-testid="start-ai-filled">{note}</p>}
             {err && <p role="alert" className="text-[14px] text-coral">{err}</p>}
             <div className="flex items-center gap-3 pt-1">
-              <Btn type="button" variant="ghost" onClick={() => { setErr(""); setStep("site"); }}>Back</Btn>
+              <Btn type="button" variant="ghost" onClick={() => { setErr(""); setNote(""); setStep("site"); }}>Back</Btn>
               <Big type="submit" disabled={busy} className="ml-auto">{busy ? "Saving…" : <>Next: your rivals <Arrow /></>}</Big>
             </div>
           </form>
