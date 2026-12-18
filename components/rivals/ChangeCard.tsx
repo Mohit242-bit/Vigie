@@ -5,6 +5,7 @@ import { Badge, Btn, Card } from "@/components/ui/bits";
 import { unifiedDiff } from "@/lib/engine/unifiedDiff";
 import { signalsText } from "@/lib/rivals/pipeline";
 import { buildChallenge } from "@/lib/rivals/challenge";
+import { describeTrace } from "@/lib/rivals/trace";
 import { shuffledOrder } from "@/lib/rivals/order";
 
 /** How the call was made, for the founder's own "How you used the AI" report. */
@@ -103,6 +104,12 @@ export function ChangeCard({ change: c, rivalName, decision, belief, onDecide, h
         {c.evidenceUrlBefore && <a className="underline underline-offset-4 hover:text-ink" href={c.evidenceUrlBefore} target="_blank" rel="noopener noreferrer">before</a>}
       </div>
       {showDiff && <pre className="mt-2 max-h-60 overflow-auto rounded-lg bg-ink/[0.05] p-2.5 text-xs">{unifiedDiff(c.hunks)}</pre>}
+      {c.trace && (
+        <details className="mt-2 text-xs text-ink-soft" data-testid="card-trace">
+          <summary className="cursor-pointer underline underline-offset-4 hover:text-ink">How this card was made</summary>
+          <ol className="mt-1.5 list-decimal space-y-1 pl-5">{describeTrace(c.trace).map((s, i) => <li key={i}>{s}</li>)}</ol>
+        </details>
+      )}
     </>
   );
   const options = a && (

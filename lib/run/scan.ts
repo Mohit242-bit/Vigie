@@ -5,6 +5,7 @@ import { getDB } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { sha256Hex } from "@/lib/hash";
 import { callLLM } from "@/lib/llm/client";
+import { startTrace, stepFrom } from "@/lib/rivals/trace";
 import { addRejection } from "@/lib/store";
 import { buildIcpTerms } from "@/lib/rivals/hypothesisLibrary";
 import { makeChange, triageInputFor, mergeTriage, analyzeInputFor, buildAnalysis, signalsText, type SnapshotLite } from "@/lib/rivals/pipeline";
@@ -113,6 +114,7 @@ export async function runRivalsScan(onProgress: (p: ScanProgress) => void = () =
     const res = await callLLM<TriageOut>("triage", "cheap", input, { runId: run.id, onWait: (sec) => onProgress({ step: `Free models are busy: waiting ${sec} s for a slot` }) });
     const merged = mergeTriage(batch, aliases, res.data, res.usedRules ? "rules" : res.meta.model);
     for (const c of merged) {
+      c.trace = { ...startTrace(c), triage: stepFrom(res.meta, res.usedRules, batch.length) };
       await db.changes.put(c);
       if (c.status === "ai_rejected") await addRejection("rivals", c.id, "ai", c.rejectReason ?? "ignored");
       else surfaced.push(c);
@@ -123,6 +125,7 @@ export async function runRivalsScan(onProgress: (p: ScanProgress) => void = () =
     const recent = (await db.changes.where("rivalId").equals(c.rivalId).toArray()).filter((x) => x.id !== c.id && x.analysis).slice(-5).map((x) => `${x.toAt.slice(0, 10)}: ${signalsText(x)}`);
     const res = await callLLM<AnalyzeOut>("analyze", "deep", analyzeInputFor(c, profile, rivalName(c.rivalId), recent, icpTerms), { runId: run.id, onWait: (sec) => onProgress({ step: `Free models are busy: waiting ${sec} s for a slot`, detail: rivalName(c.rivalId) }) });
     c.analysis = buildAnalysis(c, res.data, res.usedRules ? "rules" : res.meta.model, icpTerms, simNow.get(c.rivalId) ?? new Date().toISOString());
+    c.trace = { ...(c.trace ?? startTrace(c)), analyze: stepFrom(res.meta, res.usedRules), quotes: { verified: c.analysis.evidence.filter((e) => e.verified).length, total: c.analysis.evidence.length } };
     await db.changes.put(c);
     for (const h of c.analysis.hypotheses) { await db.hypotheses.put(h); for (const t of h.tripwires) await db.tripwires.put(t); }
     run.counters.needYou++;

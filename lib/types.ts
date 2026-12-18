@@ -69,6 +69,8 @@ export interface Change {
   rejectReason?: string;
   triage?: TriageResult;
   analysis?: Analysis;
+  /** How the card was made (lib/rivals/trace.ts). Absent on cards made before it existed. */
+  trace?: import("@/lib/rivals/trace").Trace;
   /** A first scan: the entries the rival's own changelog dates in the last weeks (the page minus them is the "before"). */
   basis?: "dated_entries";
   /** For a first scan: the dated entries the change is made of, as the page dates and titles them. */

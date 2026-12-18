@@ -9,7 +9,7 @@
 **A weekly market scan for founders who have no time.** It reads your rivals' public pages, ranks the events worth your hours and finds companies that fit your customer, then shows only what changed, with proof. Every claim is checked against the page. Every decision stays yours.
 
 [![CI](https://github.com/Mohit242-bit/Vigie/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohit242-bit/Vigie/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-408%20passing-2e7d32?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-416%20passing-2e7d32?style=flat-square)
 ![Smoke](https://img.shields.io/badge/live%20smoke%20checks-23%2F23-2e7d32?style=flat-square)
 ![Licence](https://img.shields.io/badge/licence-MIT-1b2a41?style=flat-square)
 ![Runtime AI](https://img.shields.io/badge/runtime%20AI-free%20models%20only-c8963e?style=flat-square)
@@ -23,7 +23,7 @@
 ![Dexie](https://img.shields.io/badge/Dexie-IndexedDB-1b2a41?style=flat-square)
 ![Vitest](https://img.shields.io/badge/Vitest-4-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 
-[**Live site**](https://vigie-nu-six.vercel.app) · [**Demo video, 2:54**](https://youtu.be/SAxTrnu3V3Q) · [**Devpost**](https://devpost.com/software/vigie-2lz65h) · [**Storm drill**](https://vigie-nu-six.vercel.app/proof) · [**Docs**](#documentation)
+[**Live site**](https://vigie-nu-six.vercel.app) · [**Deploy your own**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMohit242-bit%2FVigie&env=GROQ_API_KEY&envDescription=A%20free%20Groq%20key%20turns%20on%20live%20AI.%20Leave%20it%20empty%20for%20rules-only%20mode.&envLink=https%3A%2F%2Fconsole.groq.com%2Fkeys) · [**Demo video, 2:54**](https://youtu.be/SAxTrnu3V3Q) · [**Devpost**](https://devpost.com/software/vigie-2lz65h) · [**Storm drill**](https://vigie-nu-six.vercel.app/proof) · [**Docs**](#documentation)
 
 *Built for the AI Agents for Founders Challenge, HETIC 2026.*
 
@@ -117,7 +117,7 @@ Results vary from run to run. The customer match uses a checklist that a small m
 |---|---|
 | **Business value and time saved** (25%) | [Time saved](#time-saved) and [`docs/TIME_SAVED.md`](docs/TIME_SAVED.md): the estimate with its assumptions, a measured card in the app, and an hour-budget warning for events |
 | **Human judgment by design** (20%) | [The human checkpoint](#the-human-checkpoint), [`docs/HUMAN_JUDGMENT.md`](docs/HUMAN_JUDGMENT.md), and the [story page](https://vigie-nu-six.vercel.app/welcome), where you try it on a real card in a minute |
-| **Agent design and reliability** (20%) | [The funnel](#the-weekly-scan-as-a-funnel), [the gateway](#the-model-gateway), [the evaluation](#the-evaluation), 408 tests, and the [storm drill](https://vigie-nu-six.vercel.app/proof) |
+| **Agent design and reliability** (20%) | [The funnel](#the-weekly-scan-as-a-funnel), [the gateway](#the-model-gateway), [the evaluation](#the-evaluation), 416 tests, and the [storm drill](https://vigie-nu-six.vercel.app/proof) |
 | **Frugality and accessibility** (15%) | Free models only, a recorded demo that costs 0 quota, the *What the AI cost* card, and the [fallback staircase](#it-never-goes-dark) down to Chrome's built-in model and plain rules |
 | **User experience** (10%) | [/start](https://vigie-nu-six.vercel.app/start): your website in, your market in about a minute. The three-minute path on the Brief; plain-language states |
 | **Documentation and responsible AI** (10%) | [Documentation](#documentation), [Responsible AI](#responsible-ai-and-known-limits), and the AI disclosure in [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md) |
@@ -209,7 +209,7 @@ The AI proposes. You decide. Then the app keeps score of both of you.
 | **1 Gut call** | The raw changed lines first. The AI's wording stays hidden until you tap act, watch or ignore (skippable) | The AI's view cannot anchor you. Later the app tells you whether the evidence changed your mind |
 | **2 Explanations** | In a random order that stays the same per card. None is pre-selected. *Act* and *Watch* stay locked until you pick one or write your own | The first item in a list anchors people, and a default turns a suggestion into a decision |
 | **3 Confidence** | 50 to 95 percent. Recorded now and scored later with a Brier score | Calibration only works if the number is yours |
-| **4 Devil's advocate** | At 80 percent or more: the two strongest other explanations, what you would see if one were true, and your own track record at that confidence. Rules, no AI. You can keep the number, lower it or go back | The machine argues the other side. It never changes your number |
+| **4 Devil's advocate** | At 80 percent or more: the two strongest other explanations, what you would see if one were true, and your own track record at that confidence. Rules, no AI. You can keep the number, lower it or go back. One optional line asks for a pre-mortem: if acting on this turned out wrong, what most likely happened? | The machine argues the other side. It never changes your number |
 | **5 Decide** | Act, watch or ignore. Logged with what you chose, how sure you were, and why | Nothing happens on its own |
 | **Afterwards** | When a tripwire fires, your call is settled for you: held up, or a different explanation was backed. Calibration, **You vs the AI** and **How you used the AI** appear | Evidence, not memory, makes the score honest |
 
@@ -342,7 +342,7 @@ Twelve parts: what each does, what it is made of, where it lives and which tests
 | **3D** | three.js with React Three Fiber | The ocean on the story page |
 | **Calendar** | ics | Events you mark *Go* export to your calendar |
 | **Models at runtime** | Groq free plan (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b); optional OpenRouter `:free`, GitHub Models, Gemini, Ollama; Chrome's built-in Gemini Nano | Free and open-weight only; see [AI in the product](#ai-in-the-product) |
-| **Tests** | Vitest 4, fake-indexeddb | 408 tests, no network, no keys |
+| **Tests** | Vitest 4, fake-indexeddb | 416 tests, no network, no keys |
 | **CI and hosting** | GitHub Actions (Node 22), Vercel Hobby, a Docker image | Free end to end |
 
 ---
@@ -380,7 +380,9 @@ What leaves your browser: the changed lines of **public** pages, the rival's nam
 | Is this change worth acting on? | **You** | Verified quotes, archive links, the raw diff | Only you know your strategy and appetite for risk |
 | Why did the rival do it? | **You** | Explanations are hypotheses, each with tripwires | A model can propose causes; it cannot know intent |
 | Am I leaning on the first idea? | **You** | Shuffled order, none pre-selected | The first item anchors; a default becomes a decision |
-| Am I too sure? | **You**, prompted | Devil's advocate at 80 percent or more | The machine argues the other side; it never changes your number |
+| Am I too sure? | **You**, prompted | Devil's advocate at 80 percent or more, with an optional pre-mortem line | The machine argues the other side; it never changes your number |
+| Can I trust my own record? | **You** | Judgment receipts in the Decision log: each decision carries the hash of the one before it; check the chain, download it, or check a file, all in the browser | It shows casual edits; it is not tamper-proof |
+| What exactly did the AI do on this card? | **You**, on demand | "How this card was made" on every new card: the plain-code signals, which model triaged and analysed it, tokens and time, and how many quotes were found word for word | You see the work before you trust the result |
 | Did my call hold up? | **Evidence** | Tripwires settle calls with a date | Settling by evidence is what makes the score honest |
 | Am I leaning on the AI too much? | **You**, shown your own pattern | *How you used the AI*: how often you took the first explanation, kept or lowered your confidence | People rarely notice their own over-reliance |
 | Is this event worth my hours? | **You** | An hour budget warns before a "Go" overruns it | Time is yours to spend |
@@ -422,7 +424,7 @@ By our estimate 4 of 16 public pricing pages would be refused outright by one bi
 
 | Evidence | Result |
 |---|---|
-| Automated tests | **408 passing in 43 files**, no network, no keys |
+| Automated tests | **416 passing in 46 files**, no network, no keys |
 | Gateway failure injection | 46 chaos tests: 429s, outages, empty and truncated replies, spent budgets |
 | A simulated 13-hour day | 1,500 requests: no fallback, no provider-limit violation |
 | Black-box smoke test | **23 of 23** checks pass against the live deployment (pages, 404, headers, health, SSRF refusals, malformed input) |
@@ -467,7 +469,7 @@ With no keys it still works: the demo uses its recorded answers, and live scans 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 408 unit, chaos, story and on-device-lane tests (no network, no keys) |
+| `npm test` | 416 unit, chaos, story and on-device-lane tests (no network, no keys) |
 | `npm run eval` | The evaluation above, rules only against the free models (`-- --rules` needs no key, `-- --write` updates `docs/EVALS.md`) |
 | `npm run eval:real` | The same comparison on copies of real pricing pages |
 | `npm run typecheck`, `npm run lint` | Strict TypeScript and ESLint |
@@ -543,7 +545,7 @@ Every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 | 1 | `npm ci` | The lockfile installs cleanly |
 | 2 | `npm run typecheck` | Strict TypeScript compiles |
 | 3 | `npm run lint` | ESLint passes |
-| 4 | `npm test` | 408 tests pass, with no network and no keys |
+| 4 | `npm test` | 416 tests pass, with no network and no keys |
 | 5 | `npm run check:secrets` | No key-like string is in the repository |
 | 6 | `npm run build` | The production build works |
 | 7 | Boot the build, then `npm run smoke` | The built app serves 13 pages, the 404, safety headers, health, SSRF refusals and malformed-input refusals, with **no AI key**, proving it degrades to plain rules |
@@ -564,7 +566,7 @@ lib/customers/     Hacker News reader, scoring, openers, privacy
 data/              demo workspace and recorded answers, evaluation sets, cities, hypotheses
 docs/              AI disclosure, evaluation, reliability, human judgment, responsible AI, diagrams
 scripts/           eval, smoke, ai-probe, bake-demo-cache, check-secrets, replay builders
-tests/             43 files, 408 tests
+tests/             46 files, 416 tests
 docker/            Dockerfile and compose file
 ```
 
@@ -581,6 +583,7 @@ docker/            Dockerfile and compose file
 | [`docs/EVALS.md`](docs/EVALS.md) | The 25-case evaluation against one big prompt, and on real pricing pages |
 | [`docs/RELIABILITY.md`](docs/RELIABILITY.md) | Free-tier capacity, failure handling, tests, and the honest limits of the evidence |
 | [`docs/SUBMISSION.md`](docs/SUBMISSION.md) | The challenge checklist mapped to evidence |
+| [`docs/REUSE.md`](docs/REUSE.md) | Run, host or fork Vigie for free: no key, one key, Docker, Vercel |
 | [`docs/architecture.mmd`](docs/architecture.mmd) | The architecture as editable Mermaid text (GitHub draws it) |
 | [`docs/images/`](docs/images), [`docs/screens/`](docs/screens) | The diagrams on this page (PNG and editable SVG) and the screenshots: a live run on a real startup, and the demo workspace |
 | [`NOTICE.md`](NOTICE.md) | Data sources, licences and attributions |
