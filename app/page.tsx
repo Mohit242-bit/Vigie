@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { activeWorkspace, getDB } from "@/lib/db";
@@ -30,8 +30,13 @@ export default function Home() {
   const beliefs = useLiveQuery(() => db.beliefs.toArray(), [], []) ?? [];
   const rej = useLiveQuery(() => db.rejections.filter((r) => !r.overturned).count(), [], 0) ?? 0;
   const lastRun = useLiveQuery(() => db.runs.orderBy("startedAt").last(), [], undefined);
-  // Set by the start page after a founder's first scan ("?first=23": seconds it took).
-  const [first] = useState(() => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("first")));
+  // Set by the start page after a founder's first scan ("?first=23": seconds it took). Read after mount: on a client-side
+  // navigation the address bar changes only after the new page has rendered once.
+  const [first, setFirst] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only final after the router's commit
+    setFirst(new URLSearchParams(window.location.search).get("first"));
+  }, []);
   if (profile === undefined) return null;
   if (!profile) return <Landing />;
   const demo = activeWorkspace() === "demo";

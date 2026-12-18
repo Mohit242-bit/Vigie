@@ -8,6 +8,7 @@ import { newId } from "@/lib/ids";
 import { cleanDomain } from "@/lib/api";
 import { runRivalsScan } from "@/lib/run/scan";
 import { rubricFromProfile } from "@/lib/customers/rubricFromProfile";
+import { oppsUrl } from "@/lib/opportunities/useOpps";
 import { callLLM } from "@/lib/llm/client";
 import type { RivalSuggestOut } from "@/lib/llm/schemas";
 import { Btn, Card } from "@/components/ui/bits";
@@ -178,6 +179,9 @@ export function QuickStart() {
       // The Customers checklist from the founder's own words, built while they type their rivals.
       void rubricFromProfile(db, p).catch(() => {});
       void suggestRivals({ startupName: p.startupName, oneLiner: p.oneLiner, productDescription: p.productDescription, tags: f.tags, icp: f.icp }, p.website ?? "");
+      // The two lists the Brief opens on, asked for now: by the end of the scan they come from the cache.
+      void fetch(oppsUrl(p.home)).catch(() => {});
+      void fetch("/api/customers/hn").catch(() => {});
       setKnown(true); setStep("rivals");
     } catch { setErr("Network error. Try again."); }
     finally { setBusy(false); }

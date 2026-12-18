@@ -22,8 +22,16 @@ async function run(c: Connector, lumaCity: string): Promise<Opportunity[]> {
   return items;
 }
 
-export async function loadOpportunities(connectors: Connector[], lumaCity = "bengaluru") {
-  const results = await Promise.allSettled(connectors.map((c) => run(c, lumaCity)));
+/** `p`, or a rejection after `ms`. The work goes on, and `run` keeps its result for the next visitor. */
+export function withBudget<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error(`no answer within ${ms / 1000} s`)), ms); });
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
+}
+
+/** With `budgetMs`, a listing that has not answered in time is replaced by its saved copy (or nothing), with a warning. */
+export async function loadOpportunities(connectors: Connector[], lumaCity = "bengaluru", budgetMs?: number) {
+  const results = await Promise.allSettled(connectors.map((c) => (budgetMs ? withBudget(run(c, lumaCity), budgetMs) : run(c, lumaCity))));
   const warnings: Warning[] = [];
   const all: Opportunity[] = [];
   const cache = demoCache as { fetchedAt: string | null; items: Opportunity[] };

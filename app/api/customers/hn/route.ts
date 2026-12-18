@@ -20,9 +20,10 @@ export async function GET(req: Request) {
       const thread = await fetchJson<HnItem>(`https://hn.algolia.com/api/v1/items/${hit.objectID}`, { timeoutMs: 40_000 });
       memo = { at: Date.now(), threadId: Number(hit.objectID), title: hit.title, accounts: mapHnThread(thread) };
     }
-    return Response.json({ ok: true, title: memo.title, threadId: memo.threadId, count: memo.accounts.length, accounts: memo.accounts });
+    // The same public thread for everyone: the CDN keeps it (browsers still get next.config's no-store for /api).
+    return Response.json({ ok: true, title: memo.title, threadId: memo.threadId, count: memo.accounts.length, accounts: memo.accounts }, { headers: { "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400" } });
   } catch (e) {
     const cache = hnCache as { fetchedAt: string | null; items: Account[] };
-    return Response.json({ ok: !!cache.items.length, cached: true, cachedAt: cache.fetchedAt, error: e instanceof Error ? e.message : "failed", count: cache.items.length, accounts: cache.items });
+    return Response.json({ ok: !!cache.items.length, cached: true, cachedAt: cache.fetchedAt, error: e instanceof Error ? e.message : "failed", count: cache.items.length, accounts: cache.items }, { headers: { "CDN-Cache-Control": "max-age=120" } });
   }
 }

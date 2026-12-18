@@ -36,13 +36,20 @@ export function mapDevpost(json: DevpostResponse): Opportunity[] {
   return out;
 }
 
-export async function fetchDevpost(maxPages = 20): Promise<Opportunity[]> {
-  const all: Opportunity[] = [];
-  for (let page = 1; page <= maxPages; page++) {
-    const json = await fetchJson<DevpostResponse>(`https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&page=${page}`);
-    if (!json.hackathons?.length) break;
-    all.push(...mapDevpost(json));
-    if (page * (json.meta?.per_page ?? 9) >= (json.meta?.total_count ?? 0)) break;
+const devpostPage = (page: number) => fetchJson<DevpostResponse>(`https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&page=${page}`);
+
+/**
+ * Page 1 says how many pages there are; the rest are read four at a time (one by one took 8 s for 17 pages).
+ * A later page that fails costs only its own hackathons.
+ */
+export async function fetchDevpost(maxPages = 20, read = devpostPage): Promise<Opportunity[]> {
+  const first = await read(1);
+  if (!first.hackathons?.length) return [];
+  const all = [...mapDevpost(first)];
+  const pages = Math.min(maxPages, Math.ceil((first.meta?.total_count ?? 0) / (first.meta?.per_page || 9)));
+  for (let p = 2; p <= pages; p += 4) {
+    const batch = await Promise.all(Array.from({ length: Math.min(4, pages - p + 1) }, (_, i) => read(p + i).catch(() => null)));
+    for (const j of batch) if (j?.hackathons?.length) all.push(...mapDevpost(j));
   }
   return all;
 }

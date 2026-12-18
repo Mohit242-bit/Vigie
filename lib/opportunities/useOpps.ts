@@ -8,6 +8,12 @@ import { lumaSlugFor } from "./nearby";
 import type { FounderProfile, Opportunity } from "@/lib/types";
 import { saveDecision, addRejection } from "@/lib/store";
 
+/** The listings for a founder's home: the nearest Luma city page, or with none near, the other listings only. */
+export const oppsUrl = (home: FounderProfile["home"]) => {
+  const slug = lumaSlugFor(home);
+  return `/api/opportunities?${slug ? `lumaCity=${encodeURIComponent(slug)}` : "connectors=devpost,devfolio,unstop"}`;
+};
+
 export function useOpportunities(profile: FounderProfile | null | undefined) {
   const [raw, setRaw] = useState<Opportunity[] | null>(null);
   const [warnings, setWarnings] = useState<{ connector: string; message: string; cachedAt: string | null }[]>([]);
@@ -15,9 +21,7 @@ export function useOpportunities(profile: FounderProfile | null | undefined) {
   useEffect(() => {
     if (!profile) return;
     let off = false;
-    // The nearest Luma city page (Pune reads Mumbai's); with none near, the other listings only.
-    const slug = lumaSlugFor(profile.home);
-    fetch(`/api/opportunities?${slug ? `lumaCity=${encodeURIComponent(slug)}` : "connectors=devpost,devfolio,unstop"}`).then((r) => r.json()).then((j) => {
+    fetch(oppsUrl(profile.home)).then((r) => r.json()).then((j) => {
       if (off) return;
       setRaw(j.items ?? []); setWarnings(j.warnings ?? []);
     }).catch((e) => !off && setError(String(e)));
