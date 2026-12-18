@@ -18,7 +18,7 @@ Demand is small. The **demo workspace needs 0 live calls** (its answers are reco
 
 ## 2. What happens when something goes wrong
 
-Each row is a test that injects the failure with stubbed providers. They are in `tests/gateway.test.ts` (12), `tests/gateway-chaos.test.ts` (about 45) and `tests/limits.test.ts`.
+Each row is a test that injects the failure with stubbed providers. They are in `tests/gateway.test.ts` (16), `tests/gateway-chaos.test.ts` (46) and `tests/limits.test.ts` (17).
 
 | Failure | What Vigie does |
 |---|---|
@@ -39,13 +39,13 @@ Each row is a test that injects the failure with stubbed providers. They are in 
 
 ## 3. Evidence
 
-- **361 automated tests in 35 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
+- **408 automated tests in 43 files pass** (`npm test`, no network, no keys), including the chaos, load, story and on-device-lane tests.
 - **Test it yourself: the storm drill.** `/proof` runs the app's own quote check (type a made-up quote), the rules fallback (the week-2 card built with zero AI calls), the injection filter (the evaluation's planted attack, or your own) and an eight-week replay of the demo story through the change engine (9 checks), in the reviewer's browser with no AI call and no network. `tests/proof.test.ts` keeps each drill's claim true.
 - **Evaluation against labelled cases.** `npm run eval`: on 25 hand-labelled changes the funnel with free models showed 13 of 13 material changes (rules alone: 7 of 13), kept 10 of 12 pieces of noise away, verified a quote on 15 of 15 cards, quoted the key fact in 12 of 12, and neither showed nor obeyed a planted prompt injection. 15 of 17 model answers were valid JSON on the first try, 2 after one repair. Details: `docs/EVALS.md`.
 - **Load.** A simulated 13-hour day of 1,500 requests over stubbed providers produced no fallback and **no provider-limit violation**; Groq alone survives a burst of concurrent users by degrading to rules, never by erroring or exceeding 10 requests a minute (`describe("load: stays inside the real free-tier limits")`).
 - **Real provider, today.** `npm run ai:probe` with a free Groq key on 2026-12-16: 3 of 3 lanes answered (0.2–0.6 s). The demo's 12 recorded answers came from those three models.
 - **The demo is checked against the recorded answers.** `tests/demo-baked-real.test.ts` replays the whole eight-week story from the shipped `data/demo/llm-cache.json` with no provider and no network: every AI step is served from the file, three payoffs happen (tripwires fire in scans 5, 7 and 8), three calls settle and the calibration meter appears. `tests/demo-bake-stability.test.ts` shows that whatever a reviewer decides, the AI steps do not change.
-- **Black-box smoke test.** `npm run smoke` boots nothing itself and runs 15 checks against a running server (8 pages render, friendly 404, security headers, `/api/health`, `/api/llm/status` without secrets, malformed `/api/llm` input refused, SSRF refusals). 15 of 15 passed against the live Vercel deployment on 2026-12-16, with one real AI call (`SMOKE_AI=1`).
+- **Black-box smoke test.** `npm run smoke` boots nothing itself and runs 23 checks against a running server (13 pages render, friendly 404, security headers, `/api/health`, `/api/llm/status` without secrets, malformed `/api/llm` input refused, SSRF refusals). All checks passed against the live Vercel deployment on 2026-12-16 (then 15 checks, with one real AI call, `SMOKE_AI=1`) and again on 2026-12-18 (23 checks).
 - **Security and hygiene.** Strict TypeScript and ESLint with no errors; `npm run check:secrets`; the client IP is read from the proxy headers in a way a visitor cannot spoof; an AI provider can be switched off without a deploy (`AI_DISABLED_PROVIDERS`).
 
 ## 4. Found by running it for real (and fixed)

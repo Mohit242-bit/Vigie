@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Inter, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#1b2a41"/></marker><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#c8963e"/></marker></defs>
+<rect width="1920" height="1280" fill="#f6f1e6"/>
+<rect x="40.0" y="498.7" width="1840.0" height="274.1" rx="28" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<text x="66.0" y="540.7" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">THE LANES ON THE LIVE SITE (Groq, free plan)</text>
+<text x="60.0" y="86.0" font-size="54" font-weight="800" fill="#1b2a41" text-anchor="start">The model gateway</text>
+<text x="60.0" y="130.0" font-size="26" font-weight="400" fill="#4a5a75" text-anchor="start">One door for every AI call. Free models only, each lane with its own limits, and a plain-rules answer if all of them are spent.</text>
+<rect x="50.0" y="230.0" width="220.0" height="100.0" rx="50.0" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<text x="160.0" y="274.1" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="middle">A request: task</text>
+<text x="160.0" y="300.9" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="middle">and input</text>
+<rect x="320.0" y="200.0" width="350.0" height="228.7" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="342.0" y="244.6" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">1 Validate</text>
+<text x="342.0" y="281.5" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Zod checks the input for the</text>
+<text x="342.0" y="308.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">task, and the answer on the</text>
+<text x="342.0" y="336.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">way back.</text>
+<path d="M670.0,314.3 L702.0,314.3" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="704.0" y="200.0" width="350.0" height="228.7" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="726.0" y="244.6" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">2 Caches</text>
+<text x="726.0" y="281.5" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Recorded demo answers,</text>
+<text x="726.0" y="308.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">then memory, then a shared</text>
+<text x="726.0" y="336.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">cache. One question asked</text>
+<text x="726.0" y="363.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">twice at once is answered</text>
+<text x="726.0" y="390.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">once.</text>
+<path d="M1054.0,314.3 L1086.0,314.3" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1088.0" y="200.0" width="350.0" height="228.7" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="1110.0" y="244.6" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">3 Budgets</text>
+<text x="1110.0" y="281.5" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Per visitor 60 a day, all visitors</text>
+<text x="1110.0" y="308.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">800 a day, and a soft daily</text>
+<text x="1110.0" y="336.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">budget on every lane (95 on</text>
+<text x="1110.0" y="363.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Groq).</text>
+<path d="M1438.0,314.3 L1470.0,314.3" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1472.0" y="200.0" width="350.0" height="228.7" rx="16" fill="#e1efe4" stroke="#1b2a41" stroke-width="3"/>
+<text x="1494.0" y="244.6" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">4 Lane pool</text>
+<text x="1494.0" y="281.5" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">One lane per provider and</text>
+<text x="1494.0" y="308.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">model, each with its own</text>
+<text x="1494.0" y="336.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">limits. The best ready lane</text>
+<text x="1494.0" y="363.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">goes first.</text>
+<path d="M270.0,280.0 L318.0,280.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1647.0,428.7 L1647.0,496.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="60.0" y="568.7" width="440.0" height="164.1" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="82.0" y="611.3" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">gpt-oss-120b</text>
+<text x="82.0" y="648.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Deep analysis. Rank 9.</text>
+<text x="82.0" y="675.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">10 per minute, 95 per day</text>
+<text x="82.0" y="702.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">7.2K tokens per minute</text>
+<rect x="530.0" y="568.7" width="440.0" height="164.1" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="552.0" y="611.3" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">qwen3.8-27b</text>
+<text x="552.0" y="648.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Deep spare. Rank 7.</text>
+<text x="552.0" y="675.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">10 per minute, 95 per day</text>
+<text x="552.0" y="702.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">7.2K tokens per minute</text>
+<rect x="1000.0" y="568.7" width="440.0" height="164.1" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1022.0" y="611.3" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">gpt-oss-20b</text>
+<text x="1022.0" y="648.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Triage, cheap. Rank 6.</text>
+<text x="1022.0" y="675.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">10 per minute, 95 per day</text>
+<text x="1022.0" y="702.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">7.2K tokens per minute</text>
+<rect x="1470.0" y="568.7" width="390.0" height="164.1" rx="16" fill="#f6f1e6" stroke="#1b2a41" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1490.0" y="609.4" font-size="26" font-weight="700" fill="#1b2a41" text-anchor="start">Ready in code, off here</text>
+<text x="1490.0" y="645.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">OpenRouter :free, GitHub Models,</text>
+<text x="1490.0" y="673.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Gemini, Ollama</text>
+<text x="60.0" y="818.7" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">WHEN A CALL GOES WRONG, THE LANE IS HANDLED, NOT THE USER</text>
+<rect x="60.0" y="852.7" width="432.0" height="151.0" rx="16" fill="#f3e6e1" stroke="#1b2a41" stroke-width="3"/>
+<text x="78.0" y="890.5" font-size="25" font-weight="700" fill="#1b2a41" text-anchor="start">429, rate limit</text>
+<text x="78.0" y="925.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">The lane rests until its real limit resets,</text>
+<text x="78.0" y="951.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">learned from the reply. The next lane</text>
+<text x="78.0" y="977.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">takes the call.</text>
+<rect x="516.0" y="852.7" width="432.0" height="151.0" rx="16" fill="#f3e6e1" stroke="#1b2a41" stroke-width="3"/>
+<text x="534.0" y="890.5" font-size="25" font-weight="700" fill="#1b2a41" text-anchor="start">Answer does not fit the</text>
+<text x="534.0" y="921.0" font-size="25" font-weight="700" fill="#1b2a41" text-anchor="start">schema</text>
+<text x="534.0" y="956.1" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">One repair attempt. Two bad answers in</text>
+<text x="534.0" y="982.1" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">a row and the lane rests 10 minutes.</text>
+<rect x="972.0" y="852.7" width="432.0" height="151.0" rx="16" fill="#f3e6e1" stroke="#1b2a41" stroke-width="3"/>
+<text x="990.0" y="890.5" font-size="25" font-weight="700" fill="#1b2a41" text-anchor="start">Key rejected, or no credit</text>
+<text x="990.0" y="925.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">The whole provider rests 6 hours.</text>
+<rect x="1428.0" y="852.7" width="432.0" height="151.0" rx="16" fill="#f3e6e1" stroke="#1b2a41" stroke-width="3"/>
+<text x="1446.0" y="890.5" font-size="25" font-weight="700" fill="#1b2a41" text-anchor="start">Model not allowed</text>
+<text x="1446.0" y="925.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">That lane rests 12 hours.</text>
+<text x="60.0" y="1051.7" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">THE REPLY IS EITHER</text>
+<rect x="60.0" y="1077.7" width="880.0" height="100.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="82.0" y="1117.4" font-size="27" font-weight="700" fill="#1b2a41" text-anchor="start">An answer</text>
+<text x="82.0" y="1154.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">with the model, tokens and time it took, so the page can show them.</text>
+<rect x="980.0" y="1077.7" width="880.0" height="100.0" rx="16" fill="#fff0c8" stroke="#c8963e" stroke-width="3"/>
+<text x="1002.0" y="1117.4" font-size="27" font-weight="700" fill="#1b2a41" text-anchor="start">A rules-only reply</text>
+<text x="1002.0" y="1154.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Every lane spent or budget out: a status, never an error.</text>
+<text x="60.0" y="1254.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Vigie  ·  github.com/Mohit242-bit/Vigie  ·  vigie-nu-six.vercel.app</text>
+</svg>

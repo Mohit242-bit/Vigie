@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Inter, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#1b2a41"/></marker><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#c8963e"/></marker></defs>
+<rect width="1920" height="1280" fill="#f6f1e6"/>
+<text x="60.0" y="86.0" font-size="54" font-weight="800" fill="#1b2a41" text-anchor="start">It never goes dark</text>
+<text x="60.0" y="130.0" font-size="26" font-weight="400" fill="#4a5a75" text-anchor="start">When the free models are busy, Vigie steps down one rung at a time. Every answer says which rung gave it.</text>
+<rect x="60.0" y="200.0" width="470.0" height="138.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3.5"/>
+<circle cx="102" cy="244" r="24" fill="#1b2a41"/>
+<text x="102.0" y="254.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">1</text>
+<text x="142.0" y="254.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">Your browser's memory</text>
+<text x="84.0" y="294.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">The same question asked before is</text>
+<text x="84.0" y="321.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">answered from IndexedDB.</text>
+<rect x="328.0" y="360.0" width="470.0" height="138.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3.5"/>
+<circle cx="370" cy="404" r="24" fill="#1b2a41"/>
+<text x="370.0" y="414.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">2</text>
+<text x="410.0" y="414.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">The server's memory</text>
+<text x="352.0" y="454.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Recorded demo answers and a cache.</text>
+<text x="352.0" y="481.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Identical requests share one answer.</text>
+<rect x="596.0" y="520.0" width="470.0" height="138.0" rx="18" fill="#e1efe4" stroke="#1b2a41" stroke-width="3.5"/>
+<circle cx="638" cy="564" r="24" fill="#1b2a41"/>
+<text x="638.0" y="574.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">3</text>
+<text x="678.0" y="574.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">Free cloud models</text>
+<text x="620.0" y="614.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Groq today. The best ready lane first,</text>
+<text x="620.0" y="641.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">each with its own limits.</text>
+<rect x="864.0" y="680.0" width="470.0" height="138.0" rx="18" fill="#e1efe4" stroke="#1b2a41" stroke-width="3.5"/>
+<circle cx="906" cy="724" r="24" fill="#1b2a41"/>
+<text x="906.0" y="734.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">4</text>
+<text x="946.0" y="734.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">Wait a moment</text>
+<text x="888.0" y="774.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Lanes only paced? Wait up to 20 seconds,</text>
+<text x="888.0" y="801.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">twice, before stepping down.</text>
+<rect x="1132.0" y="840.0" width="470.0" height="138.0" rx="18" fill="#e1efe4" stroke="#1b2a41" stroke-width="3.5"/>
+<circle cx="1174" cy="884" r="24" fill="#1b2a41"/>
+<text x="1174.0" y="894.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">5</text>
+<text x="1214.0" y="894.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">Chrome's built-in AI</text>
+<text x="1156.0" y="934.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Gemini Nano on your device, if you</text>
+<text x="1156.0" y="961.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">allowed it. Same prompts, same checks.</text>
+<rect x="1400.0" y="1000.0" width="470.0" height="138.0" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5"/>
+<circle cx="1442" cy="1044" r="24" fill="#c8963e"/>
+<text x="1442.0" y="1054.0" font-size="27" font-weight="800" fill="#f6f1e6" text-anchor="middle">6</text>
+<text x="1482.0" y="1054.0" font-size="29" font-weight="800" fill="#1b2a41" text-anchor="start">Plain rules</text>
+<text x="1424.0" y="1094.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Always works. The card says it was built</text>
+<text x="1424.0" y="1121.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">without AI.</text>
+<path d="M398.0,338.0 L398.0,358.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M666.0,498.0 L666.0,518.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M934.0,658.0 L934.0,678.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1202.0,818.0 L1202.0,838.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1470.0,978.0 L1470.0,998.0" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="60.0" y="704.0" width="740.0" height="414.0" rx="20" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="88.0" y="752.0" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">PROVED BY TESTS, NOT CLAIMED</text>
+<text x="88.0" y="794.0" font-size="25" font-weight="800" fill="#1b2a41" text-anchor="start">Failures are injected</text>
+<text x="88.0" y="826.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">429s, outages, bad JSON, slow models and spent budgets, in 46</text>
+<text x="88.0" y="852.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">chaos tests of the gateway.</text>
+<text x="88.0" y="902.0" font-size="25" font-weight="800" fill="#1b2a41" text-anchor="start">A simulated day</text>
+<text x="88.0" y="934.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">1,500 requests over 13 hours: no fallback, no provider-limit</text>
+<text x="88.0" y="960.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">violation.</text>
+<text x="88.0" y="1010.0" font-size="25" font-weight="800" fill="#1b2a41" text-anchor="start">Try it yourself</text>
+<text x="88.0" y="1042.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">/proof runs the fallbacks in your own browser with no AI call and</text>
+<text x="88.0" y="1068.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">no network.</text>
+<text x="60.0" y="1254.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Vigie  ·  github.com/Mohit242-bit/Vigie  ·  vigie-nu-six.vercel.app</text>
+</svg>

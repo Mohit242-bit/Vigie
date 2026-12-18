@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Inter, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#1b2a41"/></marker><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#c8963e"/></marker></defs>
+<rect width="1920" height="1280" fill="#f6f1e6"/>
+<text x="60.0" y="86.0" font-size="54" font-weight="800" fill="#1b2a41" text-anchor="start">The human checkpoint</text>
+<text x="60.0" y="130.0" font-size="26" font-weight="400" fill="#4a5a75" text-anchor="start">The AI proposes. You decide. Then the app keeps score of both of you.</text>
+<rect x="55.0" y="250.0" width="330.0" height="427.4" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5"/>
+<circle cx="97" cy="294" r="25" fill="#c8963e"/>
+<text x="97.0" y="304.0" font-size="29" font-weight="800" fill="#f6f1e6" text-anchor="middle">1</text>
+<text x="139.0" y="302.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">Your gut call</text>
+<text x="79.0" y="391.0" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">Act, watch or ignore,</text>
+<text x="79.0" y="420.9" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">before the AI's wording</text>
+<text x="79.0" y="450.8" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">is shown. One tap, and</text>
+<text x="79.0" y="480.7" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">you can skip it.</text>
+<line x1="79" y1="582.8" x2="361" y2="582.8" stroke="#c8963e" stroke-width="2"/>
+<text x="79.0" y="608.8" font-size="17" font-weight="800" fill="#c8963e" text-anchor="start" letter-spacing="1.5">WHY</text>
+<text x="79.0" y="636.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">The AI's view cannot</text>
+<text x="79.0" y="664.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">anchor you.</text>
+<path d="M385.0,463.7 L423.0,463.7" fill="none" stroke="#c8963e" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah2)"/>
+<rect x="425.0" y="250.0" width="330.0" height="427.4" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5"/>
+<circle cx="467" cy="294" r="25" fill="#c8963e"/>
+<text x="467.0" y="304.0" font-size="29" font-weight="800" fill="#f6f1e6" text-anchor="middle">2</text>
+<text x="509.0" y="302.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">Competing</text>
+<text x="509.0" y="338.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">explanations</text>
+<text x="449.0" y="391.0" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">Shuffled, none</text>
+<text x="449.0" y="420.9" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">pre-selected. Pick one or</text>
+<text x="449.0" y="450.8" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">write your own. Act and</text>
+<text x="449.0" y="480.7" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">Watch stay locked until</text>
+<text x="449.0" y="510.6" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">you do.</text>
+<line x1="449" y1="582.8" x2="731" y2="582.8" stroke="#c8963e" stroke-width="2"/>
+<text x="449.0" y="608.8" font-size="17" font-weight="800" fill="#c8963e" text-anchor="start" letter-spacing="1.5">WHY</text>
+<text x="449.0" y="636.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">The first item in a list</text>
+<text x="449.0" y="664.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">anchors people.</text>
+<path d="M755.0,463.7 L793.0,463.7" fill="none" stroke="#c8963e" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah2)"/>
+<rect x="795.0" y="250.0" width="330.0" height="427.4" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5"/>
+<circle cx="837" cy="294" r="25" fill="#c8963e"/>
+<text x="837.0" y="304.0" font-size="29" font-weight="800" fill="#f6f1e6" text-anchor="middle">3</text>
+<text x="879.0" y="302.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">How sure are</text>
+<text x="879.0" y="338.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">you?</text>
+<text x="819.0" y="391.0" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">50 to 95 percent. Your</text>
+<text x="819.0" y="420.9" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">number, recorded now</text>
+<text x="819.0" y="450.8" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">and scored later.</text>
+<line x1="819" y1="582.8" x2="1101" y2="582.8" stroke="#c8963e" stroke-width="2"/>
+<text x="819.0" y="608.8" font-size="17" font-weight="800" fill="#c8963e" text-anchor="start" letter-spacing="1.5">WHY</text>
+<text x="819.0" y="636.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Calibration needs your own</text>
+<text x="819.0" y="664.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">confidence.</text>
+<path d="M1125.0,463.7 L1163.0,463.7" fill="none" stroke="#c8963e" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah2)"/>
+<rect x="1165.0" y="250.0" width="330.0" height="427.4" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5" stroke-dasharray="12 8"/>
+<circle cx="1207" cy="294" r="25" fill="#c8963e"/>
+<text x="1207.0" y="304.0" font-size="29" font-weight="800" fill="#f6f1e6" text-anchor="middle">4</text>
+<text x="1249.0" y="302.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">Devil's</text>
+<text x="1249.0" y="338.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">advocate</text>
+<text x="1189.0" y="391.0" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">At 80 percent or more:</text>
+<text x="1189.0" y="420.9" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">the two strongest other</text>
+<text x="1189.0" y="450.8" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">explanations and your</text>
+<text x="1189.0" y="480.7" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">own record at that level.</text>
+<text x="1189.0" y="510.6" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">Rules, no AI.</text>
+<line x1="1189" y1="555.5" x2="1471" y2="555.5" stroke="#c8963e" stroke-width="2"/>
+<text x="1189.0" y="581.5" font-size="17" font-weight="800" fill="#c8963e" text-anchor="start" letter-spacing="1.5">WHY</text>
+<text x="1189.0" y="609.5" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">The machine argues the</text>
+<text x="1189.0" y="636.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">other side. It never</text>
+<text x="1189.0" y="664.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">changes your number.</text>
+<path d="M1495.0,463.7 L1533.0,463.7" fill="none" stroke="#c8963e" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah2)"/>
+<rect x="1535.0" y="250.0" width="330.0" height="427.4" rx="18" fill="#fff0c8" stroke="#c8963e" stroke-width="3.5"/>
+<circle cx="1577" cy="294" r="25" fill="#c8963e"/>
+<text x="1577.0" y="304.0" font-size="29" font-weight="800" fill="#f6f1e6" text-anchor="middle">5</text>
+<text x="1619.0" y="302.0" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="start">You decide</text>
+<text x="1559.0" y="391.0" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">Keep your number, lower</text>
+<text x="1559.0" y="420.9" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">it or go back. Then act,</text>
+<text x="1559.0" y="450.8" font-size="23" font-weight="400" fill="#1b2a41" text-anchor="start">watch or ignore.</text>
+<line x1="1559" y1="582.8" x2="1841" y2="582.8" stroke="#c8963e" stroke-width="2"/>
+<text x="1559.0" y="608.8" font-size="17" font-weight="800" fill="#c8963e" text-anchor="start" letter-spacing="1.5">WHY</text>
+<text x="1559.0" y="636.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">Nothing happens on its</text>
+<text x="1559.0" y="664.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">own.</text>
+<path d="M960.0,250.0 L960.0,220.0 L1700.0,220.0 L1700.0,248.0" fill="none" stroke="#c8963e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#ah2)"/>
+<text x="1330.0" y="208.0" font-size="21" font-weight="700" fill="#4a5a75" text-anchor="middle">under 80 percent: straight to step 5</text>
+<path d="M1700.0,677.4 L1700.0,723.4 L340.0,723.4 L340.0,779.4" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="694.3" y="703.4" width="651.4" height="40.0" rx="0" fill="#f6f1e6" stroke="#f6f1e6" stroke-width="0"/>
+<text x="1020.0" y="730.4" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="middle" letter-spacing="1.5">WHAT THE APP KEEPS, AND WHAT IT DOES WITH IT</text>
+<rect x="60.0" y="781.4" width="560.0" height="194.6" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="84.0" y="826.0" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">Decision log</text>
+<text x="84.0" y="863.8" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">Every decision with what you chose, how sure</text>
+<text x="84.0" y="892.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">you were, why and when. Kept in your browser.</text>
+<text x="84.0" y="921.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">Everything the filters dropped is listed with a</text>
+<text x="84.0" y="949.6" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">Put back button.</text>
+<path d="M620.0,878.7 L678.0,878.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="680.0" y="781.4" width="560.0" height="194.6" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="704.0" y="826.0" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">Tripwires settle the call</text>
+<text x="704.0" y="863.8" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">Each explanation lists what you would see if it</text>
+<text x="704.0" y="892.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">were true. When one fires, your call is marked</text>
+<text x="704.0" y="921.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">held up, or a different explanation was backed,</text>
+<text x="704.0" y="949.6" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">with the date.</text>
+<path d="M1240.0,878.7 L1298.0,878.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1300.0" y="781.4" width="560.0" height="194.6" rx="16" fill="#e1efe4" stroke="#1b2a41" stroke-width="3"/>
+<text x="1324.0" y="826.0" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="start">Your scores</text>
+<text x="1324.0" y="863.8" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">Calibration: how sure you were against how</text>
+<text x="1324.0" y="892.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">often you were right. You vs the AI: your settled</text>
+<text x="1324.0" y="921.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">picks against always taking the model's first</text>
+<text x="1324.0" y="949.6" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="start">one. How you used the AI.</text>
+<text x="60.0" y="1026.0" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">WHY IT IS BUILT THIS WAY (docs/HUMAN_JUDGMENT.md)</text>
+<rect x="60.0" y="1052.0" width="432.0" height="141.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="78.0" y="1088.8" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="start">Light cognitive forcing</text>
+<text x="78.0" y="1122.7" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Bucinca, Malaya and Gajos, CSCW 2021.</text>
+<text x="78.0" y="1147.4" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Make people engage before accepting AI,</text>
+<text x="78.0" y="1172.1" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">lightly.</text>
+<rect x="516.0" y="1052.0" width="432.0" height="141.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="534.0" y="1088.8" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="start">AI that challenges</text>
+<text x="534.0" y="1122.7" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Sarkar, Communications of the ACM, 2024.</text>
+<text x="534.0" y="1147.4" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Provoke thought, do not just obey.</text>
+<rect x="972.0" y="1052.0" width="432.0" height="141.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="990.0" y="1088.8" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="start">Calibration</text>
+<text x="990.0" y="1122.7" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Tetlock and Gardner, Superforecasting,</text>
+<text x="990.0" y="1147.4" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">2015. Score confidence with Brier scores.</text>
+<rect x="1428.0" y="1052.0" width="432.0" height="141.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1446.0" y="1088.8" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="start">Argue the other side</text>
+<text x="1446.0" y="1122.7" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Klein, the pre-mortem, Harvard Business</text>
+<text x="1446.0" y="1147.4" font-size="19" font-weight="400" fill="#4a5a75" text-anchor="start">Review, 2007.</text>
+<text x="60.0" y="1254.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Vigie  ·  github.com/Mohit242-bit/Vigie  ·  vigie-nu-six.vercel.app</text>
+</svg>

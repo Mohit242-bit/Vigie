@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Inter, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#1b2a41"/></marker><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#c8963e"/></marker></defs>
+<rect width="1920" height="1280" fill="#f6f1e6"/>
+<text x="60.0" y="86.0" font-size="54" font-weight="800" fill="#1b2a41" text-anchor="start">What we built, part by part</text>
+<text x="60.0" y="130.0" font-size="26" font-weight="400" fill="#4a5a75" text-anchor="start">Twelve parts, what each one is made of, and where it lives in the repository.</text>
+<rect x="40.0" y="180.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="76.0" cy="220" r="21" fill="#1b2a41"/>
+<text x="76.0" y="229.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">1</text>
+<text x="110.0" y="226.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">First look</text>
+<text x="62.0" y="264.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Website in; profile, rivals and a first brief</text>
+<text x="62.0" y="289.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">out, in about a minute.</text>
+<rect x="62.0" y="360.0" width="68.2" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="73.0" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">React</text>
+<rect x="138.2" y="360.0" width="83.5" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="149.2" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">cheerio</text>
+<rect x="229.7" y="360.0" width="121.4" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="240.7" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">3 API routes</text>
+<text x="62.0" y="434.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">app/start, lib/start</text>
+<text x="464.5" y="434.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">718 lines</text>
+<rect x="504.5" y="180.0" width="446.5" height="272.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="540.5" cy="220" r="21" fill="#1b2a41"/>
+<text x="540.5" y="229.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">2</text>
+<text x="574.5" y="226.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Page reader and diff</text>
+<text x="574.5" y="258.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">engine</text>
+<text x="526.5" y="296.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Safe, polite fetching, then diffs of lines,</text>
+<text x="526.5" y="321.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">prices and job posts.</text>
+<rect x="526.5" y="360.0" width="133.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="537.5" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">robots-parser</text>
+<rect x="668.4" y="360.0" width="83.5" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="679.4" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">cheerio</text>
+<rect x="759.9" y="360.0" width="113.2" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="770.9" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">SSRF guard</text>
+<text x="526.5" y="434.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/engine</text>
+<text x="929.0" y="434.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">775 lines</text>
+<rect x="969.0" y="180.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1005.0" cy="220" r="21" fill="#1b2a41"/>
+<text x="1005.0" y="229.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">3</text>
+<text x="1039.0" y="226.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Scan pipeline and quote</text>
+<text x="1039.0" y="258.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">check</text>
+<text x="991.0" y="296.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Rules, triage, deep analysis, and a</text>
+<text x="991.0" y="321.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">word-for-word quote check.</text>
+<rect x="991.0" y="360.0" width="156.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1002.0" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">8 typed prompts</text>
+<rect x="1155.9" y="360.0" width="52.2" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1166.9" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Zod</text>
+<text x="991.0" y="434.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/rivals, lib/engine/verify.ts</text>
+<text x="1393.5" y="434.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">804 lines</text>
+<rect x="1433.5" y="180.0" width="446.5" height="272.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1469.5" cy="220" r="21" fill="#1b2a41"/>
+<text x="1469.5" y="229.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">4</text>
+<text x="1503.5" y="226.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Model gateway</text>
+<text x="1455.5" y="264.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">One door for every AI call: validation,</text>
+<text x="1455.5" y="289.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">caches, budgets, and a lane pool that</text>
+<text x="1455.5" y="314.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">learns each limit.</text>
+<rect x="1455.5" y="360.0" width="52.2" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1466.5" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Zod</text>
+<rect x="1515.7" y="360.0" width="199.4" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1526.7" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Upstash KV (optional)</text>
+<rect x="1723.1" y="360.0" width="120.3" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1734.1" y="381.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">single flight</text>
+<text x="1455.5" y="434.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/llm, app/api/llm</text>
+<text x="1858.0" y="434.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">1,349 lines</text>
+<rect x="40.0" y="470.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="76.0" cy="510" r="21" fill="#1b2a41"/>
+<text x="76.0" y="519.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">5</text>
+<text x="110.0" y="516.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">On-device lane</text>
+<text x="62.0" y="554.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Chrome's built-in Gemini Nano as a</text>
+<text x="62.0" y="579.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">no-key fallback. Same prompts, same</text>
+<text x="62.0" y="604.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">checks.</text>
+<rect x="62.0" y="650.0" width="115.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="73.0" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Prompt API</text>
+<text x="62.0" y="724.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/llm/ondevice.ts</text>
+<text x="464.5" y="724.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">158 lines</text>
+<rect x="504.5" y="470.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="540.5" cy="510" r="21" fill="#1b2a41"/>
+<text x="540.5" y="519.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">6</text>
+<text x="574.5" y="516.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Human checkpoint</text>
+<text x="526.5" y="554.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Gut call, shuffled explanations,</text>
+<text x="526.5" y="579.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">confidence, devil's advocate and</text>
+<text x="526.5" y="604.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">tripwires.</text>
+<rect x="526.5" y="650.0" width="68.2" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="537.5" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">React</text>
+<rect x="602.7" y="650.0" width="115.3" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="613.7" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">rules, no AI</text>
+<text x="526.5" y="724.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">components/rivals, lib/rivals</text>
+<text x="929.0" y="724.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">524 lines</text>
+<rect x="969.0" y="470.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1005.0" cy="510" r="21" fill="#1b2a41"/>
+<text x="1005.0" y="519.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">7</text>
+<text x="1039.0" y="516.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Track record</text>
+<text x="991.0" y="554.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Decision log, calibration (Brier), You vs</text>
+<text x="991.0" y="579.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">the AI, How you used the AI.</text>
+<rect x="991.0" y="650.0" width="67.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1002.0" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Dexie</text>
+<text x="991.0" y="724.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/rivals, app/log</text>
+<text x="1393.5" y="724.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">118 lines</text>
+<rect x="1433.5" y="470.0" width="446.5" height="272.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1469.5" cy="510" r="21" fill="#1b2a41"/>
+<text x="1469.5" y="519.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">8</text>
+<text x="1503.5" y="516.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Events lens</text>
+<text x="1455.5" y="554.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Devpost, Devfolio, Unstop and Luma</text>
+<text x="1455.5" y="579.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">merged, ranked by fit, distance and your</text>
+<text x="1455.5" y="604.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">hours.</text>
+<rect x="1455.5" y="650.0" width="127.3" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1466.5" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">4 connectors</text>
+<rect x="1590.8" y="650.0" width="106.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1601.8" y="671.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">.ics export</text>
+<text x="1455.5" y="724.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/opportunities</text>
+<text x="1858.0" y="724.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">828 lines</text>
+<rect x="40.0" y="760.0" width="446.5" height="272.0" rx="18" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="76.0" cy="800" r="21" fill="#1b2a41"/>
+<text x="76.0" y="809.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">9</text>
+<text x="110.0" y="806.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Customers lens</text>
+<text x="62.0" y="844.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Hacker News hiring posts become</text>
+<text x="62.0" y="869.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">accounts, scored on your rubric, with</text>
+<text x="62.0" y="894.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">quoted evidence.</text>
+<rect x="62.0" y="940.0" width="109.3" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="73.0" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">HN Algolia</text>
+<rect x="179.3" y="940.0" width="105.5" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="190.3" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">3 prompts</text>
+<text x="62.0" y="1014.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/customers</text>
+<text x="464.5" y="1014.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">328 lines</text>
+<rect x="504.5" y="760.0" width="446.5" height="272.0" rx="18" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="540.5" cy="800" r="21" fill="#1b2a41"/>
+<text x="540.5" y="809.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">10</text>
+<text x="574.5" y="806.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Local data and honesty</text>
+<text x="574.5" y="838.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">cards</text>
+<text x="526.5" y="876.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">17 tables in your browser. Time saved, AI</text>
+<text x="526.5" y="901.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">cost and energy shown from real counts.</text>
+<rect x="526.5" y="940.0" width="67.9" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="537.5" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">Dexie</text>
+<rect x="602.4" y="940.0" width="111.7" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="613.4" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">IndexedDB</text>
+<text x="526.5" y="1014.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">lib/db.ts, lib/frugality.ts</text>
+<text x="929.0" y="1014.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">829 lines</text>
+<rect x="969.0" y="760.0" width="446.5" height="272.0" rx="18" fill="#e8e5f3" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1005.0" cy="800" r="21" fill="#1b2a41"/>
+<text x="1005.0" y="809.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">11</text>
+<text x="1039.0" y="806.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Proof drill and demo</text>
+<text x="991.0" y="844.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Eight simulated weeks with recorded</text>
+<text x="991.0" y="869.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">answers (0 live calls), and a storm drill in</text>
+<text x="991.0" y="894.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">your browser.</text>
+<rect x="991.0" y="940.0" width="168.1" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1002.0" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">recorded answers</text>
+<text x="991.0" y="1014.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">app/proof, data/demo</text>
+<text x="1393.5" y="1014.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">298 lines</text>
+<rect x="1433.5" y="760.0" width="446.5" height="272.0" rx="18" fill="#e8e5f3" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="1469.5" cy="800" r="21" fill="#1b2a41"/>
+<text x="1469.5" y="809.0" font-size="24" font-weight="800" fill="#f6f1e6" text-anchor="middle">12</text>
+<text x="1503.5" y="806.0" font-size="27" font-weight="800" fill="#1b2a41" text-anchor="start">Story page, 3D hero, film</text>
+<text x="1455.5" y="844.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">The welcome story, a three.js ocean and</text>
+<text x="1455.5" y="869.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">the film route used for the demo video.</text>
+<rect x="1455.5" y="940.0" width="84.5" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1466.5" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">three.js</text>
+<rect x="1548.0" y="940.0" width="51.4" height="30.0" rx="15" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+<text x="1559.0" y="961.0" font-size="16" font-weight="700" fill="#1b2a41" text-anchor="start">R3F</text>
+<text x="1455.5" y="1014.0" font-size="16" font-weight="400" fill="#4a5a75" text-anchor="start">app/film, components/three</text>
+<text x="1858.0" y="1014.0" font-size="18" font-weight="800" fill="#1b2a41" text-anchor="end">4,457 lines</text>
+<rect x="40.0" y="1056.0" width="1840.0" height="124.0" rx="20" fill="#e8e5f3" stroke="#1b2a41" stroke-width="3"/>
+<text x="70.0" y="1100.0" font-size="21" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">AND ON TOP OF ALL TWELVE: THE QUALITY GATES</text>
+<rect x="70.0" y="1118.0" width="247.0" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="87.0" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">408 tests in 43 files</text>
+<rect x="331.0" y="1118.0" width="221.9" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="348.0" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">a 25-change eval</text>
+<rect x="566.9" y="1118.0" width="223.6" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="583.9" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">23 smoke checks</text>
+<rect x="804.4" y="1118.0" width="172.0" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="821.4" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">secrets scan</text>
+<rect x="990.5" y="1118.0" width="243.3" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="1007.5" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">typecheck and lint</text>
+<rect x="1247.8" y="1118.0" width="221.6" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="1264.8" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">CI on every push</text>
+<rect x="1483.4" y="1118.0" width="114.2" height="42.0" rx="21" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+<text x="1500.4" y="1147.0" font-size="22" font-weight="700" fill="#1b2a41" text-anchor="start">Docker</text>
+<text x="60.0" y="1254.0" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="start">Vigie  ·  github.com/Mohit242-bit/Vigie  ·  vigie-nu-six.vercel.app</text>
+</svg>

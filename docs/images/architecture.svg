@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1644" viewBox="0 0 2000 1644" font-family="Inter, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#1b2a41"/></marker><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#c8963e"/></marker></defs>
+<rect width="2000" height="1644" fill="#f6f1e6"/>
+<rect x="30.0" y="212.0" width="670.0" height="1144.9" rx="28" fill="#efe6d2" stroke="#1b2a41" stroke-width="3"/>
+<text x="56.0" y="254.0" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">IN YOUR BROWSER</text>
+<text x="56.0" y="284.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">all state is local (IndexedDB), nothing is stored on a server</text>
+<rect x="760.0" y="212.0" width="570.0" height="1144.9" rx="28" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="786.0" y="254.0" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">THE SERVER</text>
+<text x="786.0" y="284.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">stateless Next.js routes, keeps nothing about you</text>
+<rect x="1390.0" y="212.0" width="580.0" height="416.1" rx="28" fill="#f3e6e1" stroke="#1b2a41" stroke-width="3"/>
+<text x="1416.0" y="254.0" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">PUBLIC WEB</text>
+<text x="1416.0" y="284.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">read-only, robots.txt respected</text>
+<rect x="1390.0" y="658.1" width="580.0" height="698.8" rx="28" fill="#e1efe4" stroke="#1b2a41" stroke-width="3"/>
+<text x="1416.0" y="700.1" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">FREE MODELS ONLY</text>
+<text x="1416.0" y="730.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">open-weight or free tier, no paid plan</text>
+<rect x="30.0" y="1390.9" width="1940.0" height="223.3" rx="28" fill="#e8e5f3" stroke="#1b2a41" stroke-width="3"/>
+<text x="56.0" y="1432.9" font-size="25" font-weight="800" fill="#4a5a75" text-anchor="start" letter-spacing="1.5">BUILD, TEST AND SHIP</text>
+<text x="40.0" y="64.0" font-size="44" font-weight="800" fill="#1b2a41" text-anchor="start">Vigie: how it is built</text>
+<text x="40.0" y="102.0" font-size="24" font-weight="400" fill="#4a5a75" text-anchor="start">Your data stays in your browser. The server keeps nothing about you. Only free models, with fallbacks that never go dark.</text>
+<rect x="1090.0" y="26.0" width="18.0" height="18.0" rx="4" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1118.0" y="42.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">used on the live site</text>
+<rect x="1352.0" y="26.0" width="18.0" height="18.0" rx="4" fill="#fff" stroke="#1b2a41" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1380.0" y="42.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">optional, off by default</text>
+<rect x="1668.0" y="26.0" width="18.0" height="18.0" rx="4" fill="#fff0c8" stroke="#c8963e" stroke-width="3"/>
+<text x="1696.0" y="42.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="start">the human decides</text>
+<text x="40.0" y="154.0" font-size="22" font-weight="700" fill="#4a5a75" text-anchor="start">One weekly scan:</text>
+<circle cx="291.0" cy="148" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="291.0" y="157.0" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">1</text>
+<text x="322.0" y="155.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">your website becomes a profile and</text>
+<text x="322.0" y="180.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">a list of rivals</text>
+<circle cx="713.5" cy="148" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="713.5" y="157.0" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">2</text>
+<text x="744.5" y="155.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">the guarded server fetches their</text>
+<text x="744.5" y="180.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">pages</text>
+<circle cx="1136.0" cy="148" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="1136.0" y="157.0" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">3</text>
+<text x="1167.0" y="155.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">only the changed lines go to the</text>
+<text x="1167.0" y="180.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">model gateway</text>
+<circle cx="1558.5" cy="148" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="1558.5" y="157.0" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">4</text>
+<text x="1589.5" y="155.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">a free model answers; if all are busy,</text>
+<text x="1589.5" y="180.0" font-size="20" font-weight="400" fill="#1b2a41" text-anchor="start">Chrome's AI, then plain rules</text>
+<rect x="60.0" y="304.0" width="610.0" height="133.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="365.0" y="346.6" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Pages</text>
+<text x="365.0" y="384.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">Start · Brief · Rivals · Events · Customers · Decision</text>
+<text x="365.0" y="413.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">log · Proof</text>
+<rect x="60.0" y="459.4" width="610.0" height="162.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="365.0" y="516.3" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Scan orchestrator</text>
+<text x="365.0" y="554.1" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">page hash, then rules, then triage, then analysis,</text>
+<text x="365.0" y="582.7" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">then a word-for-word quote check</text>
+<rect x="60.0" y="643.4" width="610.0" height="192.0" rx="16" fill="#fff0c8" stroke="#c8963e" stroke-width="3"/>
+<text x="365.0" y="701.0" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Human checkpoint</text>
+<text x="365.0" y="738.8" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">gut call first, shuffled explanations with none</text>
+<text x="365.0" y="767.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">pre-selected, how sure you are, the other side</text>
+<text x="365.0" y="796.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">argued at 80%+</text>
+<rect x="60.0" y="857.4" width="610.0" height="133.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="365.0" y="900.0" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Local database (IndexedDB)</text>
+<text x="365.0" y="937.8" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">profile, rivals, snapshots, changes, decisions,</text>
+<text x="365.0" y="966.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">tripwires, AI cache</text>
+<rect x="60.0" y="1012.7" width="610.0" height="133.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="365.0" y="1055.3" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Your track record</text>
+<text x="365.0" y="1093.1" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">calibration, You vs the AI, time saved, what the AI</text>
+<text x="365.0" y="1121.7" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">cost</text>
+<rect x="60.0" y="1168.1" width="610.0" height="130.9" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="365.0" y="1208.8" font-size="26" font-weight="700" fill="#1b2a41" text-anchor="middle">Chrome's built-in AI</text>
+<text x="365.0" y="1246.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">optional fallback, same prompts and checks, nothing</text>
+<text x="365.0" y="1274.6" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">leaves your computer</text>
+<rect x="790.0" y="304.0" width="510.0" height="133.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="360.9" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Onboarding routes</text>
+<text x="1045.0" y="398.7" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">/api/site, /api/discover, /api/check-sites</text>
+<rect x="790.0" y="459.4" width="510.0" height="162.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="503.9" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Data routes</text>
+<text x="1045.0" y="540.8" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">/api/fetch (SSRF guard, robots.txt, rate limits),</text>
+<text x="1045.0" y="568.1" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">/api/jobs, /api/opportunities,</text>
+<text x="1045.0" y="595.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">/api/customers/hn</text>
+<rect x="790.0" y="643.4" width="510.0" height="655.6" rx="20" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="687.4" font-size="30" font-weight="800" fill="#1b2a41" text-anchor="middle">/api/llm gateway</text>
+<text x="1045.0" y="717.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">every task is validated on the way in and out</text>
+<rect x="812.0" y="741.4" width="466.0" height="128.3" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="782.1" font-size="26" font-weight="700" fill="#1b2a41" text-anchor="middle">1 · Caches</text>
+<text x="1045.0" y="818.4" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">recorded demo answers, memory,</text>
+<text x="1045.0" y="845.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">optional shared cache</text>
+<rect x="812.0" y="885.7" width="466.0" height="101.0" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="926.4" font-size="26" font-weight="700" fill="#1b2a41" text-anchor="middle">2 · Budgets</text>
+<text x="1045.0" y="962.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">per visitor and global daily limits</text>
+<rect x="812.0" y="1002.7" width="466.0" height="155.6" rx="16" fill="#e3edf6" stroke="#1b2a41" stroke-width="3"/>
+<text x="1045.0" y="1043.4" font-size="26" font-weight="700" fill="#1b2a41" text-anchor="middle">3 · Lane pool</text>
+<text x="1045.0" y="1079.7" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">one lane per model with its own limits;</text>
+<text x="1045.0" y="1107.0" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">learns from 429s, rests a lane, retries</text>
+<text x="1045.0" y="1134.3" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">elsewhere</text>
+<rect x="812.0" y="1174.3" width="466.0" height="98.6" rx="16" fill="#fff0c8" stroke="#c8963e" stroke-width="3"/>
+<text x="1045.0" y="1213.1" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">Last resort: plain rules</text>
+<text x="1045.0" y="1248.9" font-size="21" font-weight="400" fill="#4a5a75" text-anchor="middle">answers in milliseconds, never errors</text>
+<path d="M1045.0,869.7 L1045.0,885.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1045.0,986.7 L1045.0,1002.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1045.0,1158.3 L1045.0,1174.3" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1420.0" y="304.0" width="520.0" height="80.1" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="337.9" font-size="23" font-weight="700" fill="#1b2a41" text-anchor="middle">Rivals' pricing, changelog, blog and</text>
+<text x="1680.0" y="365.9" font-size="23" font-weight="700" fill="#1b2a41" text-anchor="middle">careers pages</text>
+<rect x="1420.0" y="398.1" width="520.0" height="60.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="435.9" font-size="23" font-weight="700" fill="#1b2a41" text-anchor="middle">Job boards: Greenhouse, Lever, Ashby</text>
+<rect x="1420.0" y="472.1" width="520.0" height="60.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="509.9" font-size="23" font-weight="700" fill="#1b2a41" text-anchor="middle">Events: Luma, Devpost, Devfolio, Unstop</text>
+<rect x="1420.0" y="546.1" width="520.0" height="60.0" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="583.9" font-size="23" font-weight="700" fill="#1b2a41" text-anchor="middle">Hacker News: Who is hiring?</text>
+<rect x="1420.0" y="750.1" width="520.0" height="133.4" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="792.7" font-size="28" font-weight="700" fill="#1b2a41" text-anchor="middle">Groq, free plan</text>
+<text x="1680.0" y="830.5" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">gpt-oss-120b (analysis), gpt-oss-20b (triage),</text>
+<text x="1680.0" y="859.1" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">qwen3.8-27b (spare)</text>
+<rect x="1420.0" y="905.5" width="520.0" height="99.9" rx="16" fill="#e1efe4" stroke="#1b2a41" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1680.0" y="944.3" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">OpenRouter :free, GitHub Models</text>
+<text x="1680.0" y="981.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">optional lanes, off here</text>
+<rect x="1420.0" y="1027.4" width="520.0" height="128.5" rx="16" fill="#e1efe4" stroke="#1b2a41" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1680.0" y="1066.2" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">Gemini free tier, Ollama</text>
+<text x="1680.0" y="1102.9" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">Ollama runs on your own machine; Gemini</text>
+<text x="1680.0" y="1131.5" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">is off on the public site</text>
+<rect x="1420.0" y="1177.8" width="520.0" height="157.1" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1680.0" y="1216.6" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">No paid model at runtime</text>
+<text x="1680.0" y="1253.4" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">Every model here is open-weight or on a</text>
+<text x="1680.0" y="1282.0" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">free plan. Nothing is billed, and the site still</text>
+<text x="1680.0" y="1310.6" font-size="22" font-weight="400" fill="#4a5a75" text-anchor="middle">answers if every key is gone.</text>
+<path d="M670.0,370.7 L790.0,370.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<circle cx="730" cy="336.68" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="730.0" y="345.7" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">1</text>
+<path d="M670.0,540.4 L790.0,540.4" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<circle cx="730" cy="506.36" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="730.0" y="515.4" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">2</text>
+<path d="M670.0,595.4 L722.0,595.4 L722.0,703.4 L790.0,703.4" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<circle cx="722" cy="649.36" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="722.0" y="658.4" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">3</text>
+<path d="M1300.0,370.7 L1388.0,370.7" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1300.0,540.4 L1388.0,540.4" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1278.0,1080.5 L1320.0,1080.5 L1374.0,1080.5 L1374.0,816.8 L1420.0,816.8" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<circle cx="1374" cy="948.655" r="21" fill="#1b2a41" stroke="#f6f1e6" stroke-width="3"/>
+<text x="1374.0" y="957.7" font-size="25" font-weight="800" fill="#f6f1e6" text-anchor="middle">4</text>
+<path d="M790.0,1223.6 L716.0,1223.6 L716.0,1233.5 L670.0,1233.5" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#ah)"/>
+<rect x="60.0" y="1452.9" width="330.0" height="141.3" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="225.0" y="1513.7" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">GitHub</text>
+<text x="225.0" y="1548.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">public repository, MIT licence</text>
+<rect x="420.0" y="1452.9" width="640.0" height="141.3" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="740.0" y="1487.7" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">CI on every push</text>
+<text x="740.0" y="1522.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">typecheck, lint, 408 tests, secrets scan, production build, boot</text>
+<text x="740.0" y="1548.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">and 23 smoke checks (no AI keys, so it proves the rules-only</text>
+<text x="740.0" y="1574.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">path)</text>
+<path d="M390.0,1523.6 L420.0,1523.6" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1090.0" y="1452.9" width="380.0" height="141.3" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1280.0" y="1513.7" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">Vercel, free plan</text>
+<text x="1280.0" y="1548.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">deploys main on every push</text>
+<path d="M1060.0,1523.6 L1090.0,1523.6" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1500.0" y="1452.9" width="440.0" height="141.3" rx="16" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<text x="1720.0" y="1500.7" font-size="24" font-weight="700" fill="#1b2a41" text-anchor="middle">Live site</text>
+<text x="1720.0" y="1535.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">vigie-nu-six.vercel.app, smoke-tested</text>
+<text x="1720.0" y="1561.6" font-size="20" font-weight="400" fill="#4a5a75" text-anchor="middle">again after deploy</text>
+<path d="M1470.0,1523.6 L1500.0,1523.6" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>
+</svg>
